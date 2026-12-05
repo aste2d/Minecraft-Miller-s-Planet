@@ -7,23 +7,21 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:ender_pearl",
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
                 "min": 0,
-                "max": 1,
-                "type": "minecraft:uniform"
-              },
-              "type": "minecraft:set_count"
+                "max": 1
+              }
             },
             {
+              "function": "minecraft:enchant_with_levels",
               "levels": {
                 "min": 0,
-                "max": 1,
-                "type": "minecraft:uniform"
+                "max": 1
               },
-              "options": "minecraft:looting",
-              "type": "minecraft:enchant_with_levels"
+              "options": "minecraft:looting"
             }
           ]
         }
@@ -38,24 +36,28 @@
             {
               "type": "minecraft:item",
               "name": "minecraft:large_fern",
-              "condition": {
-                "entity": "this",
-                "predicate": {
-                  "nbt": "{carriedBlockState:{Name:\"minecraft:large_fern\"}}"
-                },
-                "type": "minecraft:entity_properties"
-              }
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{carriedBlockState:{Name:\"minecraft:large_fern\"}}"
+                  }
+                }
+              ]
             },
             {
               "type": "minecraft:item",
               "name": "minecraft:tall_grass",
-              "condition": {
-                "entity": "this",
-                "predicate": {
-                  "nbt": "{carriedBlockState:{\"Name\":\"minecraft:tall_grass\"}}"
-                },
-                "type": "minecraft:entity_properties"
-              }
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{carriedBlockState:{\"Name\":\"minecraft:tall_grass\"}}"
+                  }
+                }
+              ]
             }
           ]
         }

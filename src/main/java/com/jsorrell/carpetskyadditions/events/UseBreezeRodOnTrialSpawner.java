@@ -15,7 +15,6 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -44,12 +43,9 @@ public class UseBreezeRodOnTrialSpawner {
             BlockEntity tileEntity = player.level().getBlockEntity(blockHitResult.getBlockPos());
             if (tileEntity instanceof TrialSpawnerBlockEntity spawner) {
                 if (spawner.getState() == TrialSpawnerState.INACTIVE) {
-                    spawner.setEntityId(EntityTypes.BREEZE, player.level().getRandom());
-                    CompoundTag configNbt = new CompoundTag();
-                    configNbt.putString("normal_config", "minecraft:trial_chamber/breeze/normal");
-                    configNbt.putString("ominous_config", "minecraft:trial_chamber/breeze/ominous");
-                    ValueInput valueInput = TagValueInput.create(null, level.registryAccess(), configNbt);
-                    spawner.getTrialSpawner().load(valueInput);
+
+                    spawner.setEntityId(EntityType.BREEZE, player.level().random);
+
                     spawner.setChanged();
                     spawner.markUpdated();
                     stack.shrink(1);

@@ -8,9 +8,10 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +22,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.block.state.properties.Property.Value;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
@@ -49,7 +49,7 @@ public record SkyAdditionsLocationPredicate(
 
     private boolean doDesertPyramidCheck(ServerLevel level, BlockPos blueTerracottaPos, boolean sendDebugMessage) {
         StructureTemplate template = level.getServer()
-            .getStructureTemplateManager()
+            .getStructureManager()
             .get(new SkyAdditionsResourceLocation("desert_pyramid").getResourceLocation())
             .orElseThrow();
         BlockPos centerOffset = new BlockPos(
@@ -62,8 +62,8 @@ public record SkyAdditionsLocationPredicate(
             placeSettings.setRotation(r);
 
             for (Block block : new Block[] {
-                Blocks.DYED_TERRACOTTA.blue(),
-                Blocks.DYED_TERRACOTTA.orange(),
+                Blocks.BLUE_TERRACOTTA,
+                Blocks.ORANGE_TERRACOTTA,
                 Blocks.SANDSTONE,
                 Blocks.CUT_SANDSTONE,
                 Blocks.CHISELED_SANDSTONE,
@@ -85,12 +85,9 @@ public record SkyAdditionsLocationPredicate(
                                 level.getPlayers(serverPlayer -> buildersBox.contains(serverPlayer.position()));
                             MutableComponent message;
                             if (currentState.getBlock() == requiredState.getBlock()) {
-                                Value<?> incorrect =
-                                    requiredState
-                                        .getValues()
-                                        .filter(
-                                            v ->
-                                                currentState.getValue(v.property()) != v.value())
+                                Map.Entry<Property<?>, Comparable<?>> incorrectProperty =
+                                    requiredState.getValues().entrySet().stream()
+                                        .filter(e -> currentState.getValue(e.getKey()) != e.getValue())
                                         .findAny()
                                         .orElseThrow();
                                 message = SkyAdditionsText.translatable(
@@ -98,8 +95,8 @@ public record SkyAdditionsLocationPredicate(
                                     requiredBlock.pos().getX(),
                                     requiredBlock.pos().getY(),
                                     requiredBlock.pos().getZ(),
-                                    incorrect.property().getName(),
-                                    incorrect.value());
+                                    incorrectProperty.getKey().getName(),
+                                    incorrectProperty.getValue());
                             } else {
                                 message = SkyAdditionsText.translatable(
                                     "message.desert_pyramid_incorrect_block",

@@ -16,12 +16,14 @@
     "place_spreadable_dripleaf": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "location": {
-          "predicate": {
-            "small_dripleaf_spreadable": true
-          },
-          "type": "carpetskyadditions:location_check"
-        }
+        "location": [
+          {
+            "condition": "carpetskyadditions:location_check",
+            "predicate": {
+              "small_dripleaf_spreadable": true
+            }
+          }
+        ]
       }
     }
   }

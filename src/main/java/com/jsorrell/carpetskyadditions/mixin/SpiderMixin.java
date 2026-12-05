@@ -10,10 +10,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ConversionParams;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.spider.CaveSpider;
-import net.minecraft.world.entity.monster.spider.Spider;
+import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,28 +41,26 @@ public abstract class SpiderMixin extends Monster {
     protected @NotNull InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (SkyAdditionsSettings.poisonousPotatoesConvertSpiders) {
             ItemStack handStack = player.getItemInHand(hand);
-            if (handStack.is(Items.POISONOUS_POTATO) && getType() == EntityTypes.SPIDER) {
+            if (handStack.is(Items.POISONOUS_POTATO) && getType() == EntityType.SPIDER) {
                 if (!player.getAbilities().instabuild) {
                     handStack.shrink(1);
                 }
 
-                CaveSpider spawnedSpider = asSpider().convertTo(EntityTypes.CAVE_SPIDER, ConversionParams.single(asSpider(), true, true), caveSpider -> {
+                CaveSpider spawnedSpider = asSpider().convertTo(EntityType.CAVE_SPIDER, ConversionParams.single(asSpider(), true, true), caveSpider -> {
 
                 });
 
 
                 // Copy status effects
-                if (spawnedSpider != null) {
-                    getActiveEffects().forEach(spawnedSpider::addEffect);
-                    // Add particles
-                    spawnedSpider.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
+                getActiveEffects().forEach(spawnedSpider::addEffect);
+                // Add particles
+                spawnedSpider.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
 
-                    if (player instanceof ServerPlayer serverPlayer) {
-                        SkyAdditionsCriteriaTriggers.CONVERT_SPIDER.trigger(serverPlayer, asSpider(), spawnedSpider);
-                    }
-                    playSound(
-                        SoundEvents.ZOMBIE_VILLAGER_CURE, 1.0f + random.nextFloat(), random.nextFloat() * 0.7f + 0.3f);
+                if (player instanceof ServerPlayer serverPlayer) {
+                    SkyAdditionsCriteriaTriggers.CONVERT_SPIDER.trigger(serverPlayer, asSpider(), spawnedSpider);
                 }
+                playSound(
+                        SoundEvents.ZOMBIE_VILLAGER_CURE, 1.0f + random.nextFloat(), random.nextFloat() * 0.7f + 0.3f);
                 return InteractionResult.SUCCESS;
             }
         }
