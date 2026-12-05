@@ -49,6 +49,9 @@ Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-
 
 [Modrinth](https://modrinth.com/mod/carpet-sky-additions-millers-planet/versions) から Minecraft のバージョンに合うファイルを選び、[Fabric Carpet](https://modrinth.com/mod/carpet) など、そのリリースで必要な依存 MOD を導入してください。
 
+Minecraft 1.16–1.18.2 ではワールドタイプに SkyBlock を選び、対応する `-datapack.zip` をワールドの `datapacks` フォルダーに入れてください。専用サーバーの設定は `level-type=skyblock` です。ZIP は Modrinth の各バージョンのファイル一覧と [GitHub Releases](https://github.com/aste2d/Minecraft-Miller-s-Planet/releases) から入手できます。
+1.16–1.19.2 では、武器鍛冶の村人が溶岩入りバケツを贈ります。1.16–1.18.2 の進捗 ID は従来の `skyblock:skyblock/` で始まります。
+
 元の Carpet Sky Additions と同時には導入しないでください。元プロジェクトの設定手順に従い、ファイルをこのフォークのものに置き換えます。ミラーの惑星の不具合や機能提案は、[GitHub Issues](https://github.com/aste2d/Minecraft-Miller-s-Planet/issues) にお寄せください。
 
 </details>

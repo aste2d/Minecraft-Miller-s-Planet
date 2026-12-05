@@ -49,6 +49,9 @@ Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-
 
 從 [Modrinth](https://modrinth.com/mod/carpet-sky-additions-millers-planet/versions) 下載相符的 Minecraft 版本檔案，並安裝該版本所需相依套件，包括 [Fabric Carpet](https://modrinth.com/mod/carpet)。
 
+Minecraft 1.16–1.18.2 請選用 SkyBlock 世界類型，並將隨附的 `-datapack.zip` 放入存檔的 `datapacks` 資料夾。專用伺服器使用 `level-type=skyblock`。ZIP 可從 Modrinth 對應版本的檔案清單或 [GitHub Releases](https://github.com/aste2d/Minecraft-Miller-s-Planet/releases) 下載。
+1.16–1.19.2 的贈禮熔岩桶來自武器匠。1.16–1.18.2 沿用舊版進度 ID 前綴 `skyblock:skyblock/`。
+
 不要同時安裝原版 Carpet Sky Additions。按原專案的設定說明操作，並使用本分支的檔案替代原檔案。米勒星球的問題與功能建議請提交至本專案的 [GitHub Issues](https://github.com/aste2d/Minecraft-Miller-s-Planet/issues)。
 
 </details>

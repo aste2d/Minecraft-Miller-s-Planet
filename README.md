@@ -49,6 +49,9 @@ Enable the built-in `carpetskyadditions:skyblock` data pack in Miller’s Planet
 
 Download the release for your Minecraft version from [Modrinth](https://modrinth.com/mod/carpet-sky-additions-millers-planet/versions). Install its required dependencies, including [Fabric Carpet](https://modrinth.com/mod/carpet).
 
+For Minecraft 1.16–1.18.2, select the SkyBlock world type and put the matching `-datapack.zip` in the world’s `datapacks` folder. Dedicated servers use `level-type=skyblock`. The ZIP is listed under the Modrinth version’s files and attached to the [GitHub release](https://github.com/aste2d/Minecraft-Miller-s-Planet/releases).
+In the 1.16–1.19.2 builds, the weaponsmith gives the lava bucket. The 1.16–1.18.2 builds retain the older `skyblock:skyblock/` advancement IDs.
+
 Do not install the original Carpet Sky Additions alongside this fork. Follow the original project's setup instructions, using this fork's file in its place. Report Miller’s Planet bugs and feature requests on [GitHub Issues](https://github.com/aste2d/Minecraft-Miller-s-Planet/issues).
 
 </details>
