@@ -2,18 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "group": "ore",
-
   "pattern": [
     " X ",
-    "XSX",
+    "XDX",
     " X "
   ],
   "key": {
     "X": "minecraft:coal",
-    "S": "minecraft:deepslate"
+    "D": "minecraft:deepslate"
   },
   "result": {
-    "id": "minecraft:deepslate_coal_ore",
-    "count": 1
+    "id": "minecraft:deepslate_coal_ore"
   }
 }

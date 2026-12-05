@@ -4,15 +4,14 @@
   "group": "ore",
   "pattern": [
     " X ",
-    "XSX",
+    "XNX",
     " X "
   ],
   "key": {
     "X": "minecraft:gold_ingot",
-    "S": "minecraft:netherrack"
+    "N": "minecraft:netherrack"
   },
   "result": {
-    "id": "minecraft:nether_gold_ore",
-    "count": 1
+    "id": "minecraft:nether_gold_ore"
   }
 }

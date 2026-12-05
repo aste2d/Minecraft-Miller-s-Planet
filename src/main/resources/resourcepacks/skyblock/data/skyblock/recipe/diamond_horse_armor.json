@@ -10,7 +10,6 @@
     "X": "minecraft:diamond"
   },
   "result": {
-    "id": "minecraft:diamond_horse_armor",
-    "count": 1
+    "id": "minecraft:diamond_horse_armor"
   }
 }

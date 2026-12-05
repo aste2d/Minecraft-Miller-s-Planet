@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:quartz"
+            "items": [
+              "minecraft:quartz"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "skyblock:nether_quartz_ore"
+        "recipe": "skyblock:nether_quartz_ore"
       }
     }
   },

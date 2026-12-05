@@ -1,6 +1,6 @@
 package com.jsorrell.carpetskyadditions.helpers;
 
-import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -61,6 +61,9 @@ public class InstantListener implements GameEventListener {
         }
 
         default boolean canAccept(GameEvent gameEvent, GameEvent.Context context) {
+            if (!gameEvent.getClass().equals(getTag().getClass())) {
+                return false;
+            }
             Entity entity = context.sourceEntity();
             if (entity != null) {
                 if (entity.isSpectator()) {

@@ -17,20 +17,22 @@
     "build_under_trapdoor": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "location": {
-          "type": "minecraft:location_check",
-          "offsetY": 1,
-          "predicate": {
-            "dimension": "minecraft:the_nether",
-            "block": {
-              "blocks": "#minecraft:wooden_trapdoors",
-              "state": {
-                "half": "top",
-                "open": "false"
+        "location": [
+          {
+            "offsetY": 1,
+            "predicate": {
+              "dimension": "minecraft:the_nether",
+              "block": {
+                "blocks": "#minecraft:wooden_trapdoors",
+                "state": {
+                  "half": "top",
+                  "open": "false"
+                }
               }
-            }
+            },
+            "condition": "minecraft:location_check"
           }
-        }
+        ]
       }
     }
   }

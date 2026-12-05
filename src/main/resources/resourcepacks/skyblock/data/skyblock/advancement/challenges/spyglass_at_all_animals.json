@@ -16,40 +16,16 @@
     "frame": "challenge"
   },
   "criteria": {
-    "armadillo": {
-      "trigger": "minecraft:using_item",
-      "conditions": {
-        "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:armadillo"
-              }
-            }
-          },
-          "type": "minecraft:entity_properties"
-        },
-        "item": {
-          "items": [
-            "minecraft:spyglass"
-          ]
-        }
-      }
-    },
     "axolotl": {
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:axolotl"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:axolotl"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -62,15 +38,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:bat"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:bat"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -83,15 +56,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:bee"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:bee"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -104,15 +74,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:camel"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:camel"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -125,15 +92,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:cat"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:cat"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -146,15 +110,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:cave_spider"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:cave_spider"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -167,15 +128,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:chicken"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:chicken"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -188,15 +146,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:cod"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:cod"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -209,15 +164,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:cow"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:cow"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -230,15 +182,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:dolphin"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:dolphin"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -251,15 +200,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:donkey"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:donkey"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -272,15 +218,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:endermite"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:endermite"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -293,15 +236,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:fox"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:fox"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -314,15 +254,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:frog"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:frog"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -335,15 +272,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:glow_squid"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:glow_squid"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -356,36 +290,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:goat"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:goat"
             }
-          },
-          "type": "minecraft:entity_properties"
-        },
-        "item": {
-          "items": [
-            "minecraft:spyglass"
-          ]
-        }
-      }
-    },
-    "happy_ghast": {
-      "trigger": "minecraft:using_item",
-      "conditions": {
-        "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:happy_ghast"
-              }
-            }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -398,15 +308,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:hoglin"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:hoglin"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -419,15 +326,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:horse"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:horse"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -440,15 +344,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:llama"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:llama"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -461,15 +362,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:mooshroom"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:mooshroom"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -482,36 +380,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:mule"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:mule"
             }
-          },
-          "type": "minecraft:entity_properties"
-        },
-        "item": {
-          "items": [
-            "minecraft:spyglass"
-          ]
-        }
-      }
-    },
-    "nautilus": {
-      "trigger": "minecraft:using_item",
-      "conditions": {
-        "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:nautilus"
-              }
-            }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -524,15 +398,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:ocelot"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:ocelot"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -545,15 +416,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:panda"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:panda"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -566,15 +434,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:parrot"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:parrot"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -587,15 +452,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:pig"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:pig"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -608,15 +470,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:polar_bear"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:polar_bear"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -629,15 +488,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:pufferfish"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:pufferfish"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -650,15 +506,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:rabbit"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:rabbit"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -671,15 +524,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:salmon"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:salmon"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -692,15 +542,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:sheep"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:sheep"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -713,15 +560,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:silverfish"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:silverfish"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -734,15 +578,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:sniffer"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:sniffer"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -755,15 +596,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:spider"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:spider"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -776,15 +614,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:squid"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:squid"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -797,15 +632,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:strider"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:strider"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -818,15 +650,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:tadpole"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:tadpole"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -839,15 +668,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:tropical_fish"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:tropical_fish"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -860,15 +686,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:turtle"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:turtle"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [
@@ -881,15 +704,12 @@
       "trigger": "minecraft:using_item",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:type_specific/player": {
-              "looking_at": {
-                "minecraft:entity_type": "minecraft:wolf"
-              }
+          "type_specific": {
+            "type": "player",
+            "looking_at": {
+              "type": "minecraft:wolf"
             }
-          },
-          "type": "minecraft:entity_properties"
+          }
         },
         "item": {
           "items": [

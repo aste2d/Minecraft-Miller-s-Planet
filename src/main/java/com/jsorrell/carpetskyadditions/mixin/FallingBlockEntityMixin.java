@@ -6,7 +6,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -51,7 +50,7 @@ public abstract class FallingBlockEntityMixin extends Entity {
             method = "causeFallDamage",
             at = @At(value = "INVOKE", target = "Ljava/util/List;forEach(Ljava/util/function/Consumer;)V"))
     private void compactCoalToDiamonds(
-            double fallDistance, float multiplier, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+            float fallDistance, float multiplier, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
         if (SkyAdditionsSettings.renewableDiamonds) {
             if (blockState.is(BlockTags.ANVIL)) {
                 Predicate<Entity> coalBlockPredicate = entity -> entity instanceof ItemEntity itemEntity

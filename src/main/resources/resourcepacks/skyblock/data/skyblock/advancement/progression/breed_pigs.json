@@ -16,11 +16,7 @@
       "trigger": "minecraft:bred_animals",
       "conditions": {
         "parent": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "minecraft:pig"
-          },
-          "type": "minecraft:entity_properties"
+          "type": "minecraft:pig"
         }
       }
     }

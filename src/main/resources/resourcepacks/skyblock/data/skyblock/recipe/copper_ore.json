@@ -2,7 +2,6 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "group": "ore",
-
   "pattern": [
     " X ",
     "XSX",
@@ -13,7 +12,6 @@
     "S": "minecraft:stone"
   },
   "result": {
-    "id": "minecraft:copper_ore",
-    "count": 1
+    "id": "minecraft:copper_ore"
   }
 }

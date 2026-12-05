@@ -3,11 +3,10 @@ package com.jsorrell.carpetskyadditions.mixin;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.fox.Fox;
+import net.minecraft.world.entity.animal.Fox;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -17,11 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Fox.class)
-public abstract class FoxMixin extends Mob {
-
-    protected FoxMixin(EntityType<? extends Mob> entityType, Level level) {
-        super(entityType, level);
-    }
+public abstract class FoxMixin {
 
     @Inject(
         method = "populateDefaultEquipmentSlots",
@@ -33,7 +28,7 @@ public abstract class FoxMixin extends Mob {
             ItemStack equippedItem;
             if (f < SkyAdditionsSettings.foxesSpawnWithSweetBerriesChance) {
                 equippedItem = new ItemStack(Items.SWEET_BERRIES);
-                this.setItemSlot(EquipmentSlot.MAINHAND, equippedItem);
+                ((Fox)(Object)this).setItemSlot(EquipmentSlot.MAINHAND, equippedItem);
                 ci.cancel();
             }
         }

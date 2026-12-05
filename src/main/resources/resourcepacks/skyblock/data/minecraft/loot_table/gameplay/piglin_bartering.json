@@ -2,16 +2,17 @@
   "type": "minecraft:barter",
   "pools": [
     {
-      "bonus_rolls": 0,
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
           "weight": 5,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:enchant_randomly",
               "options": "minecraft:soul_speed",
-              "type": "minecraft:enchant_randomly"
+              "only_compatible": true
             }
           ]
         },
@@ -19,10 +20,11 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_boots",
           "weight": 8,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:enchant_randomly",
               "options": "minecraft:soul_speed",
-              "type": "minecraft:enchant_randomly"
+              "only_compatible": true
             }
           ]
         },
@@ -30,10 +32,10 @@
           "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 8,
-          "modifier": [
+          "functions": [
             {
-              "id": "minecraft:fire_resistance",
-              "type": "minecraft:set_potion"
+              "function": "minecraft:set_potion",
+              "id": "minecraft:fire_resistance"
             }
           ]
         },
@@ -41,10 +43,10 @@
           "type": "minecraft:item",
           "name": "minecraft:splash_potion",
           "weight": 8,
-          "modifier": [
+          "functions": [
             {
-              "id": "minecraft:fire_resistance",
-              "type": "minecraft:set_potion"
+              "function": "minecraft:set_potion",
+              "id": "minecraft:fire_resistance"
             }
           ]
         },
@@ -52,10 +54,10 @@
           "type": "minecraft:item",
           "name": "minecraft:potion",
           "weight": 10,
-          "modifier": [
+          "functions": [
             {
-              "id": "minecraft:water",
-              "type": "minecraft:set_potion"
+              "function": "minecraft:set_potion",
+              "id": "minecraft:water"
             }
           ]
         },
@@ -63,15 +65,13 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_nugget",
           "weight": 10,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 36,
-                "min": 10
-              },
-              "type": "minecraft:set_count"
+                "min": 10,
+                "max": 36
+              }
             }
           ]
         },
@@ -79,27 +79,13 @@
           "type": "minecraft:item",
           "name": "minecraft:ender_pearl",
           "weight": 10,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "type": "minecraft:set_count"
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:dried_ghast",
-          "weight": 10,
-          "modifier": [
-            {
-              "add": false,
-              "count": 1,
-              "type": "minecraft:set_count"
+                "min": 2,
+                "max": 4
+              }
             }
           ]
         },
@@ -107,15 +93,13 @@
           "type": "minecraft:item",
           "name": "minecraft:string",
           "weight": 20,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 9,
-                "min": 3
-              },
-              "type": "minecraft:set_count"
+                "min": 3,
+                "max": 9
+              }
             }
           ]
         },
@@ -123,15 +107,13 @@
           "type": "minecraft:item",
           "name": "minecraft:quartz",
           "weight": 20,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 12,
-                "min": 5
-              },
-              "type": "minecraft:set_count"
+                "min": 5,
+                "max": 12
+              }
             }
           ]
         },
@@ -144,15 +126,13 @@
           "type": "minecraft:item",
           "name": "minecraft:crying_obsidian",
           "weight": 40,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 3,
-                "min": 1
-              },
-              "type": "minecraft:set_count"
+                "min": 1,
+                "max": 3
+              }
             }
           ]
         },
@@ -165,15 +145,13 @@
           "type": "minecraft:item",
           "name": "minecraft:leather",
           "weight": 40,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "type": "minecraft:set_count"
+                "min": 2,
+                "max": 4
+              }
             }
           ]
         },
@@ -181,15 +159,13 @@
           "type": "minecraft:item",
           "name": "minecraft:soul_sand",
           "weight": 40,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 8,
-                "min": 2
-              },
-              "type": "minecraft:set_count"
+                "min": 2,
+                "max": 8
+              }
             }
           ]
         },
@@ -197,15 +173,13 @@
           "type": "minecraft:item",
           "name": "minecraft:nether_brick",
           "weight": 40,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 8,
-                "min": 2
-              },
-              "type": "minecraft:set_count"
+                "min": 2,
+                "max": 8
+              }
             }
           ]
         },
@@ -213,15 +187,13 @@
           "type": "minecraft:item",
           "name": "minecraft:spectral_arrow",
           "weight": 40,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 12,
-                "min": 6
-              },
-              "type": "minecraft:set_count"
+                "min": 6,
+                "max": 12
+              }
             }
           ]
         },
@@ -229,15 +201,13 @@
           "type": "minecraft:item",
           "name": "minecraft:gravel",
           "weight": 40,
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 16,
-                "min": 8
-              },
-              "type": "minecraft:set_count"
+                "min": 8,
+                "max": 16
+              }
             }
           ]
         },
@@ -245,19 +215,13 @@
           "type": "minecraft:item",
           "name": "minecraft:blackstone",
           "weight": 40,
-          "condition": {
-            "type": "minecraft:all_of",
-            "terms": []
-          },
-          "modifier": [
+          "functions": [
             {
-              "add": false,
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
-                "max": 16,
-                "min": 8
-              },
-              "type": "minecraft:set_count"
+                "min": 8,
+                "max": 16
+              }
             }
           ]
         },
@@ -265,21 +229,17 @@
           "type": "minecraft:item",
           "name": "minecraft:gilded_blackstone",
           "weight": 5,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 1,
                 "max": 3
-              },
-              "add": false,
-              "type": "minecraft:set_count"
+              }
             }
           ]
         }
-      ],
-      "rolls": 1
+      ]
     }
-  ],
-  "random_sequence": "minecraft:gameplay/piglin_bartering"
+  ]
 }

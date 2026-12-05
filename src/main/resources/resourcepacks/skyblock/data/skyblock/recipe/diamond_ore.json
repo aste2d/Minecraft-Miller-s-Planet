@@ -12,7 +12,6 @@
     "S": "minecraft:stone"
   },
   "result": {
-    "id": "minecraft:diamond_ore",
-    "count": 1
+    "id": "minecraft:diamond_ore"
   }
 }

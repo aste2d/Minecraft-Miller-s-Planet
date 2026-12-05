@@ -1,12 +1,19 @@
 package com.jsorrell.carpetskyadditions.mixin;
 
-import com.jsorrell.carpetskyadditions.SkyAdditionsExtension;
+import static com.jsorrell.carpetskyadditions.helpers.SkyAdditionsEnchantmentHelper.SWIFT_SNEAK_ENCHANTABLE_TAG;
+
+import com.google.common.collect.Lists;
+import com.jsorrell.carpetskyadditions.helpers.SkyAdditionsEnchantmentHelper;
+
+import java.util.Iterator;
+import java.util.List;
+import java.util.stream.Stream;
+
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
@@ -15,28 +22,28 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import java.util.List;
-import java.util.stream.Stream;
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(EnchantmentHelper.class)
-public abstract class EnchantmentHelperMixin {
-
+public class EnchantmentHelperMixin {
     @Inject(
         method = "getAvailableEnchantmentResults",
-        at = @At("RETURN")
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"
+        ),
+        locals = LocalCapture.CAPTURE_FAILSOFT
     )
-    private static void forceAllowSwiftSneak(
-        int i, ItemStack stack, Stream<Holder<Enchantment>> stream,
-        CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
-        if (SkyAdditionsExtension.minecraftServer != null) {
-            Holder.Reference<Enchantment> swiftSneak = SkyAdditionsExtension.minecraftServer.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.SWIFT_SNEAK).orElseThrow();
-            CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-            if (customData.copyTag().getBoolean("SWIFT_SNEAK_ENCHANTABLE").isPresent() && customData.copyTag().getBoolean("SWIFT_SNEAK_ENCHANTABLE").get()) {
-                if (swiftSneak.value().canEnchant(stack) || stack.is(Items.BOOK)) {
-                    List<EnchantmentInstance> results = cir.getReturnValue();
-                    for (int level = 1; level <= 3; level++) {
-                        results.add(new EnchantmentInstance(swiftSneak, level));
+    private static void forceAllowSwiftSneak(int i, ItemStack itemStack, Stream<Holder<Enchantment>> stream, CallbackInfoReturnable<List<EnchantmentInstance>> cir) {
+
+        if (itemStack.getTags().findAny().isPresent() && itemStack.getTags().anyMatch(tag -> tag.equals(SWIFT_SNEAK_ENCHANTABLE_TAG))) {
+            if ( /*Enchantments.SWIFT_SNEAK.canEnchant(itemStack.getItem().getDefaultInstance()) ||itemStack.is(Items.BOOK)*/ true) {
+                for (int level = 3; 1 <= level; --level) {
+                    if (SkyAdditionsEnchantmentHelper.getSwiftSneakMinCost(level) <= i
+                            && i <= SkyAdditionsEnchantmentHelper.getSwiftSneakMaxCost(level)) {
+                        List<EnchantmentInstance> list = Lists.newArrayList();
+                        list.add(new EnchantmentInstance((Holder<Enchantment>) Enchantments.SWIFT_SNEAK, level));
+                        break;
                     }
                 }
             }
