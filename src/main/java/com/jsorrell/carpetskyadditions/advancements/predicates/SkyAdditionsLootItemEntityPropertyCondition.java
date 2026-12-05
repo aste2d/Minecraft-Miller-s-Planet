@@ -6,11 +6,12 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.Optional;
 
-import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.criterion.EntityPredicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -25,14 +26,13 @@ public record SkyAdditionsLootItemEntityPropertyCondition(Optional<EntityPredica
 	);
 
     @Override
-    @SuppressWarnings("unchecked")
-    public @NotNull MapCodec<? extends LootItemCondition> codec() {
-        return (MapCodec<? extends LootItemCondition>) (MapCodec<?>) CODEC;
+    public @NotNull LootItemConditionType getType() {
+        return SkyAdditionsLootItemConditions.ENTITY_PROPERTIES;
     }
 
     public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.getOptional(LootContextParams.THIS_ENTITY);
-        Vec3 origin = lootContext.getOptional(LootContextParams.ORIGIN);
+        Entity entity = lootContext.getParameter(LootContextParams.THIS_ENTITY);
+        Vec3 origin = lootContext.getParameter(LootContextParams.ORIGIN);
         return this.predicate.isPresent() && this.predicate.get().matches(lootContext.getLevel(), origin, entity);
     }
 

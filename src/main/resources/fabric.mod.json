@@ -29,8 +29,8 @@
   ],
   "accessWidener": "carpetskyadditions.accesswidener",
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "java": ">=25",
+    "fabricloader": ">=0.18.3",
+    "java": ">=21",
     "minecraft": "${mc_compatibility}",
     "carpet": "*",
     "fabric-object-builder-api-v1": "*",

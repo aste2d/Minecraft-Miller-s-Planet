@@ -34,7 +34,6 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
-import net.minecraft.world.level.levelgen.placement.FeaturePlacer;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -85,14 +84,15 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
 
 
     @Override
-    public CompletableFuture<ChunkAccess> buildTerrain(
-            ChunkAccess chunk,
+    public void buildSurface(
+            WorldGenRegion level, StructureManager structureManager, RandomState random, ChunkAccess chunk) {}
+
+    @Override
+    public CompletableFuture<ChunkAccess> fillFromNoise(
             Blender blender,
-            RandomState randomState,
+            RandomState random,
             StructureManager structureManager,
-            BiomeManager biomeManager,
-            WorldGenRegion carverBiomeRegion,
-            Set<Holder<Biome>> possibleBiomes) {
+            ChunkAccess chunk) {
         if (chunk.isOutsideBuildHeight(FLOOR_Y) || chunk.isOutsideBuildHeight(SURFACE_Y)) {
             return CompletableFuture.completedFuture(chunk);
         }
@@ -112,6 +112,10 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
     }
 
     @Override
+    public void applyCarvers(
+        WorldGenRegion worldGenRegion, long l, RandomState randomState, BiomeManager biomeManager, StructureManager structureManager, ChunkAccess chunkAccess) {}
+
+    @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
         ChunkPos chunkPos = chunk.getPos();
         SectionPos sectionPos = SectionPos.of(chunkPos, level.getMinSectionY());
@@ -129,7 +133,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
         // Get all surrounding biomes for biome-based structures
         Set<Holder<Biome>> biomeSet = new ObjectArraySet<>();
         ChunkPos.rangeClosed(sectionPos.chunk(), 1).forEach(curChunkPos -> {
-            ChunkAccess curChunk = level.getChunk(curChunkPos.x(), curChunkPos.z());
+            ChunkAccess curChunk = level.getChunk(curChunkPos.x, curChunkPos.z);
             for (LevelChunkSection chunkSection : curChunk.getSections()) {
                 chunkSection.getBiomes().getAll(biomeSet::add);
             }
@@ -158,7 +162,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                             || SkyAdditionsSettings.generateSilverfishSpawners)) {
                                 level.setCurrentlyGenerating(structureNameSupplier);
                                 structureManager
-                                        .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
+                                        .startsForStructure(sectionPos, structure)
                                         .forEach(structureStart -> {
                                             for (StructurePiece piece : structureStart.getPieces()) {
                                                 if (piece.isCloseToChunk(chunkPos, 0)
@@ -185,7 +189,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                         && startPool.is(Identifier.withDefaultNamespace("bastion/starts"))) {
                                     level.setCurrentlyGenerating(structureNameSupplier);
                                     structureManager
-                                            .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
+                                            .startsForStructure(sectionPos, structure)
                                             .forEach(structureStart -> {
                                                 for (StructurePiece piece : structureStart.getPieces()) {
                                                     if (piece.isCloseToChunk(chunkPos, 0)
@@ -215,7 +219,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                         && startPool.is(Identifier.withDefaultNamespace("ancient_city/city_center"))) {
                                     level.setCurrentlyGenerating(structureNameSupplier);
                                     structureManager
-                                            .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
+                                            .startsForStructure(sectionPos, structure)
                                             .forEach(structureStart -> {
                                                 for (StructurePiece piece : structureStart.getPieces()) {
                                                     if (piece.isCloseToChunk(chunkPos, 0)
@@ -248,7 +252,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                 else if (SkyAdditionsSettings.generateTrialChambers && startPool.is(Identifier.withDefaultNamespace("trial_chambers/chamber/end"))){
                                     level.setCurrentlyGenerating(structureNameSupplier);
                                     structureManager
-                                        .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
+                                        .startsForStructure(sectionPos, structure)
                                         .forEach(structureStart -> {
                                             for (StructurePiece piece : structureStart.getPieces()) {
                                                 if (piece.isCloseToChunk(chunkPos, 0)
@@ -342,7 +346,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                         if (SkyAdditionsSettings.generateRandomEndGateways
                                 && placedFeature.feature().is(Identifier.withDefaultNamespace("end_gateway_return"))) {
                             level.setCurrentlyGenerating(placedFeatureNameSupplier);
-                            new FeaturePlacer(level, this).placeWithBiomeCheck(placedFeature, random, minChunkPos);
+                            placedFeature.placeWithBiomeCheck(level, this, random, minChunkPos);
                         }
                     } catch (Exception e) {
                         CrashReport crashReport = CrashReport.forThrowable(e, "Feature placement");
@@ -356,8 +360,8 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
             CrashReport crashReport = CrashReport.forThrowable(e, "Biome decoration");
             crashReport
                     .addCategory("Generation")
-                    .setDetail("CenterX", chunkPos.x())
-                    .setDetail("CenterZ", chunkPos.z())
+                    .setDetail("CenterX", chunkPos.x)
+                    .setDetail("CenterZ", chunkPos.z)
                     .setDetail("Seed", decorationSeed);
             throw new ReportedException(crashReport);
         }
@@ -368,9 +372,9 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
 
     public int getBaseHeightInEquivalentNoiseWorld(int x, int z, Heightmap.Types heightmap, WorldGenLevel level) {
         RandomState randomState = RandomState.create(
+                generatorSettings().value(),
                 level.registryAccess().lookupOrThrow(Registries.NOISE),
-                level.getSeed(),
-                generatorSettings().value());
+                level.getSeed());
         return super.getBaseHeight(x, z, heightmap, level, randomState);
     }
 }

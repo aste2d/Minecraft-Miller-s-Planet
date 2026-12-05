@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "skyblock:deepslate_diamond_ore"
+        "recipe": "skyblock:deepslate_diamond_ore"
       }
     }
   },

@@ -12,7 +12,7 @@ class Versions(properties: ExtraPropertiesExtension) {
 }
 
 plugins {
-  id("net.fabricmc.fabric-loom")
+  id("net.fabricmc.fabric-loom-remap")
 }
 
 val versions = Versions(project.extra)
@@ -44,11 +44,12 @@ repositories {
 
 dependencies {
   minecraft("com.mojang", "minecraft", versions.minecraft)
-  implementation("net.fabricmc", "fabric-loader", versions.fabricLoader)
-  implementation("maven.modrinth", "carpet", versions.carpet)
+  mappings(loom.officialMojangMappings())
+  modImplementation("net.fabricmc", "fabric-loader", versions.fabricLoader)
+  modImplementation("maven.modrinth", "carpet", versions.carpet)
 
   // Add fabric-api
-  implementation("net.fabricmc.fabric-api", "fabric-api", versions.fabricApi)
+  modImplementation("net.fabricmc.fabric-api", "fabric-api", versions.fabricApi)
 
   arrayOf(
     "fabric-object-builder-api-v1",
@@ -56,12 +57,12 @@ dependencies {
     "fabric-resource-loader-v0",
     "fabric-transitive-access-wideners-v1",
     "fabric-lifecycle-events-v1",
-  ).forEach { implementation(fabricApi.module(it, versions.fabricApi)) }
+  ).forEach { modImplementation(fabricApi.module(it, versions.fabricApi)) }
 
-  implementation("me.shedaniel.cloth", "cloth-config-fabric", versions.clothConfig) {
+  modImplementation("me.shedaniel.cloth", "cloth-config-fabric", versions.clothConfig) {
     exclude("net.fabricmc.fabric-api")
   }
-  implementation("com.terraformersmc", "modmenu", versions.modmenu)
+  modImplementation("com.terraformersmc", "modmenu", versions.modmenu)
 }
 
 base {

@@ -34,7 +34,7 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.storage.LevelData;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
@@ -70,7 +70,7 @@ public class SkyIslandCommand {
         ChunkPos chunkPos = SkyIslandPositionContainer.getChunk(islandNum);
         int x = chunkPos.getMiddleBlockX();
         int z = chunkPos.getMiddleBlockZ();
-        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.EMPTY);
+        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.EMPTY);
         if (chunk.getPersistedStatus() != ChunkStatus.FULL) {
             throw ISLAND_NOT_CREATED.create();
         }
@@ -95,7 +95,7 @@ public class SkyIslandCommand {
         Optional<ImmutablePair<Integer, ChunkPos>> islandOpt = IntStream.range(1, max)
                 .mapToObj(i -> ImmutablePair.of(i, SkyIslandPositionContainer.getChunk(i)))
                 .filter(i -> {
-                    ChunkAccess chunk = source.getLevel().getChunk(i.right.x(), i.right.z(), ChunkStatus.EMPTY);
+                    ChunkAccess chunk = source.getLevel().getChunk(i.right.x, i.right.z, ChunkStatus.EMPTY);
                     return chunk.getPersistedStatus() == ChunkStatus.EMPTY;
                 })
                 .findFirst();
@@ -110,15 +110,15 @@ public class SkyIslandCommand {
 
         // Load the target area
         source.getLevel().getChunkSource().addTicketWithRadius(TicketType.UNKNOWN, chunkPos, 2);
-        Registry<Feature> configuredFeatureRegistry =
-                source.getServer().registryAccess().lookupOrThrow(Registries.FEATURE);
+        Registry<ConfiguredFeature<?, ?>> configuredFeatureRegistry =
+                source.getServer().registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE);
 
-        //Feature skyIslandFeature = getIslandFeature(configuredFeatureRegistry);
+        //ConfiguredFeature<?, ?> skyIslandFeature = getIslandFeature(configuredFeatureRegistry);
         WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0));
-        random.setLargeFeatureSeed(source.getLevel().getSeed(), chunkPos.x(), chunkPos.z());
+        random.setLargeFeatureSeed(source.getLevel().getSeed(), chunkPos.x, chunkPos.z);
 
-        Holder.Reference<Feature> skyIslandFeature = source.getServer().overworld().registryAccess()
-            .lookupOrThrow(Registries.FEATURE)
+        Holder.Reference<ConfiguredFeature<?, ?>> skyIslandFeature = source.getServer().overworld().registryAccess()
+            .lookupOrThrow(Registries.CONFIGURED_FEATURE)
             .get(SkyAdditionsConfiguredFeatures.SPAWN_PLATFORM).get();
 
         if (!skyIslandFeature.value().place(source.getServer().overworld(), source.getServer().overworld().getChunkSource().getGenerator(), random, new BlockPos(x, 0, z))) {
@@ -143,8 +143,8 @@ public class SkyIslandCommand {
     private static void joinIsland(CommandSourceStack source, ServerPlayer player, int x, int z)
             throws CommandSyntaxException {
         BlockPos pos = new BlockPos(x, 0, z);
-        ChunkPos chunkPos = ChunkPos.containing(pos);
-        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.EMPTY);
+        ChunkPos chunkPos = new ChunkPos(pos);
+        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.EMPTY);
         int y;
         Supplier<Integer> spawnHeight = () -> chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 1;
         if (chunk.getPersistedStatus() != ChunkStatus.FULL || (y = spawnHeight.get()) <= chunk.getMinY()) {

@@ -3,6 +3,9 @@ package com.jsorrell.carpetskyadditions.mixin;
 import com.jsorrell.carpetskyadditions.helpers.TraderCamelHelper;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import java.util.Optional;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -11,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
@@ -20,7 +22,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.saveddata.WanderingTraderData;
+import net.minecraft.world.level.storage.ServerLevelData;
+import org.apache.logging.log4j.core.jmx.Server;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,7 +40,17 @@ public abstract class WanderingTraderSpawnerMixin {
     private int currentSpawnTimer;
 
     @Shadow
+    private int spawnChance;
+
+    @Shadow
     private int tickDelay;
+
+    @Shadow
+    @Final
+    private ServerLevelData serverLevelData;
+
+    @Shadow
+    private int spawnDelay;
 
     @Shadow
     @Final
@@ -46,15 +59,15 @@ public abstract class WanderingTraderSpawnerMixin {
     @Shadow
     protected abstract boolean spawn(ServerLevel level);
 
-    @Shadow
-    private WanderingTraderData getTraderData() {
-        throw new AssertionError();
-    }
-
     @Unique
     private boolean usesDefaultSettings() {
         return SkyAdditionsSettings.wanderingTraderSpawnRate == 24000
             && SkyAdditionsSettings.maxWanderingTraderSpawnChance == 0.075;
+    }
+
+    @WrapOperation(method = "spawn", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextInt(I)I"))
+    private int skipSecondChanceCheck(RandomSource instance, int i, Operation<Integer> original) {
+        return 100 < spawnChance ? 0 : instance.nextInt(i);
     }
 
     @Unique
@@ -70,12 +83,13 @@ public abstract class WanderingTraderSpawnerMixin {
         return true;
     }
 
-    @Inject(method = "spawn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/npc/wanderingtrader/WanderingTraderSpawner;hasEnoughSpace(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z"), cancellable = true)
+    @Inject(method = "spawn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/npc/wanderingtrader/WanderingTraderSpawner;hasEnoughSpace(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Z"), cancellable = true, locals = LocalCapture.CAPTURE_FAILSOFT)
     private void spawnTrader(
         ServerLevel serverLevel,
         CallbackInfoReturnable<Boolean> cir,
         @Local Player player,
         @Local(ordinal = 0) BlockPos playerPos,
+        @Local int i,
         @Local PoiManager poiManager,
         @Local Optional<BlockPos> optional,
         @Local(ordinal = 1) BlockPos playerOrMeetingPos,
@@ -90,19 +104,19 @@ public abstract class WanderingTraderSpawnerMixin {
                 return;
             }
 
-            Camel traderCamel = EntityTypes.CAMEL.spawn(serverLevel, spawnPos, EntitySpawnReason.EVENT);
+            Camel traderCamel = EntityType.CAMEL.spawn(serverLevel, spawnPos, EntitySpawnReason.EVENT);
             if (traderCamel != null) {
-                WanderingTrader wanderingTrader = EntityTypes.WANDERING_TRADER.create(serverLevel, EntitySpawnReason.EVENT);
+                WanderingTrader wanderingTrader = EntityType.WANDERING_TRADER.create(serverLevel, EntitySpawnReason.EVENT);
                 if (wanderingTrader != null) {
+                    serverLevelData.setWanderingTraderId(wanderingTrader.getUUID());
                     wanderingTrader.setDespawnDelay(48000);
 
-                    traderCamel.equipItemIfPossible(serverLevel, Items.SADDLE.getDefaultInstance());
+                    traderCamel.equipItemIfPossible(serverLevel,Items.SADDLE.getDefaultInstance());
                     wanderingTrader.setPos(traderCamel.getX(), traderCamel.getY(), traderCamel.getZ());
                     wanderingTrader.setYRot(traderCamel.getYRot());
                     wanderingTrader.setXRot(0.0F);
                     wanderingTrader.startRiding(traderCamel);
                     wanderingTrader.setWanderTarget(playerOrMeetingPos);
-                    wanderingTrader.setHomeTo(playerOrMeetingPos, 16);
                     serverLevel.addFreshEntity(wanderingTrader);
                     cir.setReturnValue(true);
                     return;
@@ -113,23 +127,23 @@ public abstract class WanderingTraderSpawnerMixin {
     }
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
-    public void tick(ServerLevel level, boolean spawnEnemies, CallbackInfo ci) {
+    public void tick(
+        ServerLevel level, boolean spawnEnemies, CallbackInfo ci) {
+
         if (usesDefaultSettings()) {
             return;
         }
 
         ci.cancel();
 
-        if (!level.getGameRules().get(GameRules.SPAWN_WANDERING_TRADERS)) {
+        ServerLevel serverLevel = level;
+
+        if (!serverLevel.getGameRules().get(GameRules.SPAWN_WANDERING_TRADERS)) {
             return;
         }
 
-        WanderingTraderData data = getTraderData();
-        int spawnDelay = data.spawnDelay();
-
         if (SkyAdditionsSettings.wanderingTraderSpawnRate < spawnDelay) {
             spawnDelay = SkyAdditionsSettings.wanderingTraderSpawnRate;
-            data.setSpawnDelay(spawnDelay);
             currentSpawnTimer = Math.min(1200, spawnDelay);
             tickDelay = currentSpawnTimer;
         }
@@ -145,19 +159,16 @@ public abstract class WanderingTraderSpawnerMixin {
         currentSpawnTimer = Math.min(1200, spawnDelay);
         tickDelay = currentSpawnTimer;
 
-        data.setSpawnDelay(spawnDelay);
+        serverLevelData.setWanderingTraderSpawnDelay(spawnDelay);
 
-        if (trySpawn && level.getGameRules().get(GameRules.SPAWN_MOBS)) {
-            int spawnChance = data.spawnChance();
+        if (trySpawn && serverLevel.getGameRules().get(GameRules.SPAWN_MOBS)) {
             if (random.nextInt(100 < spawnChance ? 1000 : 100) < spawnChance && spawn(level)) {
-                data.setSpawnChance(25);
+                spawnChance = 25;
             } else {
-                data.setSpawnChance(
-                    Mth.clamp(
-                        spawnChance + 25,
-                        25,
-                        (int) Math.round(SkyAdditionsSettings.maxWanderingTraderSpawnChance * 1000d)));
+                spawnChance = Mth.clamp(spawnChance + 25, 25,
+                    (int) Math.round(SkyAdditionsSettings.maxWanderingTraderSpawnChance * 1000d));
             }
+            serverLevelData.setWanderingTraderSpawnChance(spawnChance);
         }
     }
 }

@@ -2,23 +2,30 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_count",
-            "count": 1
-          },
+          "functions": [
+            {
+              "add": false,
+              "count": 1,
+              "function": "minecraft:set_count"
+            }
+          ],
           "name": "minecraft:pufferfish"
         }
       ],
       "rolls": 1
     },
     {
-      "condition": {
-        "type": "minecraft:random_chance",
-        "chance": 0.05
-      },
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "chance": 0.05,
+          "condition": "minecraft:random_chance"
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -27,5 +34,6 @@
       ],
       "rolls": 1
     }
-  ]
+  ],
+  "random_sequence": "minecraft:entities/pufferfish"
 }

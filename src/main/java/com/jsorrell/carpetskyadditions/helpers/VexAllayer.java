@@ -12,7 +12,7 @@ import net.minecraft.tags.GameEventTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ConversionParams;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.level.block.Blocks;
@@ -60,10 +60,10 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
     }
 
     protected void convertToAllay() {
-        Allay spawnedAllay = vex.convertTo(EntityTypes.ALLAY, ConversionParams.single(vex, true, true), allay -> {
+        Allay spawnedAllay = vex.convertTo(EntityType.ALLAY, ConversionParams.single(vex, true, true), allay -> {
             if (allay != null) {
                 float pitch =
-                    2.6f + (vex.level().getRandom().nextFloat() - vex.level().getRandom().nextFloat()) * 0.8f;
+                    2.6f + (vex.level().random.nextFloat() - vex.level().random.nextFloat()) * 0.8f;
                 vex.level()
                     .playSound(
                         null,
@@ -108,9 +108,9 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                     vex.getRandomY() + 0.5,
                     vex.getRandomZ(1),
                     5,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
                     1);
             level.playSound(
                     null,
@@ -118,7 +118,7 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                     SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM,
                     SoundSource.HOSTILE,
                     0.1f * (float) numSuccessfulNotes,
-                    (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2f + 1.0f);
+                    (level.random.nextFloat() - level.random.nextFloat()) * 0.2f + 1.0f);
 
             if (5 <= numSuccessfulNotes) {
                 vexAllayed = true;
@@ -130,9 +130,9 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                     vex.getRandomY() + 1,
                     vex.getRandomZ(1),
                     5,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
                     0.2);
             numSuccessfulNotes = 0;
         }

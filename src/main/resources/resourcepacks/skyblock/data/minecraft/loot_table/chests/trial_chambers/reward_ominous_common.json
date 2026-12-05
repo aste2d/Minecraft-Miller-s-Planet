@@ -6,9 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
-          "weight": 6,
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "count": {
@@ -16,15 +14,15 @@
                 "max": 5,
                 "min": 2
               },
-              "type": "minecraft:set_count"
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "minecraft:emerald",
+          "weight": 6
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wind_charge",
-          "weight": 5,
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "count": {
@@ -32,15 +30,15 @@
                 "max": 12,
                 "min": 8
               },
-              "type": "minecraft:set_count"
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "minecraft:wind_charge",
+          "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:tipped_arrow",
-          "weight": 3,
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "count": {
@@ -48,23 +46,24 @@
                 "max": 6,
                 "min": 2
               },
-              "type": "minecraft:set_count"
+              "function": "minecraft:set_count"
             },
             {
-              "id": "minecraft:strong_slowness",
-              "type": "minecraft:set_potion"
+              "function": "minecraft:set_potion",
+              "id": "minecraft:strong_slowness"
             }
-          ]
+          ],
+          "name": "minecraft:tipped_arrow",
+          "weight": 3
         },
         {
           "type": "minecraft:item",
           "weight": 1,
-          "name": "minecraft:ominous_bottle",
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "count": 1,
-              "type": "minecraft:set_count"
+              "function": "minecraft:set_count"
             },
             {
               "amplifier": {
@@ -72,9 +71,10 @@
                 "max": 4,
                 "min": 2
               },
-              "type": "minecraft:set_ominous_bottle_amplifier"
+              "function": "minecraft:set_ominous_bottle_amplifier"
             }
-          ]
+          ],
+          "name": "minecraft:ominous_bottle"
         }
       ],
       "rolls": 1

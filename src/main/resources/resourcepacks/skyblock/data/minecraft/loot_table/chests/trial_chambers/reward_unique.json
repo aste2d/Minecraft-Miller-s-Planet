@@ -8,15 +8,15 @@
           "type": "minecraft:item",
           "name": "minecraft:emerald",
           "weight": 4,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 2,
                 "max": 4
               },
-              "add": false,
-              "type": "minecraft:set_count"
+              "add": false
             }
           ]
         },
