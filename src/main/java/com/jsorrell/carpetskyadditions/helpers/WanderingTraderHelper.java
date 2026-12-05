@@ -1,63 +1,41 @@
 package com.jsorrell.carpetskyadditions.helpers;
 
+import com.google.common.collect.ImmutableMap;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
-import java.util.Optional;
-import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
-import net.minecraft.world.item.ItemStack;
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.ItemCost;
-import net.minecraft.world.item.trading.MerchantOffer;
 
 public class WanderingTraderHelper {
-    public static void addSkyAdditionsTrades(WanderingTrader trader) {
-        if (!SkyAdditionsSettings.tallFlowersFromWanderingTrader
-            && !SkyAdditionsSettings.lavaFromWanderingTrader) {
-            return;
-        }
+    public static Int2ObjectMap<VillagerTrades.ItemListing[]> getTrades() {
+        List<VillagerTrades.ItemListing> tier1Trades =
+                new ArrayList<>(Arrays.asList(VillagerTrades.WANDERING_TRADER_TRADES.get(1)));
+        List<VillagerTrades.ItemListing> tier2Trades =
+                new ArrayList<>(Arrays.asList(VillagerTrades.WANDERING_TRADER_TRADES.get(2)));
+
         if (SkyAdditionsSettings.tallFlowersFromWanderingTrader) {
-            trader.getOffers()
-                .add(
-                    new MerchantOffer(
-                        new ItemCost(Items.EMERALD, 1),
-                        new ItemStack(Items.SUNFLOWER, 1),
-                        12,
-                        1,
-                        0.05f));
-            trader.getOffers()
-                .add(
-                    new MerchantOffer(
-                        new ItemCost(Items.EMERALD, 1),
-                        new ItemStack(Items.LILAC, 1),
-                        12,
-                        1,
-                        0.05f));
-            trader.getOffers()
-                .add(
-                    new MerchantOffer(
-                        new ItemCost(Items.EMERALD, 1),
-                        new ItemStack(Items.ROSE_BUSH, 1),
-                        12,
-                        1,
-                        0.05f));
-            trader.getOffers()
-                .add(
-                    new MerchantOffer(
-                        new ItemCost(Items.EMERALD, 1),
-                        new ItemStack(Items.PEONY, 1),
-                        12,
-                        1,
-                        0.05f));
+            Collections.addAll(
+                    tier1Trades,
+                    new VillagerTrades.ItemsForEmeralds(Items.SUNFLOWER, 1, 1, 12, 1),
+                    new VillagerTrades.ItemsForEmeralds(Items.LILAC, 1, 1, 12, 1),
+                    new VillagerTrades.ItemsForEmeralds(Items.ROSE_BUSH, 1, 1, 12, 1),
+                    new VillagerTrades.ItemsForEmeralds(Items.PEONY, 1, 1, 12, 1));
         }
+
         if (SkyAdditionsSettings.lavaFromWanderingTrader) {
-            trader.getOffers()
-                .add(
-                    new MerchantOffer(
-                        new ItemCost(Items.BUCKET, 1),
-                        Optional.of(new ItemCost(Items.EMERALD, 16)),
-                        new ItemStack(Items.LAVA_BUCKET, 1),
-                        1,
-                        1,
-                        0.05f));
+            tier2Trades.add(
+                    new VillagerTrades.ItemsAndEmeraldsToItems(Items.BUCKET, 1, 16, Items.LAVA_BUCKET, 1, 1, 1));
         }
+
+        return new Int2ObjectOpenHashMap<>(ImmutableMap.of(
+                1,
+                tier1Trades.toArray(new VillagerTrades.ItemListing[0]),
+                2,
+                tier2Trades.toArray(new VillagerTrades.ItemListing[0])));
     }
 }

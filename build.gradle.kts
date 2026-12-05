@@ -1,6 +1,6 @@
 class Versions(properties: ExtraPropertiesExtension) {
   val mod = properties["mod_version"] as String
-  val java = JavaVersion.toVersion(properties["java_version"] as String)
+  val java: JavaVersion = JavaVersion.toVersion(properties["java_version"] as String)
   val minecraft = properties["minecraft_version"] as String
   val minecraftCompatibility = properties["compatible_minecraft_versions"] as String
   val project = "$minecraft-$mod"
@@ -12,7 +12,7 @@ class Versions(properties: ExtraPropertiesExtension) {
 }
 
 plugins {
-  id("net.fabricmc.fabric-loom")
+  id("fabric-loom") version "1.7.4"
 }
 
 val versions = Versions(project.extra)
@@ -20,11 +20,6 @@ val modId = project.extra["mod_id"] as String
 version = versions.project
 
 repositories {
-  maven("https://masa.dy.fi/maven") {
-    content {
-      includeGroup("carpet")
-    }
-  }
   maven("https://api.modrinth.com/maven") {
     content {
       includeGroup("maven.modrinth")
@@ -40,28 +35,40 @@ repositories {
       includeGroup("com.terraformersmc")
     }
   }
+  maven("https://maven.parchmentmc.org") {
+    name = "ParchmentMC"
+    content {
+      includeGroup("org.parchmentmc.data")
+    }
+  }
 }
 
 dependencies {
   minecraft("com.mojang", "minecraft", versions.minecraft)
-  implementation("net.fabricmc", "fabric-loader", versions.fabricLoader)
-  implementation("maven.modrinth", "carpet", versions.carpet)
-
-  // Add fabric-api
-  implementation("net.fabricmc.fabric-api", "fabric-api", versions.fabricApi)
+  mappings(
+    loom.layered {
+      officialMojangMappings()
+    },
+  )
+  modImplementation("net.fabricmc", "fabric-loader", versions.fabricLoader)
+  modImplementation("maven.modrinth", "carpet", versions.carpet)
 
   arrayOf(
     "fabric-object-builder-api-v1",
+    "fabric-events-interaction-v0",
     "fabric-registry-sync-v0",
     "fabric-resource-loader-v0",
     "fabric-transitive-access-wideners-v1",
+    // For ModMenu 10
+    "fabric-screen-api-v1",
+    "fabric-key-binding-api-v1",
     "fabric-lifecycle-events-v1",
-  ).forEach { implementation(fabricApi.module(it, versions.fabricApi)) }
+  ).forEach { modImplementation(fabricApi.module(it, versions.fabricApi)) }
 
-  implementation("me.shedaniel.cloth", "cloth-config-fabric", versions.clothConfig) {
+  modImplementation("me.shedaniel.cloth", "cloth-config-fabric", versions.clothConfig) {
     exclude("net.fabricmc.fabric-api")
   }
-  implementation("com.terraformersmc", "modmenu", versions.modmenu)
+  modImplementation("com.terraformersmc", "modmenu", versions.modmenu)
 }
 
 base {
@@ -70,11 +77,12 @@ base {
 
 tasks {
   processResources {
-    val templateContext = mapOf(
-      "name" to project.extra["mod_name"],
-      "version" to version,
-      "mc_compatibility" to versions.minecraftCompatibility,
-    )
+    val templateContext =
+      mapOf(
+        "name" to project.extra["mod_name"],
+        "version" to version,
+        "mc_compatibility" to versions.minecraftCompatibility,
+      )
 
     inputs.properties(templateContext)
     filesMatching("fabric.mod.json") {
@@ -84,14 +92,13 @@ tasks {
 
   withType<JavaCompile> {
     options.encoding = "UTF-8"
-    options.compilerArgs.addAll(listOf("-Xmaxerrs", "1000"))
+    options.release.set(versions.java.ordinal + 1)
   }
 
   java {
-    toolchain {
-      languageVersion.set(JavaLanguageVersion.of(versions.java.majorVersion))
-    }
     withSourcesJar()
+    sourceCompatibility = versions.java
+    targetCompatibility = versions.java
   }
 
   jar {
@@ -114,21 +121,32 @@ loom {
 tasks.assemble.get().dependsOn(
   tasks.register<Zip>("zipTranslationPack") {
     description = "Zips the Translations resource pack"
-    from("translations-pack")
-    into("assets/$modId/lang") {
-      from("src/main/resources/assets/$modId/lang") {
-        exclude("en_us.json")
+    val tempDir = layout.buildDirectory.dir("translations-pack")
+    copy {
+      into(tempDir)
+      from("translations-pack")
+
+      into("assets/$modId/lang") {
+        from("src/main/resources/assets/$modId/lang") {
+          exclude("en_us.json")
+        }
       }
     }
     archiveClassifier.set("translations")
     group = "build"
+    from(tempDir)
     destinationDirectory.set(base.distsDirectory)
   },
   tasks.register<Zip>("zipSkyBlockDatapack") {
     description = "Zips the SkyBlock datapack"
-    from("src/main/resources/resourcepacks/skyblock")
+    val tempDir = layout.buildDirectory.dir("datapack/skyblock")
+    copy {
+      into(tempDir)
+      from("src/main/resources/resourcepacks/skyblock")
+    }
     archiveClassifier.set("datapack")
     group = "build"
+    from(tempDir)
     destinationDirectory.set(base.distsDirectory)
   },
 )
