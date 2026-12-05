@@ -4,7 +4,6 @@ import com.jsorrell.carpetskyadditions.helpers.LightningConverter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,6 +25,6 @@ public abstract class LightningBoltMixin extends Entity {
             method = "tick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LightningBolt;powerLightningRod()V"))
     private void onBlockStruck(CallbackInfo ci) {
-        LightningConverter.strike(level(), getStrikePosition());
+        LightningConverter.strike(level, getStrikePosition());
     }
 }

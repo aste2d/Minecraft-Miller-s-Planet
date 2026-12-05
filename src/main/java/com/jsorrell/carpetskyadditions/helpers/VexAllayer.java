@@ -1,9 +1,10 @@
 package com.jsorrell.carpetskyadditions.helpers;
 
-import com.jsorrell.carpetskyadditions.advancements.criterion.SkyAdditionsCriteriaTriggers;
+import com.jsorrell.carpetskyadditions.criterion.SkyAdditionsCriteriaTriggers;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -11,8 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.GameEventTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.ConversionParams;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.level.block.Blocks;
@@ -23,8 +23,6 @@ import net.minecraft.world.level.gameevent.EntityPositionSource;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.GameEventListener;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -60,28 +58,23 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
     }
 
     protected void convertToAllay() {
-        Allay spawnedAllay = vex.convertTo(EntityTypes.ALLAY, ConversionParams.single(vex, true, true), allay -> {
-            if (allay != null) {
-                float pitch =
-                    2.6f + (vex.level().getRandom().nextFloat() - vex.level().getRandom().nextFloat()) * 0.8f;
-                vex.level()
-                    .playSound(
-                        null,
-                        vex.position().x(),
-                        vex.position().y(),
-                        vex.position().z(),
-                        SoundEvents.ZOMBIE_VILLAGER_CURE,
-                        SoundSource.HOSTILE,
-                        0.5f,
-                        pitch);
+        Allay allay = vex.convertTo(EntityType.ALLAY, false);
+        if (allay != null) {
+            vex.level.playSound(
+                    null,
+                    vex.position().x(),
+                    vex.position().y(),
+                    vex.position().z(),
+                    SoundEvents.ZOMBIE_VILLAGER_CURE,
+                    SoundSource.HOSTILE,
+                    0.5f,
+                    2.6f + (vex.level.random.nextFloat() - vex.level.random.nextFloat()) * 0.8f);
 
-                AABB criteriaTriggerBox = vex.getBoundingBox().inflate(20, 10, 20);
-                vex.level()
+            AABB criteriaTriggerBox = vex.getBoundingBox().inflate(20, 10, 20);
+            vex.level
                     .getEntitiesOfClass(ServerPlayer.class, criteriaTriggerBox)
                     .forEach(p -> SkyAdditionsCriteriaTriggers.ALLAY_VEX.trigger(p, vex, allay));
-            }
-        });
-
+        }
     }
 
     public int getNote(int noteNum) {
@@ -108,9 +101,9 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                     vex.getRandomY() + 0.5,
                     vex.getRandomZ(1),
                     5,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
                     1);
             level.playSound(
                     null,
@@ -118,7 +111,7 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                     SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM,
                     SoundSource.HOSTILE,
                     0.1f * (float) numSuccessfulNotes,
-                    (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2f + 1.0f);
+                    (level.random.nextFloat() - level.random.nextFloat()) * 0.2f + 1.0f);
 
             if (5 <= numSuccessfulNotes) {
                 vexAllayed = true;
@@ -130,21 +123,23 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
                     vex.getRandomY() + 1,
                     vex.getRandomZ(1),
                     5,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
-                    level.getRandom().nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
+                    level.random.nextGaussian() * 0.02,
                     0.2);
             numSuccessfulNotes = 0;
         }
     }
 
-    public void readFromNbt(ValueInput valueInput) {
-        numSuccessfulNotes = valueInput.getIntOr(NUM_SUCCESSFUL_NOTES_KEY, 0);
+    public void readFromNbt(CompoundTag nbt) {
+        if (nbt.contains(NUM_SUCCESSFUL_NOTES_KEY)) {
+            numSuccessfulNotes = nbt.getInt(NUM_SUCCESSFUL_NOTES_KEY);
+        }
     }
 
-    public void writeToNbt(ValueOutput valueOutput) {
+    public void writeToNbt(CompoundTag nbt) {
         if (SkyAdditionsSettings.allayableVexes) {
-            valueOutput.putInt(NUM_SUCCESSFUL_NOTES_KEY, numSuccessfulNotes);
+            nbt.putInt(NUM_SUCCESSFUL_NOTES_KEY, numSuccessfulNotes);
         }
     }
 
@@ -155,7 +150,7 @@ public class VexAllayer implements InstantListener.InstantListenerConfig {
             Vec3 originPos,
             GameEvent gameEvent,
             GameEvent.Context emitter) {
-        if (SkyAdditionsSettings.allayableVexes && gameEvent.equals(GameEvent.NOTE_BLOCK_PLAY.value())) {
+        if (SkyAdditionsSettings.allayableVexes && gameEvent == GameEvent.NOTE_BLOCK_PLAY) {
             BlockState noteBlockState = level.getBlockState(BlockPos.containing(originPos));
             if (noteBlockState.is(Blocks.NOTE_BLOCK)) {
                 int note = noteBlockState.getValue(NoteBlock.NOTE);
