@@ -6,6 +6,8 @@ import com.jsorrell.carpetskyadditions.gen.feature.SkyAdditionsConfiguredFeature
 import com.jsorrell.carpetskyadditions.settings.Fixers;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import com.jsorrell.carpetskyadditions.settings.SkyBlockDefaults;
+import java.io.IOException;
+import java.nio.file.Path;
 import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -17,35 +19,37 @@ import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.storage.LevelData;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.level.storage.WorldData;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.io.IOException;
-import java.nio.file.Path;
-
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 // Lower priority to ensure loadWorld mixin is called before carpet loads the settings
 @Mixin(value = MinecraftServer.class, priority = 999)
 public abstract class MinecraftServerMixin {
-
+    @Shadow
+    @Final
+    protected WorldData worldData;
 
     @Shadow
-    public abstract Path getWorldPath(LevelResource levelResource);
+    public abstract Path getWorldPath(LevelResource worldSavePath);
 
     @Shadow
-    public abstract LayeredRegistryAccess<RegistryLayer> registries();
+    @Final
+    private LayeredRegistryAccess<RegistryLayer> registries;
 
     @Inject(method = "loadLevel", at = @At("HEAD"))
-    private void fixSettingsFile(CallbackInfo ci) throws IOException {
+    private void fixSettingsFile(CallbackInfo ci) {
         Path worldSavePath = getWorldPath(LevelResource.ROOT);
         // Fix existing settings
         try {
@@ -55,42 +59,55 @@ public abstract class MinecraftServerMixin {
         }
 
         // Write defaults
-        SkyAdditionsConfig config = AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
-        if (config.autoEnableDefaultSettings) {
-            SkyBlockDefaults.writeDefaults(worldSavePath);
+        SkyAdditionsConfig config =
+                AutoConfig.getConfigHolder(SkyAdditionsConfig.class).get();
+        if (config.autoEnableDefaultSettings
+                && registries
+                                .compositeAccess()
+                                .registryOrThrow(Registries.LEVEL_STEM)
+                                .getOrThrow(LevelStem.OVERWORLD)
+                                .generator()
+                        instanceof SkyBlockChunkGenerator
+                && !worldData.overworldData().isInitialized()) {
+            try {
+                SkyBlockDefaults.writeDefaults(worldSavePath);
+            } catch (IOException e) {
+                SkyAdditionsSettings.LOG.error("Failed write default configs", e);
+            }
         }
     }
 
     @Inject(
-        method = "setInitialSpawn",
-        at =
-        @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/world/level/storage/ServerLevelData;setSpawn(Lnet/minecraft/world/level/storage/LevelData$RespawnData;)V",
-            ordinal = 2,
-            shift = At.Shift.AFTER),
-        cancellable = true)
+            method = "setInitialSpawn",
+            locals = LocalCapture.CAPTURE_FAILHARD,
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target =
+                                    "Lnet/minecraft/world/level/storage/ServerLevelData;setSpawn(Lnet/minecraft/core/BlockPos;F)V",
+                            ordinal = 1,
+                            shift = At.Shift.AFTER),
+            cancellable = true)
     private static void generateSpawnPlatform(
-        ServerLevel level,
-        ServerLevelData levelData,
-        boolean bonusChest,
-        boolean debugWorld,
-        net.minecraft.server.level.progress.LevelLoadListener listener,
-        CallbackInfo ci) {
+            ServerLevel level,
+            ServerLevelData levelData,
+            boolean bonusChest,
+            boolean debugWorld,
+            CallbackInfo ci,
+            ServerChunkCache serverChunkManager,
+            ChunkPos spawnChunk,
+            int spawnHeight) {
         ServerChunkCache chunkManager = level.getChunkSource();
         ChunkGenerator chunkGenerator = chunkManager.getGenerator();
         if (!(chunkGenerator instanceof SkyBlockChunkGenerator)) return;
-
-        LevelData.RespawnData respawnData = levelData.getRespawnData();
-        BlockPos worldSpawn = respawnData.pos();
-        ChunkPos spawnChunk = ChunkPos.containing(worldSpawn);
+        BlockPos worldSpawn = spawnChunk.getMiddleBlockPosition(spawnHeight);
 
         WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0));
-        random.setLargeFeatureSeed(level.getSeed(), spawnChunk.x(), spawnChunk.z());
+        random.setLargeFeatureSeed(level.getSeed(), spawnChunk.x, spawnChunk.z);
 
-        Holder.Reference<Feature> spawnPlatformFeature = level.registryAccess()
-            .lookupOrThrow(Registries.FEATURE)
-            .get(SkyAdditionsConfiguredFeatures.SPAWN_PLATFORM).get();
+        Holder.Reference<ConfiguredFeature<?, ?>> spawnPlatformFeature = level.registryAccess()
+                .registryOrThrow(Registries.CONFIGURED_FEATURE)
+                .getHolderOrThrow(SkyAdditionsConfiguredFeatures.SPAWN_PLATFORM);
 
         if (!spawnPlatformFeature.value().place(level, chunkGenerator, random, worldSpawn)) {
             SkyAdditionsSettings.LOG.error("Couldn't generate spawn platform");

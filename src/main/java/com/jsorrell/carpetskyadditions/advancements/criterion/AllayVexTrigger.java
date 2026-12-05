@@ -1,51 +1,54 @@
 package com.jsorrell.carpetskyadditions.advancements.criterion;
 
+import com.google.gson.JsonObject;
 import java.util.Optional;
-
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.advancements.predicates.entity.EntityPredicate;
-import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
+import net.minecraft.advancements.critereon.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.level.storage.loot.LootContext;
 
-public class AllayVexTrigger extends SimpleCriterionTrigger<AllayVexTrigger.@org.jetbrains.annotations.NotNull Conditions> {
-
+@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+public class AllayVexTrigger extends SimpleCriterionTrigger<AllayVexTrigger.TriggerInstance> {
     public void trigger(ServerPlayer player, Vex vex, Allay allay) {
-
         LootContext vexLootContext = EntityPredicate.createContext(player, vex);
         LootContext allayLootContext = EntityPredicate.createContext(player, allay);
-
-        trigger(player, conditions -> conditions.matches(vexLootContext, allayLootContext));
+        trigger(player, triggerInstance -> triggerInstance.matches(vexLootContext, allayLootContext));
     }
 
     @Override
-    public Codec<AllayVexTrigger.Conditions> codec() {
-        return AllayVexTrigger.Conditions.CODEC;
+    public TriggerInstance createInstance(
+            JsonObject json, Optional<ContextAwarePredicate> player, DeserializationContext context) {
+        Optional<ContextAwarePredicate> vexPredicate = EntityPredicate.fromJson(json, "vex", context);
+        Optional<ContextAwarePredicate> allayPredicate = EntityPredicate.fromJson(json, "allay", context);
+        return new TriggerInstance(player, vexPredicate, allayPredicate);
     }
 
-    public record Conditions(Optional<Holder<LootItemCondition>> player, Optional<Holder<LootItemCondition>> vex,
-                                    Optional<Holder<LootItemCondition>> allay) implements SimpleCriterionTrigger.SimpleInstance {
+    public static class TriggerInstance extends AbstractCriterionTriggerInstance {
+        private final Optional<ContextAwarePredicate> vex;
+        private final Optional<ContextAwarePredicate> allay;
 
-        public static final Codec<AllayVexTrigger.Conditions> CODEC = RecordCodecBuilder.create(
-                instance -> instance.group(
-                        Codec.optionalField("player", LootItemCondition.CODEC, false)
-                                .forGetter(AllayVexTrigger.Conditions::player),
-                        Codec.optionalField("vex", LootItemCondition.CODEC, false)
-                                .forGetter(AllayVexTrigger.Conditions::vex),
-                        Codec.optionalField("allay", LootItemCondition.CODEC, false)
-                                .forGetter(AllayVexTrigger.Conditions::allay))
-                        .apply(instance, AllayVexTrigger.Conditions::new));
+        public TriggerInstance(
+                Optional<ContextAwarePredicate> player,
+                Optional<ContextAwarePredicate> vex,
+                Optional<ContextAwarePredicate> allay) {
+            super(player);
+            this.vex = vex;
+            this.allay = allay;
+        }
 
         public boolean matches(LootContext vexContext, LootContext allayContext) {
-            boolean vexMatches = vex.map(v -> v.value().test(vexContext)).orElse(true); // Defaults to true if no predicate
-            boolean allayMatches = allay.map(a -> a.value().test(allayContext)).orElse(true); // Defaults to true if no predicate
+            return (vex.isEmpty() || vex.get().matches(vexContext))
+                    && (allay.isEmpty() || allay.get().matches(allayContext));
+        }
 
-            return vexMatches && allayMatches;
+        @Override
+        public JsonObject serializeToJson() {
+            JsonObject jsonObject = super.serializeToJson();
+
+            vex.ifPresent(v -> jsonObject.add("vex", v.toJson()));
+            allay.ifPresent(a -> jsonObject.add("allay", a.toJson()));
+            return jsonObject;
         }
     }
 }
