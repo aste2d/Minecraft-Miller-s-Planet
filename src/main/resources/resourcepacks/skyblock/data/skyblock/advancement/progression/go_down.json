@@ -17,24 +17,26 @@
     "is_low": {
       "trigger": "minecraft:tick",
       "conditions": {
-        "player": {
-          "predicate": {
-            "location": {
-              "dimension": "minecraft:overworld",
-              "position": {
-                "y": {
-                  "min": 63,
-                  "max": 64
+        "player": [
+          {
+            "predicate": {
+              "location": {
+                "dimension": "minecraft:overworld",
+                "position": {
+                  "y": {
+                    "min": 63,
+                    "max": 64
+                  }
+                },
+                "fluid": {
+                  "fluids": "minecraft:water"
                 }
-              },
-              "fluid": {
-                "fluids": "minecraft:water"
               }
-            }
-          },
-          "entity": "this",
-          "type": "minecraft:entity_properties"
-        }
+            },
+            "entity": "this",
+            "condition": "minecraft:entity_properties"
+          }
+        ]
       }
     }
   }

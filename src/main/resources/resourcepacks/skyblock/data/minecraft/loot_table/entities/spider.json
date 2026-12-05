@@ -8,24 +8,24 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0,
                 "max": 2
               },
-              "add": false,
-              "type": "minecraft:set_count"
+              "add": false
             },
             {
+              "function": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 0.0,
-                "max": 1.0
-              },
-              "type": "minecraft:enchanted_count_increase"
+                "min": 0,
+                "max": 1
+              }
             }
           ]
         }
@@ -38,31 +38,33 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:spider_eye",
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": -1,
                 "max": 1
               },
-              "add": false,
-              "type": "minecraft:set_count"
+              "add": false
             },
             {
+              "function": "minecraft:enchanted_count_increase",
               "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 0.0,
-                "max": 1.0
-              },
-              "type": "minecraft:enchanted_count_increase"
+                "min": 0,
+                "max": 1
+              }
             }
           ]
         }
       ],
-      "condition": {
-        "type": "minecraft:killed_by_player"
-      }
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -72,35 +74,32 @@
           "name": "minecraft:cobweb"
         }
       ],
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:killed_by_player"
-          },
-          {
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "passenger": {
+              "minecraft:entity_type": "#minecraft:skeletons"
+            }
+          }
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:entity_properties",
             "entity": "this",
             "predicate": {
               "passenger": {
-                "minecraft:entity_type": "#minecraft:skeletons"
+                "nbt": "{Health:0f}"
               }
-            },
-            "type": "minecraft:entity_properties"
-          },
-          {
-            "term": {
-              "entity": "this",
-              "predicate": {
-                "passenger": {
-                  "nbt": "{Health:0f}"
-                }
-              },
-              "type": "minecraft:entity_properties"
-            },
-            "type": "minecraft:inverted"
+            }
           }
-        ]
-      }
+        }
+      ]
     }
   ],
   "random_sequence": "minecraft:entities/spider"

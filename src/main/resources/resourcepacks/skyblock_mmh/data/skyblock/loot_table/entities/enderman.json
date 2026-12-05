@@ -10,24 +10,28 @@
             {
               "type": "minecraft:item",
               "name": "minecraft:large_fern",
-              "condition": {
-                "entity": "this",
-                "predicate": {
-                  "nbt": "{carriedBlockState:{Name:\"minecraft:large_fern\"}}"
-                },
-                "type": "minecraft:entity_properties"
-              }
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{carriedBlockState:{Name:\"minecraft:large_fern\"}}"
+                  }
+                }
+              ]
             },
             {
               "type": "minecraft:item",
               "name": "minecraft:tall_grass",
-              "condition": {
-                "entity": "this",
-                "predicate": {
-                  "nbt": "{carriedBlockState:{\"Name\":\"minecraft:tall_grass\"}}"
-                },
-                "type": "minecraft:entity_properties"
-              }
+              "conditions": [
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{carriedBlockState:{\"Name\":\"minecraft:tall_grass\"}}"
+                  }
+                }
+              ]
             }
           ]
         }

@@ -23,30 +23,32 @@
     "follow_water": {
       "trigger": "minecraft:tick",
       "conditions": {
-        "player": {
-          "type": "minecraft:entity_properties",
-          "entity": "this",
-          "predicate": {
-            "location": {
-              "dimension": "minecraft:overworld",
-              "position": {
-                "y": {
-                  "max": 62
+        "player": [
+          {
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "dimension": "minecraft:overworld",
+                "position": {
+                  "y": {
+                    "max": 62
+                  }
+                },
+                "fluid": {
+                  "fluids": "minecraft:flowing_water"
                 }
               },
-              "fluid": {
-                "fluids": "minecraft:flowing_water"
-              }
-            },
-            "minecraft:type_specific/player": {
-              "advancements": {
-                "skyblock:progression/cobblestone": {
-                  "break_seabed": true
+              "minecraft:type_specific/player": {
+                "advancements": {
+                  "skyblock:progression/cobblestone": {
+                    "break_seabed": true
+                  }
                 }
               }
-            }
+            },
+            "condition": "minecraft:entity_properties"
           }
-        }
+        ]
       }
     }
   },

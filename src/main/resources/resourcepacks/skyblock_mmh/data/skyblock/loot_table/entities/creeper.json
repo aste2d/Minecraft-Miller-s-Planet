@@ -10,63 +10,73 @@
           "children": [
             {
               "type": "minecraft:tag",
+              "name": "skyblock:creeper_drop_music_discs_ancient_city",
               "expand": true,
-              "condition": {
-                "predicate": {
-                  "structures": "minecraft:ancient_city"
-                },
-                "type": "minecraft:location_check"
-              },
-              "items": "#skyblock:creeper_drop_music_discs_ancient_city"
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "structures": "minecraft:ancient_city"
+                  }
+                }
+              ]
             },
             {
               "type": "minecraft:tag",
+              "name": "skyblock:creeper_drop_music_discs_bastion",
               "expand": true,
-              "condition": {
-                "predicate": {
-                  "structures": "minecraft:bastion_remnant"
-                },
-                "type": "minecraft:location_check"
-              },
-              "items": "#skyblock:creeper_drop_music_discs_bastion"
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "structures": "minecraft:bastion_remnant"
+                  }
+                }
+              ]
             },
             {
               "type": "minecraft:tag",
+              "name": "skyblock:creeper_drop_music_discs_stronghold",
               "expand": true,
-              "condition": {
-                "predicate": {
-                  "structures": "minecraft:stronghold"
-                },
-                "type": "minecraft:location_check"
-              },
-              "items": "#skyblock:creeper_drop_music_discs_stronghold"
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "structures": "minecraft:stronghold"
+                  }
+                }
+              ]
             },
             {
               "type": "minecraft:tag",
+              "name": "skyblock:creeper_drop_music_discs_trial_chambers",
               "expand": true,
-              "condition": {
-                "predicate": {
-                  "structures": "minecraft:trial_chambers"
-                },
-                "type": "minecraft:location_check"
-              },
-              "items": "#skyblock:creeper_drop_music_discs_trial_chambers"
+              "conditions": [
+                {
+                  "condition": "minecraft:location_check",
+                  "predicate": {
+                    "structures": "minecraft:trial_chambers"
+                  }
+                }
+              ]
             },
             {
               "type": "minecraft:tag",
-              "expand": true,
-              "items": "#minecraft:creeper_drop_music_discs"
+              "name": "minecraft:creeper_drop_music_discs",
+              "expand": true
             }
           ]
         }
       ],
-      "condition": {
-        "entity": "attacker",
-        "predicate": {
-          "minecraft:entity_type": "#minecraft:skeletons"
-        },
-        "type": "minecraft:entity_properties"
-      }
+      "conditions": [
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {
+            "minecraft:entity_type": "#minecraft:skeletons"
+          }
+        }
+      ]
     }
   ]
 }

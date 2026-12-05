@@ -49,7 +49,7 @@ public record SkyAdditionsLocationPredicate(
 
     private boolean doDesertPyramidCheck(ServerLevel level, BlockPos blueTerracottaPos, boolean sendDebugMessage) {
         StructureTemplate template = level.getServer()
-            .getStructureTemplateManager()
+            .getStructureManager()
             .get(new SkyAdditionsResourceLocation("desert_pyramid").getResourceLocation())
             .orElseThrow();
         BlockPos centerOffset = new BlockPos(

@@ -2,26 +2,28 @@
   "type": "minecraft:entity",
   "pools": [
     {
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1,
                 "min": 0
-              }
+              },
+              "function": "minecraft:set_count"
             },
             {
-              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1.0,
-                "min": 0.0
+                "max": 1,
+                "min": 0
               },
-              "enchantment": "minecraft:looting"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:rotten_flesh"
@@ -30,26 +32,28 @@
       "rolls": 1
     },
     {
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
-          "modifier": [
+          "functions": [
             {
-              "type": "minecraft:set_count",
+              "add": false,
               "count": {
                 "type": "minecraft:uniform",
                 "max": 1,
                 "min": 0
-              }
+              },
+              "function": "minecraft:set_count"
             },
             {
-              "type": "minecraft:enchanted_count_increase",
               "count": {
                 "type": "minecraft:uniform",
-                "max": 1.0,
-                "min": 0.0
+                "max": 1,
+                "min": 0
               },
-              "enchantment": "minecraft:looting"
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ],
           "name": "minecraft:gold_nugget"
@@ -58,24 +62,22 @@
       "rolls": 1
     },
     {
-      "condition": {
-        "type": "minecraft:all_of",
-        "terms": [
-          {
-            "type": "minecraft:killed_by_player"
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:random_chance_with_enchanted_bonus",
+          "enchanted_chance": {
+            "type": "minecraft:linear",
+            "base": 0.035,
+            "per_level_above_first": 0.01
           },
-          {
-            "type": "minecraft:random_chance_with_enchanted_bonus",
-            "enchanted_chance": {
-              "type": "minecraft:linear",
-              "base": 0.035,
-              "per_level_above_first": 0.01
-            },
-            "enchantment": "minecraft:looting",
-            "unenchanted_chance": 0.025
-          }
-        ]
-      },
+          "enchantment": "minecraft:looting",
+          "unenchanted_chance": 0.025
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -84,5 +86,6 @@
       ],
       "rolls": 1
     }
-  ]
+  ],
+  "random_sequence": "minecraft:entities/zombified_piglin"
 }
