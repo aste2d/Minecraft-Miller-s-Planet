@@ -11,7 +11,7 @@
       "translate": "Let There Be Light"
     },
     "description": {
-      "translate": "Obtain every light source"
+      "translate": "Obtain Every Light Source"
     },
     "frame": "challenge"
   },
@@ -815,114 +815,6 @@
           {
             "items": [
               "minecraft:waxed_oxidized_copper_bulb"
-            ]
-          }
-        ]
-      }
-    },
-    "copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "exposed_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:exposed_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "weathered_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:weathered_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "oxidized_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:oxidized_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "waxed_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:waxed_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "waxed_exposed_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:waxed_exposed_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "waxed_weathered_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:waxed_weathered_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "waxed_oxidized_copper_lantern": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:waxed_oxidized_copper_lantern"
-            ]
-          }
-        ]
-      }
-    },
-    "copper_torch": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:copper_torch"
             ]
           }
         ]

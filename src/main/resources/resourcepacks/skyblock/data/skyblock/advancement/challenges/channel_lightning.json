@@ -11,7 +11,7 @@
       "translate": "Lightning Conqueror"
     },
     "description": {
-      "translate": "Use your Channeling Trident to take down Creepers, Guardians, Mooshrooms, Zombified Piglins, and Witches during a Thunderstorm"
+      "translate": "Use your channeling trident to take down creepers, guardians, mooshrooms, zombified piglins, and witches during a thunderstorm"
     },
     "frame": "challenge"
   },
@@ -19,202 +19,167 @@
     "lightning_creeper": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "player": {
-          "type": "minecraft:all_of",
-          "terms": [
-            {
-              "entity": "this",
-              "predicate": {
-                "equipment": {
-                  "mainhand": {
-                    "items": "minecraft:trident",
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:channeling"
-                        }
-                      ]
-                    }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "mainhand": {
+                  "items": "minecraft:trident",
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:channeling"
+                      }
+                    ]
                   }
                 }
-              },
-              "type": "minecraft:entity_properties"
-            },
-            {
-              "raining": true,
-              "thundering": true,
-              "type": "minecraft:weather_check"
+              }
             }
-          ]
-        },
-        "entity": {
-          "entity": "this",
-          "predicate": {
-            "nbt": "{powered:1b}",
-            "minecraft:entity_type": "minecraft:creeper"
           },
-          "type": "minecraft:entity_properties"
+          {
+            "condition": "minecraft:weather_check",
+            "raining": true,
+            "thundering": true
+          }
+        ],
+        "entity": {
+          "type": "minecraft:creeper",
+          "nbt": "{powered:1b}"
         }
       }
     },
     "lightning_guardian": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "player": {
-          "type": "minecraft:all_of",
-          "terms": [
-            {
-              "entity": "this",
-              "predicate": {
-                "equipment": {
-                  "mainhand": {
-                    "items": "minecraft:trident",
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:channeling"
-                        }
-                      ]
-                    }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "mainhand": {
+                  "items": "minecraft:trident",
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:channeling"
+                      }
+                    ]
                   }
                 }
-              },
-              "type": "minecraft:entity_properties"
-            },
-            {
-              "raining": true,
-              "thundering": true,
-              "type": "minecraft:weather_check"
+              }
             }
-          ]
-        },
-        "entity": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "minecraft:elder_guardian"
           },
-          "type": "minecraft:entity_properties"
+          {
+            "condition": "minecraft:weather_check",
+            "raining": true,
+            "thundering": true
+          }
+        ],
+        "entity": {
+          "type": "minecraft:elder_guardian"
         }
       }
     },
     "lightning_mooshroom": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "player": {
-          "type": "minecraft:all_of",
-          "terms": [
-            {
-              "entity": "this",
-              "predicate": {
-                "equipment": {
-                  "mainhand": {
-                    "items": "minecraft:trident",
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:channeling"
-                        }
-                      ]
-                    }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "mainhand": {
+                  "items": "minecraft:trident",
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:channeling"
+                      }
+                    ]
                   }
                 }
-              },
-              "type": "minecraft:entity_properties"
-            },
-            {
-              "raining": true,
-              "thundering": true,
-              "type": "minecraft:weather_check"
+              }
             }
-          ]
-        },
-        "entity": {
-          "entity": "this",
-          "predicate": {
-            "nbt": "{Type:\"brown\"}",
-            "minecraft:entity_type": "minecraft:mooshroom"
           },
-          "type": "minecraft:entity_properties"
+          {
+            "condition": "minecraft:weather_check",
+            "raining": true,
+            "thundering": true
+          }
+        ],
+        "entity": {
+          "type": "minecraft:mooshroom",
+          "nbt": "{Type:\"brown\"}"
         }
       }
     },
     "lightning_pig": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "player": {
-          "type": "minecraft:all_of",
-          "terms": [
-            {
-              "entity": "this",
-              "predicate": {
-                "equipment": {
-                  "mainhand": {
-                    "items": "minecraft:trident",
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:channeling"
-                        }
-                      ]
-                    }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "mainhand": {
+                  "items": "minecraft:trident",
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:channeling"
+                      }
+                    ]
                   }
                 }
-              },
-              "type": "minecraft:entity_properties"
-            },
-            {
-              "raining": true,
-              "thundering": true,
-              "type": "minecraft:weather_check"
+              }
             }
-          ]
-        },
-        "entity": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "minecraft:zombified_piglin"
           },
-          "type": "minecraft:entity_properties"
+          {
+            "condition": "minecraft:weather_check",
+            "raining": true,
+            "thundering": true
+          }
+        ],
+        "entity": {
+          "type": "minecraft:zombified_piglin"
         }
       }
     },
     "lightning_villager": {
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
-        "player": {
-          "type": "minecraft:all_of",
-          "terms": [
-            {
-              "entity": "this",
-              "predicate": {
-                "equipment": {
-                  "mainhand": {
-                    "items": "minecraft:trident",
-                    "predicates": {
-                      "minecraft:enchantments": [
-                        {
-                          "enchantments": "minecraft:channeling"
-                        }
-                      ]
-                    }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "equipment": {
+                "mainhand": {
+                  "items": "minecraft:trident",
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:channeling"
+                      }
+                    ]
                   }
                 }
-              },
-              "type": "minecraft:entity_properties"
-            },
-            {
-              "raining": true,
-              "thundering": true,
-              "type": "minecraft:weather_check"
+              }
             }
-          ]
-        },
-        "entity": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "minecraft:witch"
           },
-          "type": "minecraft:entity_properties"
+          {
+            "condition": "minecraft:weather_check",
+            "raining": true,
+            "thundering": true
+          }
+        ],
+        "entity": {
+          "type": "minecraft:witch"
         }
       }
     }

@@ -10,6 +10,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -29,13 +30,12 @@ public record SkyAdditionsLocationCheck(Optional<SkyAdditionsLocationPredicate> 
             .apply(instance, SkyAdditionsLocationCheck::new));
 
     @Override
-    @SuppressWarnings("unchecked")
-    public @NotNull MapCodec<? extends LootItemCondition> codec() {
-        return (MapCodec<? extends LootItemCondition>) (MapCodec<?>) CODEC;
+    public @NotNull LootItemConditionType getType() {
+        return SkyAdditionsLootItemConditions.LOCATION_CHECK;
     }
 
     public boolean test(LootContext lootContext) {
-        Vec3 origin = lootContext.getOptional(LootContextParams.ORIGIN);
+        Vec3 origin = lootContext.getParameter(LootContextParams.ORIGIN);
         return predicate.isEmpty() || predicate
             .get()
             .matches(

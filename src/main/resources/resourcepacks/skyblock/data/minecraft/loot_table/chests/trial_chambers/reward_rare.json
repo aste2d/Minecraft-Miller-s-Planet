@@ -6,9 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
-          "weight": 4,
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "count": {
@@ -16,95 +14,95 @@
                 "max": 4,
                 "min": 2
               },
-              "type": "minecraft:set_count"
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "minecraft:emerald",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:shield",
-          "weight": 4,
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "damage": {
                 "type": "minecraft:uniform",
-                "max": 1.0,
+                "max": 1,
                 "min": 0.5
               },
-              "type": "minecraft:set_damage"
+              "function": "minecraft:set_damage"
             }
-          ]
+          ],
+          "name": "minecraft:shield",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:bow",
-          "weight": 3,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:enchant_with_levels",
               "levels": {
                 "type": "minecraft:uniform",
                 "max": 15,
                 "min": 5
               },
-              "options": "#minecraft:on_random_loot",
-              "type": "minecraft:enchant_with_levels"
+              "options": "#minecraft:on_random_loot"
             }
-          ]
+          ],
+          "name": "minecraft:bow",
+          "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:crossbow",
-          "weight": 2,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:enchant_with_levels",
               "levels": {
                 "type": "minecraft:uniform",
                 "max": 20,
                 "min": 5
               },
-              "options": "#minecraft:on_random_loot",
-              "type": "minecraft:enchant_with_levels"
+              "options": "#minecraft:on_random_loot"
             }
-          ]
+          ],
+          "name": "minecraft:crossbow",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "type": "minecraft:uniform",
+                "max": 10,
+                "min": 0
+              },
+              "options": "#minecraft:on_random_loot"
+            }
+          ],
           "name": "minecraft:iron_axe",
-          "weight": 2,
-          "modifier": [
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
             {
+              "function": "minecraft:enchant_with_levels",
               "levels": {
                 "type": "minecraft:uniform",
                 "max": 10,
                 "min": 0
               },
-              "options": "#minecraft:on_random_loot",
-              "type": "minecraft:enchant_with_levels"
+              "options": "#minecraft:on_random_loot"
             }
-          ]
-        },
-        {
-          "type": "minecraft:item",
+          ],
           "name": "minecraft:iron_chestplate",
-          "weight": 2,
-          "modifier": [
-            {
-              "levels": {
-                "type": "minecraft:uniform",
-                "max": 10,
-                "min": 0
-              },
-              "options": "#minecraft:on_random_loot",
-              "type": "minecraft:enchant_with_levels"
-            }
-          ]
+          "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_carrot",
-          "weight": 2,
-          "modifier": [
+          "functions": [
             {
               "add": false,
               "count": {
@@ -112,16 +110,17 @@
                 "max": 2,
                 "min": 1
               },
-              "type": "minecraft:set_count"
+              "function": "minecraft:set_count"
             }
-          ]
+          ],
+          "name": "minecraft:golden_carrot",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
-          "weight": 2,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:sharpness",
                 "minecraft:bane_of_arthropods",
@@ -129,27 +128,28 @@
                 "minecraft:fortune",
                 "minecraft:silk_touch",
                 "minecraft:feather_falling"
-              ],
-              "type": "minecraft:enchant_randomly"
+              ]
             }
-          ]
+          ],
+          "name": "minecraft:book",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:book",
-          "weight": 2,
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:enchant_randomly",
               "options": [
                 "minecraft:riptide",
                 "minecraft:loyalty",
                 "minecraft:channeling",
                 "minecraft:impaling",
                 "minecraft:mending"
-              ],
-              "type": "minecraft:enchant_randomly"
+              ]
             }
-          ]
+          ],
+          "name": "minecraft:book",
+          "weight": 2
         }
       ],
       "rolls": 1

@@ -9,7 +9,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -101,7 +100,6 @@ public class SkyBlockStructures {
             if (rotation != Rotation.NONE) {
                 block = block.rotate(rotation);
             }
-            level.getChunk(blockPos).setInhabitedTime(6000);
             level.setBlock(blockPos, block, Block.UPDATE_CLIENTS);
             return blockPos;
         }
@@ -215,7 +213,7 @@ public class SkyBlockStructures {
                 bounds);
 
             // Place trial spawner
-            addBlock(
+            BlockPos.MutableBlockPos trialSpawnerPos = addBlock(
                 level,
                 Blocks.TRIAL_SPAWNER.defaultBlockState(),
                 10, 0, 0,
@@ -223,6 +221,18 @@ public class SkyBlockStructures {
 
             level.getServer().submit(() -> {
 
+                BlockEntity trialSpawnerEntity = level.getBlockEntity(trialSpawnerPos);
+                if (trialSpawnerEntity instanceof TrialSpawnerBlockEntity spawner) {
+                    // Create NBT with the proper config structure
+                    CompoundTag configNbt = new CompoundTag();
+                    configNbt.putString("normal_config", "minecraft:trial_chamber/breeze/normal");
+                    configNbt.putString("ominous_config", "minecraft:trial_chamber/breeze/ominous");
+                    // Use the TrialSpawner's load method which properly handles the config
+                    ValueInput valueInput = TagValueInput.create(null, level.registryAccess(), configNbt);
+                    spawner.getTrialSpawner().load(valueInput);
+
+                    spawner.setChanged();
+                }
 
                 BlockEntity vaultEntity = level.getBlockEntity(vaultPos);
 
@@ -277,7 +287,6 @@ public class SkyBlockStructures {
             BlockPos.MutableBlockPos spawnerAbsolutePos =
                 offsetPos(spawnerPos.getX(), spawnerPos.getY(), spawnerPos.getZ());
             if (bounds.isInside(spawnerAbsolutePos)) {
-                level.getChunk(spawnerAbsolutePos).setInhabitedTime(6000);
                 level.setBlock(spawnerAbsolutePos, Blocks.SPAWNER.defaultBlockState(), Block.UPDATE_CLIENTS);
                 BlockEntity blockEntity = level.getBlockEntity(spawnerAbsolutePos);
                 if (blockEntity instanceof SpawnerBlockEntity spawnerEntity) {
@@ -289,13 +298,13 @@ public class SkyBlockStructures {
 
     public static class SilverfishSpawnerStructure extends SpawnerStructure {
         public SilverfishSpawnerStructure(StructurePiece piece) {
-            super(piece, new BlockPos(5, 3, 9), EntityTypes.SILVERFISH);
+            super(piece, new BlockPos(5, 3, 9), EntityType.SILVERFISH);
         }
     }
 
     public static class MagmaCubeSpawner extends SpawnerStructure {
         public MagmaCubeSpawner(StructurePiece piece) {
-            super(piece, new BlockPos(11, 7, 19), EntityTypes.MAGMA_CUBE);
+            super(piece, new BlockPos(11, 7, 19), EntityType.MAGMA_CUBE);
         }
     }
 }

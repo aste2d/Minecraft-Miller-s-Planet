@@ -1,6 +1,5 @@
-accessWidener	v1	official
+accessWidener	v1	named
 extendable	class	net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
 
-accessible class	net/minecraft/world/entity/monster/Enderman$EndermanTakeBlockGoal
-accessible class	net/minecraft/world/entity/monster/Enderman$EndermanLeaveBlockGoal
-accessible	field	net/minecraft/world/level/levelgen/RandomState	router	Lnet/minecraft/world/level/levelgen/NoiseRouter;
+accessible class	net/minecraft/world/entity/monster/EnderMan$EndermanTakeBlockGoal
+accessible class	net/minecraft/world/entity/monster/EnderMan$EndermanLeaveBlockGoal

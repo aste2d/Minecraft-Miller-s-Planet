@@ -29,7 +29,7 @@
     "LavaFluidMixin",
     "LightningBoltMixin",
     "MinecraftServerMixin",
-    "NetherPortalBlockMixin",
+    "MissingDimensionFixMixin",
     "PaleOakSaplingMixin",
     "PlacementContextMixin",
     "PortalForcerMixin",
@@ -38,7 +38,8 @@
     "RemoveBlockGoalMixin",
     "SaplingBlockMixin",
     "SchemasMixin",
-    "ServerLevelMixin",
+    "SchemaV2551Mixin",
+    "SchemaV2832Mixin",
     "ServerPropertiesHandlerMixin",
     "SinglePoolElementAccessor",
     "SmallDripleafBlockMixin",
@@ -51,7 +52,9 @@
     "VexMixin",
     "WanderingTraderAccessor",
     "WanderingTraderMixin",
-    "WanderingTraderSpawnerMixin"
+    "WanderingTraderSpawnerMixin",
+    "NetherPortalBlockMixin",
+    "ServerLevelMixin"
   ],
   "client": [
     "CreateWorldScreenMixin"
