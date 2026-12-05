@@ -7,13 +7,13 @@
       "translate": "Open Heart"
     },
     "description": {
-      "translate": "Grow a Pale Oak Sapling near an Open Eye Blossom to create a Creaking Heart"
+      "translate": "Grow a pale oak sapling near an open eye blossom to create a creaking heart."
     },
     "frame": "goal"
   },
   "parent": "skyblock:progression/wandering_trader",
   "criteria": {
-    "creaking_heart": {
+    "allay_vex": {
       "trigger": "carpetskyadditions:creaking_heart"
     }
   }

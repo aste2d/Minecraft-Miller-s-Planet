@@ -11,7 +11,7 @@
     },
     "show_toast": false,
     "announce_to_chat": false,
-    "background": "minecraft:block/bedrock"
+    "background": "minecraft:textures/block/gray_concrete.png"
   },
   "criteria": {
     "join_skyblock_world": {

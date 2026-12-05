@@ -12,9 +12,7 @@
     "BlocksMixin",
     "CamelMixin",
     "ChunkGeneratorAccessor",
-    "DeadBushToBushMixin",
     "DispensePotionBehaviorMixin",
-    "DolphinAccessorMixin",
     "DolphinMixin",
     "DrownedMixin",
     "EnchantmentHelperMixin",
@@ -29,7 +27,7 @@
     "LavaFluidMixin",
     "LightningBoltMixin",
     "MinecraftServerMixin",
-    "NetherPortalBlockMixin",
+    "MissingDimensionFixMixin",
     "PaleOakSaplingMixin",
     "PlacementContextMixin",
     "PortalForcerMixin",
@@ -38,7 +36,8 @@
     "RemoveBlockGoalMixin",
     "SaplingBlockMixin",
     "SchemasMixin",
-    "ServerLevelMixin",
+    "SchemaV2551Mixin",
+    "SchemaV2832Mixin",
     "ServerPropertiesHandlerMixin",
     "SinglePoolElementAccessor",
     "SmallDripleafBlockMixin",
@@ -51,7 +50,10 @@
     "VexMixin",
     "WanderingTraderAccessor",
     "WanderingTraderMixin",
-    "WanderingTraderSpawnerMixin"
+    "WanderingTraderSpawnerMixin",
+    "WorldGenSettingsHeightAndBiomeFixMixin",
+    "NetherPortalBlockMixin",
+    "ServerLevelMixin"
   ],
   "client": [
     "CreateWorldScreenMixin"

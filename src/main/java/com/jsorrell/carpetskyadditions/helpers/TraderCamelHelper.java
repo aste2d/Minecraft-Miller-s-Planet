@@ -8,15 +8,14 @@ import com.jsorrell.carpetskyadditions.tags.SkyAdditionsBiomeTags;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.ActivityData;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.behavior.*;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal;
 import net.minecraft.world.entity.animal.camel.Camel;
 import net.minecraft.world.entity.animal.camel.CamelAi;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
-import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.level.Level;
@@ -111,7 +110,7 @@ public class TraderCamelHelper {
                 if (!vehicle.onGround()) return false;
             }
 
-            if (villager.wasHurtRecently()) {
+            if (villager.hurtMarked) {
                 return false;
             } else {
                 Player player = villager.getTradingPlayer();
@@ -135,20 +134,15 @@ public class TraderCamelHelper {
         }
 
         private static void initCoreActivity(Brain<Camel> brain) {
-            ActivityData<Camel> core =
-                ActivityData.create(
+            brain.addActivity(
                     Activity.CORE,
                     0,
-                    ImmutableList.of(
-                        new Swim<>(0.8F),
-                        new CamelAi.CamelPanic(4.0F),
-                        new LookAtTargetSink(45, 90),
-                        new MoveToTargetSink()));
-            brain.addActivity(
-                core.activityType(),
-                core.behaviorPriorityPairs(),
-                core.conditions(),
-                core.memoriesToEraseWhenStopped());
+                ImmutableList.of(
+                    new Swim<>(0.8F),
+                    new CamelAi.CamelPanic(4.0F),
+                    new LookAtTargetSink(45, 90),
+                    new MoveToTargetSink()
+                ));
         }
     }
 }

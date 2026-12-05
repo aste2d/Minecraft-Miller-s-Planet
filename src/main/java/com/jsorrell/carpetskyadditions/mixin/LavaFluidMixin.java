@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.LavaFluid;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(LavaFluid.class)
 public class LavaFluidMixin {
@@ -39,7 +41,7 @@ public class LavaFluidMixin {
                             SoundEvents.AMETHYST_BLOCK_PLACE,
                             SoundSource.BLOCKS,
                             1.0f,
-                            0.5f + level.getRandom().nextFloat() * 1.2f);
+                            0.5f + level.random.nextFloat() * 1.2f);
 
                     AABB criteriaTriggerBox = new AABB(pos).inflate(50, 20, 50);
                     level.getEntitiesOfClass(ServerPlayer.class, criteriaTriggerBox)

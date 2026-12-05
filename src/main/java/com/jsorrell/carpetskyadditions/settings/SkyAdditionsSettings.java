@@ -87,12 +87,12 @@ public class SkyAdditionsSettings {
     /* Blaze will turn into Breeze when going from nether to overworld. Won't affect nametagged entities */
     @Rule(categories = FEATURE)
     @SkyAdditionsSetting("true")
-    public static boolean blazeToBreeze = true;
+    public static boolean blazeToBreeze = false;
 
     /* Growing a pale oak sapling near an open eye blossom produces a creaking heart */
     @Rule(categories = FEATURE)
     @SkyAdditionsSetting("true")
-    public static boolean paleBlossomCreakingHeart = true;
+    public static boolean paleBlossomCreakingHeart = false;
 
     /* Dolphins Find Hearts of the Sea */
     @Rule(categories = FEATURE)
@@ -175,11 +175,6 @@ public class SkyAdditionsSettings {
 
     @Rule(categories = FEATURE)
     @SkyAdditionsSetting("true")
-    public static boolean doDeadBushToBush = true;
-
-
-    @Rule(categories = FEATURE)
-    @SkyAdditionsSetting("true")
     public static boolean renewableEchoShards = false;
 
     private static class AllayableVexesFixer extends SettingFixer {
@@ -232,9 +227,6 @@ public class SkyAdditionsSettings {
 
     public static boolean doRenewableDeepslate = false;
     public static boolean renewableDeepslateFromSplash = false;
-
-
-
 
     @Rule(categories = FEATURE)
     @SkyAdditionsSetting("true")
@@ -340,7 +332,6 @@ public class SkyAdditionsSettings {
         rules.put("renewableEchoShards", true);
         rules.put("foxesSpawnWithSweetBerriesChance", 0.2);
         rules.put("saplingsDieOnSand", true);
-        rules.put("doDeadBushToBush", true);
         rules.put("renewableHeartsOfTheSea", true);
         rules.put("renewableDiamonds", true);
         rules.put("rammingWart", true);

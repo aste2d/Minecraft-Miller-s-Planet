@@ -1,20 +1,20 @@
 package com.jsorrell.carpetskyadditions.advancements.criterion;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.advancements.predicates.entity.EntityPredicate;
-import net.minecraft.advancements.triggers.SimpleCriterionTrigger;
-import net.minecraft.server.level.ServerPlayer;
-import org.jetbrains.annotations.NotNull;
-
 import java.util.Optional;
 
-public class CreakingHeartTrigger extends SimpleCriterionTrigger<CreakingHeartTrigger.@org.jetbrains.annotations.NotNull Conditions> {
+import com.jsorrell.carpetskyadditions.util.SkyAdditionsResourceLocation;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.advancements.critereon.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+
+public class CreakingHeartTrigger extends SimpleCriterionTrigger<CreakingHeartTrigger.Conditions> {
+
+    static final ResourceLocation ID = new SkyAdditionsResourceLocation("creaking_heart").getResourceLocation();
 
     @Override
-    public @NotNull Codec<CreakingHeartTrigger.Conditions> codec() {
+    public Codec<CreakingHeartTrigger.Conditions> codec() {
         return CreakingHeartTrigger.Conditions.CODEC;
     }
 
@@ -22,12 +22,12 @@ public class CreakingHeartTrigger extends SimpleCriterionTrigger<CreakingHeartTr
         trigger(player, conditions -> true);
     }
 
-    public record Conditions(Optional<Holder<LootItemCondition>> player)
+    public static record Conditions(Optional<ContextAwarePredicate> player)
         implements SimpleCriterionTrigger.SimpleInstance {
 
         public static final Codec<CreakingHeartTrigger.Conditions> CODEC = RecordCodecBuilder.create(
             instance -> instance.group(
-                    Codec.optionalField("player", LootItemCondition.CODEC, false)
+                    Codec.optionalField("player",EntityPredicate.ADVANCEMENT_CODEC, false)
                         .forGetter(CreakingHeartTrigger.Conditions::player))
                 .apply(instance, CreakingHeartTrigger.Conditions::new));
 
