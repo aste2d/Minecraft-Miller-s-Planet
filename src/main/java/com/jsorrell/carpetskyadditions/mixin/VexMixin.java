@@ -7,15 +7,11 @@ import java.util.function.BiConsumer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -33,7 +29,6 @@ public abstract class VexMixin extends Monster implements InstantListener.Instan
         return vexAllayer;
     }
 
-    @Unique
     @SuppressWarnings("ConstantConditions")
     private Vex asVex() {
         if ((Monster) this instanceof Vex vex) {
@@ -52,21 +47,19 @@ public abstract class VexMixin extends Monster implements InstantListener.Instan
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void readMixinNbt(ValueInput valueInput, CallbackInfo ci) {
-        vexAllayer.readFromNbt(valueInput);
+    private void readMixinNbt(CompoundTag nbt, CallbackInfo ci) {
+        vexAllayer.readFromNbt(nbt);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void writeMixinNbt(ValueOutput valueOutput, CallbackInfo ci) {
-        vexAllayer.writeToNbt(valueOutput);
+    private void writeMixinNbt(CompoundTag nbt, CallbackInfo ci) {
+        vexAllayer.writeToNbt(nbt);
     }
 
     @Override
     public void updateDynamicGameEventListener(BiConsumer<DynamicGameEventListener<?>, ServerLevel> listenerConsumer) {
-        if (level() instanceof ServerLevel serverLevel) {
+        if (level instanceof ServerLevel serverLevel) {
             listenerConsumer.accept(vexAllayer.getGameEventHandler(), serverLevel);
         }
     }
-
-
 }

@@ -1,8 +1,6 @@
 {
   "pack": {
-    "pack_format": 121,
-    "min_format": 121,
-    "max_format": 121,
-    "description": "Acacia - CarpetSkyAdditions"
+    "pack_format": 10,
+    "description": "Acacia start - Also enable SkyBlock datapack"
   }
 }

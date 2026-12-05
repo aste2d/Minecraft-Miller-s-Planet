@@ -29,16 +29,15 @@
   ],
   "accessWidener": "carpetskyadditions.accesswidener",
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "java": ">=25",
+    "fabricloader": "*",
     "minecraft": "${mc_compatibility}",
     "carpet": "*",
     "fabric-object-builder-api-v1": "*",
-    "fabric-events-interaction-v0": "*",
     "fabric-registry-sync-v0": "*",
     "fabric-resource-loader-v0": "*",
     "fabric-transitive-access-wideners-v1": "*",
-    "cloth-config2": "*"
+    "cloth-config2": "*",
+    "fabric-events-interaction-v0": "*"
   },
   "suggests": {
     "modmenu": "*"

@@ -1,0 +1,23 @@
+{
+  "parent": "aste:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "adv.aste.integration.loaded.millers_planet.title",
+      "fallback": "Miller's Planet"
+    },
+    "description": {
+      "translate": "adv.aste.integration.loaded.millers_planet.description",
+      "fallback": "Explore a shallow ocean and build a world from a tiny island."
+    },
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "loaded": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

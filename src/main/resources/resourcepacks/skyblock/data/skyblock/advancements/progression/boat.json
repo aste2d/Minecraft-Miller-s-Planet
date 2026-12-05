@@ -1,0 +1,21 @@
+{
+  "parent": "skyblock:progression/go_down",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_boat"
+    },
+    "title": {
+      "translate": "advancements.millersplanet.boat.title",
+      "fallback": "Let's Build a Boat"
+    },
+    "description": {
+      "translate": "advancements.millersplanet.boat.description",
+      "fallback": "Craft a boat or a bamboo raft"
+    }
+  },
+  "criteria": {
+    "craft_boat": {
+      "trigger": "carpetskyadditions:craft_boat"
+    }
+  }
+}
