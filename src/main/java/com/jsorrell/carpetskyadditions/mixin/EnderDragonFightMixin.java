@@ -4,12 +4,11 @@ import com.jsorrell.carpetskyadditions.gen.SkyBlockChunkGenerator;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Shulker;
-import net.minecraft.world.level.dimension.end.EnderDragonFight;
+import net.minecraft.world.level.dimension.end.EndDragonFight;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.jetbrains.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
@@ -20,26 +19,26 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(EnderDragonFight.class)
+@Mixin(EndDragonFight.class)
 public class EnderDragonFightMixin {
     @Shadow
-    private boolean hasPreviouslyKilledDragon;
+    private boolean previouslyKilled;
 
     @Shadow
     @Final
     private ServerLevel level;
 
     @Shadow
-    private @Nullable BlockPos exitPortalLocation;
+    private @Nullable BlockPos portalLocation;
 
     @Inject(method = "spawnExitPortal", at = @At(value = "HEAD"))
-    private void setExitPortalLocation(boolean openPortal, CallbackInfo ci) {
+    private void setExitPortalLocation(boolean previouslyKilled, CallbackInfo ci) {
         if (level.getChunkSource().getGenerator() instanceof SkyBlockChunkGenerator chunkGenerator) {
-            if (exitPortalLocation == null) {
+            if (portalLocation == null) {
                 int y = chunkGenerator.getBaseHeightInEquivalentNoiseWorld(
                                 0, 0, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, level)
                         - 1;
-                exitPortalLocation = BlockPos.ZERO.atY(y);
+                portalLocation = BlockPos.ZERO.atY(y);
             }
         }
     }
@@ -49,14 +48,16 @@ public class EnderDragonFightMixin {
             at =
                     @At(
                             value = "FIELD",
-                            target = "Lnet/minecraft/world/level/dimension/end/EnderDragonFight;hasPreviouslyKilledDragon:Z",
+                            target = "Lnet/minecraft/world/level/dimension/end/EndDragonFight;previouslyKilled:Z",
                             opcode = Opcodes.PUTFIELD))
     private void spawnShulkerOnDragonReKill(EnderDragon dragon, CallbackInfo ci) {
-        if (SkyAdditionsSettings.shulkerSpawnsOnDragonKill && exitPortalLocation != null) {
-            BlockPos shulkerPosition = exitPortalLocation.offset(0, 4, 0);
-            if (hasPreviouslyKilledDragon && level.getBlockState(shulkerPosition).isAir()) {
-                Shulker shulker = EntityTypes.SHULKER.create(level, null, shulkerPosition, EntitySpawnReason.EVENT, true, false);
-                if (level.noCollision(shulker)) {
+        if (SkyAdditionsSettings.shulkerSpawnsOnDragonKill) {
+            // On top of bedrock pillar
+            BlockPos shulkerPosition = portalLocation.offset(0, 4, 0);
+            if (previouslyKilled && level.getBlockState(shulkerPosition).isAir()) {
+                Shulker shulker =
+                        EntityType.SHULKER.create(level, null, null, shulkerPosition, MobSpawnType.EVENT, true, false);
+                if (shulker != null && level.noCollision(shulker)) {
                     level.addFreshEntity(shulker);
                 }
             }
