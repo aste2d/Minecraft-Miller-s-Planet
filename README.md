@@ -4,7 +4,7 @@
 
 ![Miller's Planet](https://cdn.modrinth.com/data/cached_images/60754cb0aebf10e8c556efc59d12403c8ed6257c_0.webp)
 
-Miller's Planet is a fork of [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions). It replaces the empty space beneath skyblock islands with terrain and shallow fluid layers, while retaining progression from limited starting resources.
+Miller's Planet is an independently maintained fork of [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions). It replaces the empty space beneath skyblock islands with terrain and shallow fluid layers, while retaining progression from limited starting resources.
 
 Read in other languages: [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
 
@@ -20,6 +20,24 @@ Read in other languages: [简体中文](https://github.com/aste2d/Minecraft-Mill
 
 The Overworld's stone and shallow water provide a surface below the islands. Players can reach the stone layer and build outward from it. The Nether uses lava instead of water and remains hazardous.
 
+## Advancements
+
+![Selected Miller’s Planet advancements](docs/images/advancements-en.png)
+
+<details>
+<summary>Advancement relationships and maintenance</summary>
+
+- **Into the Shallows**　Keeps `skyblock:progression/go_down`. The description quotes *Interstellar*. Both default Oak and No Tree use the same shallow-ocean trigger.
+- **Let’s Build a Boat**　New `skyblock:progression/boat`, under Into the Shallows. Craft a boat or bamboo raft.
+- **Who Needs to Pray for Rain?**　Keeps `skyblock:progression/water_bucket` under Into the Shallows. It still triggers when you obtain a water bucket.
+- **It Spreads**　`skyblock:progression/natural_ice` is now directly under Into the Shallows. It riffs on the vanilla sculk advancement `minecraft:adventure/kill_mob_near_sculk_catalyst`. Water must freeze naturally within 16 blocks.
+- **Going Down 2.0**　Keeps `skyblock:progression/cobblestone`, which previously displayed **Space Age**. Break the seabed, then follow the flowing water down.
+- **Going Down 1.0**　Repurposes `skyblock:progression/trapdoor` (formerly **Crawling Down**) under **A Sea of Lava**. In the Nether, place a block directly beneath a closed, top-half wooden trapdoor.
+- **Hot to Handle → A Sea of Lava**　`skyblock:progression/lava_bucket` follows **Big Hero 6**. The toolsmith, weaponsmith and armorer gift tables mark their lava buckets. Receiving a marked bucket permanently unlocks Nether portals for that player in a Miller’s Planet world.
+- **aste**　`aste:loaded/millers_planet` is a catalog entry under `aste:root`. The gameplay tree starts at `skyblock:progression/root`.
+
+</details>
+
 ## Design intent
 
 I made this fork for a survival multiplayer server where players had different levels of experience with technical Minecraft. The lower terrain layers make the starting conditions less punishing while keeping the goal of obtaining resources from a small beginning. The shallow ocean is inspired by Miller's Planet in *Interstellar*.
@@ -27,9 +45,11 @@ I made this fork for a survival multiplayer server where players had different l
 <details>
 <summary>Installation and compatibility</summary>
 
+Enable the built-in `carpetskyadditions:skyblock` data pack in Miller’s Planet worlds to use the progression tree and the Nether unlock.
+
 Download the release for your Minecraft version from [Modrinth](https://modrinth.com/mod/carpet-sky-additions-millers-planet/versions). Install its required dependencies, including [Fabric Carpet](https://modrinth.com/mod/carpet).
 
-Do not install the original Carpet Sky Additions alongside this fork. Follow the original project's setup instructions, using this fork's file in its place. Report problems specific to this fork in this repository, rather than to the upstream developers.
+Do not install the original Carpet Sky Additions alongside this fork. Follow the original project's setup instructions, using this fork's file in its place. Report Miller’s Planet bugs and feature requests on [GitHub Issues](https://github.com/aste2d/Minecraft-Miller-s-Planet/issues).
 
 </details>
 

@@ -5,8 +5,6 @@ import static net.minecraft.commands.Commands.literal;
 
 import carpet.utils.CommandHelper;
 import com.jsorrell.carpetskyadditions.gen.feature.SkyAdditionsConfiguredFeatures;
-import com.jsorrell.carpetskyadditions.gen.feature.SkyAdditionsFeatures;
-import com.jsorrell.carpetskyadditions.gen.feature.SpawnPlatformFeatureConfiguration;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import com.jsorrell.carpetskyadditions.util.SkyAdditionsText;
 import com.mojang.brigadier.CommandDispatcher;
@@ -22,6 +20,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.*;
@@ -34,12 +34,11 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.storage.LevelData;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
 public class SkyIslandCommand {
-    private static final SimpleCommandExceptionType FAILED_EXCEPTION =
-            new SimpleCommandExceptionType(SkyAdditionsText.translatable("commands.skyisland.new.failed"));
     private static final SimpleCommandExceptionType ISLAND_NOT_CREATED =
             new SimpleCommandExceptionType(SkyAdditionsText.translatable("commands.skyisland.not_created"));
 
@@ -71,17 +70,16 @@ public class SkyIslandCommand {
         ChunkPos chunkPos = SkyIslandPositionContainer.getChunk(islandNum);
         int x = chunkPos.getMiddleBlockX();
         int z = chunkPos.getMiddleBlockZ();
-        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.EMPTY);
-        if (chunk.getStatus() != ChunkStatus.FULL) {
+        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.EMPTY);
+        if (chunk.getPersistedStatus() != ChunkStatus.FULL) {
             throw ISLAND_NOT_CREATED.create();
         }
 
         MutableComponent text = ComponentUtils.wrapInSquareBrackets(
                         SkyAdditionsText.translatable("commands.skyisland.locate.coordinates", x, z))
                 .withStyle(style -> style.withColor(ChatFormatting.GREEN)
-                        .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/tp @s " + x + " ~ " + z))
-                        .withHoverEvent(new HoverEvent(
-                                HoverEvent.Action.SHOW_TEXT, Component.translatable("chat.coordinates.tooltip"))));
+                        .withClickEvent(new ClickEvent.SuggestCommand("/tp @s " + x + " ~ " + z))
+                        .withHoverEvent(new HoverEvent.ShowText(Component.translatable("chat.coordinates.tooltip"))));
         source.sendSuccess(
                 () -> SkyAdditionsText.translatable("commands.skyisland.locate.success", islandNum, text), false);
 
@@ -91,32 +89,14 @@ public class SkyIslandCommand {
         return Mth.floor(Mth.sqrt(xOff * xOff + zOff * zOff));
     }
 
-    // First look for a sky_island configured feature
-    // Then try taking the spawn platform's config and using the platformConfig value if it is of type "spawn_platform"
-    // Otherwise, just generate the spawn_platform configured feature
-    private static ConfiguredFeature<?, ?> getIslandFeature(Registry<ConfiguredFeature<?, ?>> cfr) {
-        ConfiguredFeature<?, ?> skyIslandCF = cfr.get(SkyAdditionsConfiguredFeatures.SKY_ISLAND);
-        if (skyIslandCF != null) {
-            return skyIslandCF;
-        }
 
-        ConfiguredFeature<?, ?> spawnPlatformCF = cfr.getOrThrow(SkyAdditionsConfiguredFeatures.SPAWN_PLATFORM);
-        // try to get the platform out
-        if (spawnPlatformCF.feature().equals(SkyAdditionsFeatures.SPAWN_PLATFORM)) {
-            SpawnPlatformFeatureConfiguration config = (SpawnPlatformFeatureConfiguration) spawnPlatformCF.config();
-            return new ConfiguredFeature<>(SkyAdditionsFeatures.LOCATABLE_STRUCTURE, config.platformConfig());
-        } else {
-            return spawnPlatformCF;
-        }
-    }
-
-    private static int newIsland(CommandSourceStack source) throws CommandSyntaxException {
+    private static int newIsland(CommandSourceStack source) {
         int max = SkyIslandPositionContainer.getNumIslands();
         Optional<ImmutablePair<Integer, ChunkPos>> islandOpt = IntStream.range(1, max)
                 .mapToObj(i -> ImmutablePair.of(i, SkyIslandPositionContainer.getChunk(i)))
                 .filter(i -> {
-                    ChunkAccess chunk = source.getLevel().getChunk(i.right.x, i.right.z, ChunkStatus.EMPTY);
-                    return chunk.getStatus() == ChunkStatus.EMPTY;
+                    ChunkAccess chunk = source.getLevel().getChunk(i.right.x(), i.right.z(), ChunkStatus.EMPTY);
+                    return chunk.getPersistedStatus() == ChunkStatus.EMPTY;
                 })
                 .findFirst();
         if (islandOpt.isEmpty()) {
@@ -129,16 +109,20 @@ public class SkyIslandCommand {
         int z = chunkPos.getMiddleBlockZ();
 
         // Load the target area
-        source.getLevel().getChunkSource().addRegionTicket(TicketType.UNKNOWN, chunkPos, 2, chunkPos);
-        Registry<ConfiguredFeature<?, ?>> configuredFeatureRegistry =
-                source.getServer().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
-        ConfiguredFeature<?, ?> skyIslandFeature = getIslandFeature(configuredFeatureRegistry);
-        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0));
-        random.setLargeFeatureSeed(source.getLevel().getSeed(), chunkPos.x, chunkPos.z);
+        source.getLevel().getChunkSource().addTicketWithRadius(TicketType.UNKNOWN, chunkPos, 2);
+        Registry<Feature> configuredFeatureRegistry =
+                source.getServer().registryAccess().lookupOrThrow(Registries.FEATURE);
 
-        if (!skyIslandFeature.place(
-                source.getLevel(), source.getLevel().getChunkSource().getGenerator(), random, new BlockPos(x, 0, z))) {
-            throw FAILED_EXCEPTION.create();
+        //Feature skyIslandFeature = getIslandFeature(configuredFeatureRegistry);
+        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0));
+        random.setLargeFeatureSeed(source.getLevel().getSeed(), chunkPos.x(), chunkPos.z());
+
+        Holder.Reference<Feature> skyIslandFeature = source.getServer().overworld().registryAccess()
+            .lookupOrThrow(Registries.FEATURE)
+            .get(SkyAdditionsConfiguredFeatures.SPAWN_PLATFORM).get();
+
+        if (!skyIslandFeature.value().place(source.getServer().overworld(), source.getServer().overworld().getChunkSource().getGenerator(), random, new BlockPos(x, 0, z))) {
+            SkyAdditionsSettings.LOG.error("Couldn't generate new island");
         }
 
         Supplier<Component> feedback =
@@ -159,19 +143,19 @@ public class SkyIslandCommand {
     private static void joinIsland(CommandSourceStack source, ServerPlayer player, int x, int z)
             throws CommandSyntaxException {
         BlockPos pos = new BlockPos(x, 0, z);
-        ChunkPos chunkPos = new ChunkPos(pos);
-        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x, chunkPos.z, ChunkStatus.EMPTY);
+        ChunkPos chunkPos = ChunkPos.containing(pos);
+        ChunkAccess chunk = source.getLevel().getChunk(chunkPos.x(), chunkPos.z(), ChunkStatus.EMPTY);
         int y;
         Supplier<Integer> spawnHeight = () -> chunk.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) + 1;
-        if (chunk.getStatus() != ChunkStatus.FULL || (y = spawnHeight.get()) <= chunk.getMinBuildHeight()) {
+        if (chunk.getPersistedStatus() != ChunkStatus.FULL || (y = spawnHeight.get()) <= chunk.getMinY()) {
             throw ISLAND_NOT_CREATED.create();
         }
-        player.teleportToWithTicket(x + 0.5, y, z + 0.5);
+        player.teleportTo(x + 0.5, y, z + 0.5);
         if (!player.isFallFlying()) {
             player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.0, 1.0));
             player.setOnGround(true);
         }
-        player.setRespawnPosition(player.level().dimension(), new BlockPos(x, y, z), 0f, true, false);
+        player.setRespawnPosition(new ServerPlayer.RespawnConfig(new LevelData.RespawnData(new GlobalPos(player.level().dimension(),new BlockPos(x, y, z)),0f, 0f), false), false);
     }
 
     public abstract static class SkyIslandPositionContainer {

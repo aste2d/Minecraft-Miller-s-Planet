@@ -6,6 +6,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -28,6 +30,7 @@ public abstract class FallingBlockEntityMixin extends Entity {
         super(entityType, level);
     }
 
+    @Unique
     private void compactEntityToDiamonds(Entity entity) {
         if (entity instanceof ItemEntity e
                 && e.getItem().is(Items.COAL_BLOCK)
@@ -48,7 +51,7 @@ public abstract class FallingBlockEntityMixin extends Entity {
             method = "causeFallDamage",
             at = @At(value = "INVOKE", target = "Ljava/util/List;forEach(Ljava/util/function/Consumer;)V"))
     private void compactCoalToDiamonds(
-            float fallDistance, float multiplier, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+            double fallDistance, float multiplier, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
         if (SkyAdditionsSettings.renewableDiamonds) {
             if (blockState.is(BlockTags.ANVIL)) {
                 Predicate<Entity> coalBlockPredicate = entity -> entity instanceof ItemEntity itemEntity

@@ -1,0 +1,31 @@
+{
+  "parent": "skyblock:progression/village_hero",
+  "display": {
+    "icon": {
+      "id": "minecraft:lava_bucket"
+    },
+    "title": {
+      "translate": "advancements.millersplanet.lava_bucket.title",
+      "fallback": "Hot to Handle"
+    },
+    "description": {
+      "translate": "advancements.millersplanet.lava_bucket.description",
+      "fallback": "Receive a lava bucket as a gift from a smith to unlock the Nether"
+    }
+  },
+  "criteria": {
+    "received_gift_lava": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lava_bucket",
+            "predicates": {
+              "minecraft:custom_data": "{millers_planet_gift_lava:1b}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

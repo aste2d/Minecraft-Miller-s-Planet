@@ -1,0 +1,609 @@
+{
+  "parent": "skyblock:challenges/root",
+  "rewards": {
+    "function": "skyblock:advancement_rewards/silence_armor_trim_smithing_template"
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:jukebox"
+    },
+    "title": {
+      "translate": "Air Tunes"
+    },
+    "description": {
+      "translate": "Play every Music Disc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "play_13": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_13"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_cat": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_cat"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_blocks": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_blocks"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_chirp": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_chirp"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_far": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_far"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_mall": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_mall"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_mellohi": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_mellohi"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_stal": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_stal"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_strad": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_strad"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_ward": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_ward"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_11": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_11"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_wait": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_wait"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_otherside": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_otherside"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_5": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_5"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_pigstep": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_pigstep"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_relic": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_relic"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_creator": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_creator"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_creator_music_box": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_creator_music_box"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    },
+    "play_precipice": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "predicate": {
+                "block": {
+                  "blocks": [
+                    "minecraft:jukebox"
+                  ],
+                  "state": {
+                    "has_record": "true"
+                  }
+                }
+              },
+              "type": "minecraft:location_check"
+            },
+            {
+              "predicate": {
+                "items": [
+                  "minecraft:music_disc_precipice"
+                ]
+              },
+              "type": "minecraft:match_tool"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "parent": "skyblock:progression/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancements.millersplanet.go_down.title",
+      "fallback": "Into the Shallows"
+    },
+    "description": {
+      "translate": "advancements.millersplanet.go_down.description",
+      "fallback": "Every hour we spend on that planet will be seven years back on Earth."
+    }
+  },
+  "criteria": {
+    "is_low": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "predicate": {
+            "location": {
+              "dimension": "minecraft:overworld",
+              "position": {
+                "y": {
+                  "min": 63,
+                  "max": 64
+                }
+              },
+              "fluid": {
+                "fluids": "minecraft:water"
+              }
+            }
+          },
+          "entity": "this",
+          "type": "minecraft:entity_properties"
+        }
+      }
+    }
+  }
+}

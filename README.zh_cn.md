@@ -4,7 +4,7 @@
 
 ![Miller's Planet](https://cdn.modrinth.com/data/cached_images/60754cb0aebf10e8c556efc59d12403c8ed6257c_0.webp)
 
-Miller's Planet 是 [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions) 的分支。它在空岛下方的空旷区域生成地层和浅层流体，同时保留从有限起始资源逐步发展的玩法。
+Miller's Planet 是 [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions) 的独立维护分支。它在空岛下方的空旷区域生成地层和浅层流体，同时保留从有限起始资源逐步发展的玩法。
 
 Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
 
@@ -20,6 +20,24 @@ Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-
 
 主世界的石头与浅水在空岛下方提供落脚处。玩家可以到达石层，并从那里向外扩建。下界使用熔岩，仍然存在危险。
 
+## 进度展示
+
+![米勒星球进度展示](docs/images/advancements-zh-cn.png)
+
+<details>
+<summary>与旧进度、原版进度的关系</summary>
+
+- **踏入浅海**　沿用 `skyblock:progression/go_down`，描述引用《星际穿越》。默认橡树与无树开局的触发条件相同。
+- **造出船吧**　新增 `skyblock:progression/boat`，挂在「踏入浅海」下。合成船或竹筏即可解锁。
+- **谁还需要求雨？**　原「无需求雨」，沿用 `skyblock:progression/water_bucket`，挂在「踏入浅海」下。获得一桶水即可。
+- **它蔓延了**　`skyblock:progression/natural_ice` 现在直接挂在「踏入浅海」下。标题呼应原版幽匿进度 `minecraft:adventure/kill_mob_near_sculk_catalyst`，条件是 16 格内水面自然结冰。
+- **人往低处走2.0**　沿用原「航空时代」的 `skyblock:progression/cobblestone`。破开海床后，顺着水流往下探索。
+- **人往低处走1.0**　沿用原活板门进度 `skyblock:progression/trapdoor`，移到「熔岩之海」下。在下界的关闭状态上半部木质活板门正下方放置一个方块。
+- **炙手可热 → 熔岩之海**　`skyblock:progression/lava_bucket` 接在「村庄英雄」后。工具匠、武器匠和盔甲匠的赠礼熔岩桶带有来源标记。玩家收到后才会永久解锁米勒星球世界的下界传送门。
+- **aste**　`aste:loaded/millers_planet` 在 `aste:root` 下登记此模组。玩法进度仍在独立的 `skyblock:progression/root` 标签页。
+
+</details>
+
 ## 设计初衷
 
 我为一个生存多人服务器制作了这个分支，服务器里的玩家对技术玩法有不同的熟悉程度。底部地层降低了起步时的惩罚，同时保留从少量资源开始、逐步获取各种物品的目标。浅海的外观来自《星际穿越》中的米勒星。
@@ -27,9 +45,11 @@ Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-
 <details>
 <summary>安装与兼容性</summary>
 
+在米勒星球世界启用内置的 `carpetskyadditions:skyblock` 数据包，即可使用进度树和下界解锁规则。
+
 从 [Modrinth](https://modrinth.com/mod/carpet-sky-additions-millers-planet/versions) 下载匹配 Minecraft 版本的文件，并安装该版本所需依赖，包括 [Fabric Carpet](https://modrinth.com/mod/carpet)。
 
-不要同时安装原版 Carpet Sky Additions。按原项目的设置说明操作，并使用本分支的文件替代原文件。本分支特有的问题请反馈到本仓库，不要反馈给上游开发者。
+不要同时安装原版 Carpet Sky Additions。按原项目的设置说明操作，并使用本分支的文件替代原文件。米勒星球的问题和功能建议请提交到本项目的 [GitHub Issues](https://github.com/aste2d/Minecraft-Miller-s-Planet/issues)。
 
 </details>
 

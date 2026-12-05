@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:woodland_mansion_map"
+    },
+    "title": {
+      "translate": "Treasure Map to Nowhere"
+    },
+    "description": {
+      "translate": "Follow a Woodland Explorer Map to a Woodland Mansion"
+    },
+    "frame": "challenge"
+  },
+  "parent": "skyblock:challenges/root",
+  "criteria": {
+    "enter_mansion": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "predicate": {
+            "structures": "minecraft:mansion"
+          },
+          "type": "minecraft:location_check"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "skyblock:advancement_rewards/vex_armor_trim_smithing_template"
+  }
+}

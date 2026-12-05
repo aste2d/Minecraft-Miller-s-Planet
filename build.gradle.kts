@@ -1,12 +1,9 @@
-import com.diffplug.gradle.spotless.YamlExtension.JacksonYamlGradleConfig
-
 class Versions(properties: ExtraPropertiesExtension) {
   val mod = properties["mod_version"] as String
-  val java: JavaVersion = JavaVersion.toVersion(properties["java_version"] as String)
+  val java = JavaVersion.toVersion(properties["java_version"] as String)
   val minecraft = properties["minecraft_version"] as String
   val minecraftCompatibility = properties["compatible_minecraft_versions"] as String
   val project = "$minecraft-$mod"
-  val parchmentMappings = properties["parchment_mappings"] as String
   val fabricLoader = properties["loader_version"] as String
   val fabricApi = properties["fabric_version"] as String
   val carpet = properties["carpet_core_version"] as String
@@ -15,10 +12,7 @@ class Versions(properties: ExtraPropertiesExtension) {
 }
 
 plugins {
-  id("fabric-loom") version "1.7-SNAPSHOT"
-  id("com.diffplug.spotless") version "latest.release"
-  id("org.jetbrains.changelog") version "latest.release"
-  id("com.modrinth.minotaur") version "latest.release"
+  id("net.fabricmc.fabric-loom")
 }
 
 val versions = Versions(project.extra)
@@ -31,6 +25,11 @@ repositories {
       includeGroup("carpet")
     }
   }
+  maven("https://api.modrinth.com/maven") {
+    content {
+      includeGroup("maven.modrinth")
+    }
+  }
   maven("https://maven.shedaniel.me") {
     content {
       includeGroup("me.shedaniel.cloth")
@@ -41,54 +40,41 @@ repositories {
       includeGroup("com.terraformersmc")
     }
   }
-  maven("https://maven.parchmentmc.org") {
-    name = "ParchmentMC"
-    content {
-      includeGroup("org.parchmentmc.data")
-    }
-  }
 }
 
 dependencies {
   minecraft("com.mojang", "minecraft", versions.minecraft)
-  mappings(
-    loom.layered {
-      officialMojangMappings()
-      parchment("org.parchmentmc.data:parchment-${versions.parchmentMappings}@zip")
-    },
-  )
-  modImplementation("net.fabricmc", "fabric-loader", versions.fabricLoader)
-  modImplementation("carpet", "fabric-carpet", versions.carpet)
+  implementation("net.fabricmc", "fabric-loader", versions.fabricLoader)
+  implementation("maven.modrinth", "carpet", versions.carpet)
+
+  // Add fabric-api
+  implementation("net.fabricmc.fabric-api", "fabric-api", versions.fabricApi)
 
   arrayOf(
     "fabric-object-builder-api-v1",
     "fabric-registry-sync-v0",
     "fabric-resource-loader-v0",
     "fabric-transitive-access-wideners-v1",
-    // For ModMenu 10
-    "fabric-screen-api-v1",
-    "fabric-key-binding-api-v1",
     "fabric-lifecycle-events-v1",
-  ).forEach { modImplementation(fabricApi.module(it, versions.fabricApi)) }
+  ).forEach { implementation(fabricApi.module(it, versions.fabricApi)) }
 
-  modImplementation("me.shedaniel.cloth", "cloth-config-fabric", versions.clothConfig) {
+  implementation("me.shedaniel.cloth", "cloth-config-fabric", versions.clothConfig) {
     exclude("net.fabricmc.fabric-api")
   }
-  modImplementation("com.terraformersmc", "modmenu", versions.modmenu)
+  implementation("com.terraformersmc", "modmenu", versions.modmenu)
 }
 
 base {
-  archivesName.set(modId)
+  archivesName.set("minecraft-millers-planet")
 }
 
 tasks {
   processResources {
-    val templateContext =
-      mapOf(
-        "name" to project.extra["mod_name"],
-        "version" to version,
-        "mc_compatibility" to versions.minecraftCompatibility,
-      )
+    val templateContext = mapOf(
+      "name" to project.extra["mod_name"],
+      "version" to version,
+      "mc_compatibility" to versions.minecraftCompatibility,
+    )
 
     inputs.properties(templateContext)
     filesMatching("fabric.mod.json") {
@@ -98,13 +84,14 @@ tasks {
 
   withType<JavaCompile> {
     options.encoding = "UTF-8"
-    options.release.set(versions.java.ordinal + 1)
+    options.compilerArgs.addAll(listOf("-Xmaxerrs", "1000"))
   }
 
   java {
+    toolchain {
+      languageVersion.set(JavaLanguageVersion.of(versions.java.majorVersion))
+    }
     withSourcesJar()
-    sourceCompatibility = versions.java
-    targetCompatibility = versions.java
   }
 
   jar {
@@ -127,104 +114,21 @@ loom {
 tasks.assemble.get().dependsOn(
   tasks.register<Zip>("zipTranslationPack") {
     description = "Zips the Translations resource pack"
-    val tempDir = layout.buildDirectory.dir("translations-pack")
-    copy {
-      into(tempDir)
-      from("translations-pack")
-
-      into("assets/$modId/lang") {
-        from("src/main/resources/assets/$modId/lang") {
-          exclude("en_us.json")
-        }
+    from("translations-pack")
+    into("assets/$modId/lang") {
+      from("src/main/resources/assets/$modId/lang") {
+        exclude("en_us.json")
       }
     }
     archiveClassifier.set("translations")
     group = "build"
-    from(tempDir)
     destinationDirectory.set(base.distsDirectory)
   },
   tasks.register<Zip>("zipSkyBlockDatapack") {
     description = "Zips the SkyBlock datapack"
-    val tempDir = layout.buildDirectory.dir("datapack/skyblock")
-    copy {
-      into(tempDir)
-      from("src/main/resources/resourcepacks/skyblock")
-    }
+    from("src/main/resources/resourcepacks/skyblock")
     archiveClassifier.set("datapack")
     group = "build"
-    from(tempDir)
     destinationDirectory.set(base.distsDirectory)
   },
 )
-
-spotless {
-  format("misc") {
-    target("*.md", ".gitignore")
-    indentWithSpaces(2)
-    endWithNewline()
-  }
-
-  java {
-    target("src/*/java/**/*.java")
-    palantirJavaFormat()
-    toggleOffOn()
-    removeUnusedImports()
-    importOrder()
-  }
-
-  kotlinGradle {
-    target("*.gradle.kts")
-    ktlint()
-  }
-
-  json {
-    target("**/*.json")
-    targetExclude("${layout.buildDirectory}/**", "run/**")
-    gson().indentWithSpaces(2)
-  }
-
-  yaml {
-    target("**/*.yml", "**/*.yaml")
-    (jackson() as JacksonYamlGradleConfig).yamlFeature("WRITE_DOC_START_MARKER", false)
-  }
-}
-
-changelog {
-  version.set(versions.mod)
-  repositoryUrl.set(project.extra["repository"] as String)
-  introduction.set(
-    """
-    All notable changes to this project will be documented in this file.
-
-    The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-    """.trimIndent(),
-  )
-  groups.set(listOf("Added", "Changed", "Deprecated", "Removed", "Fixed"))
-
-  // Curseforge markdown doesn't recognize "-"
-  itemPrefix.set("*")
-}
-
-modrinth {
-  token.set(providers.environmentVariable("MODRINTH_TOKEN"))
-  projectId.set("carpet-sky-additions")
-  versionNumber.set(versions.project)
-  versionName.set("${versions.mod} for Minecraft ${versions.minecraft}")
-  versionType.set("release")
-  uploadFile.set(tasks.remapJar)
-  gameVersions.add(versions.minecraft)
-  loaders.add("fabric")
-  loaders.add("quilt")
-  changelog.set(
-    provider {
-      project.changelog.renderItem(project.changelog.get(versions.mod).withHeader(false).withEmptySections(false).withLinks(false))
-    },
-  )
-  dependencies {
-    required.project("fabric-api")
-    required.project("carpet")
-    required.project("cloth-config")
-    optional.project("modmenu")
-  }
-}
-tasks.modrinth.get().dependsOn(tasks.patchChangelog)

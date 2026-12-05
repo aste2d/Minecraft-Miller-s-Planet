@@ -3,14 +3,15 @@
   "id": "carpetskyadditions",
   "version": "${version}",
   "name": "${name}",
-  "description": "Empty world generation with new ways to obtain resources",
+  "description": "Miller's Planet world generation with new ways to obtain resources",
   "authors": [
-    "jsorrell"
+    "jsorrell",
+    "aste"
   ],
   "contact": {
-    "homepage": "https://github.com/jsorrell/CarpetSkyAdditions",
-    "sources": "https://github.com/jsorrell/CarpetSkyAdditions",
-    "issues": "https://github.com/jsorrell/CarpetSkyAdditions/issues"
+    "homepage": "https://github.com/aste2d/Minecraft-Miller-s-Planet",
+    "sources": "https://github.com/aste2d/Minecraft-Miller-s-Planet",
+    "issues": "https://github.com/aste2d/Minecraft-Miller-s-Planet/issues"
   },
   "license": "MIT",
   "icon": "assets/carpetskyadditions/icon.png",
@@ -28,10 +29,12 @@
   ],
   "accessWidener": "carpetskyadditions.accesswidener",
   "depends": {
-    "fabricloader": "*",
+    "fabricloader": ">=0.19.5",
+    "java": ">=25",
     "minecraft": "${mc_compatibility}",
     "carpet": "*",
     "fabric-object-builder-api-v1": "*",
+    "fabric-events-interaction-v0": "*",
     "fabric-registry-sync-v0": "*",
     "fabric-resource-loader-v0": "*",
     "fabric-transitive-access-wideners-v1": "*",

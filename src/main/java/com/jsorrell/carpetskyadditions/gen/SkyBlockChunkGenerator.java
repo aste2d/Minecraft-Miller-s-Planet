@@ -8,12 +8,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
-
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
-
 import net.minecraft.CrashReport;
 import net.minecraft.ReportedException;
 import net.minecraft.core.*;
@@ -36,6 +34,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
+import net.minecraft.world.level.levelgen.placement.FeaturePlacer;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -44,17 +43,36 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 import net.minecraft.world.level.levelgen.structure.structures.StrongholdStructure;
 import org.jetbrains.annotations.NotNull;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.state.BlockState;
 
 public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
+    public static final int FLOOR_Y = 62;
+    private static final int SURFACE_Y = FLOOR_Y + 1;
+
+    private static final BlockState WATER = Blocks.WATER.defaultBlockState();
+    private static final BlockState LAVA = Blocks.LAVA.defaultBlockState();
+    private static final Floor OVERWORLD_FLOOR = new Floor(Blocks.STONE.defaultBlockState(), WATER);
+    private static final Floor END_FLOOR = new Floor(Blocks.END_STONE.defaultBlockState(), WATER);
+    private static final Map<ResourceKey<Biome>, Floor> FLOORS = Map.of(
+            Biomes.NETHER_WASTES, new Floor(Blocks.BLACKSTONE.defaultBlockState(), LAVA),
+            Biomes.BASALT_DELTAS, new Floor(Blocks.BASALT.defaultBlockState(), LAVA),
+            Biomes.SOUL_SAND_VALLEY, new Floor(Blocks.SOUL_SAND.defaultBlockState(), LAVA),
+            Biomes.CRIMSON_FOREST, new Floor(Blocks.CRIMSON_NYLIUM.defaultBlockState(), LAVA),
+            Biomes.WARPED_FOREST, new Floor(Blocks.WARPED_NYLIUM.defaultBlockState(), LAVA),
+            Biomes.THE_END, END_FLOOR,
+            Biomes.END_BARRENS, END_FLOOR,
+            Biomes.END_HIGHLANDS, END_FLOOR,
+            Biomes.END_MIDLANDS, END_FLOOR,
+            Biomes.SMALL_END_ISLANDS, END_FLOOR);
+
+    private record Floor(BlockState base, BlockState surface) {}
+
     public static final MapCodec<SkyBlockChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     BiomeSource.CODEC.fieldOf("biome_source").forGetter(SkyBlockChunkGenerator::getBiomeSource),
                     NoiseGeneratorSettings.CODEC
                             .fieldOf("settings")
                             .forGetter(SkyBlockChunkGenerator::generatorSettings))
             .apply(instance, instance.stable(SkyBlockChunkGenerator::new)));
+
 
     public SkyBlockChunkGenerator(BiomeSource biomeSource, Holder<NoiseGeneratorSettings> settings) {
         super(biomeSource, settings);
@@ -65,82 +83,33 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
         return CODEC;
     }
 
-    @Override
-    public void buildSurface(
-            WorldGenRegion level, StructureManager structureManager, RandomState random, ChunkAccess chunk) {}
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(
+    public CompletableFuture<ChunkAccess> buildTerrain(
+            ChunkAccess chunk,
             Blender blender,
-            RandomState random,
+            RandomState randomState,
             StructureManager structureManager,
-            ChunkAccess chunk) {
-
-        ChunkPos chunkPos = chunk.getPos();
-        int startX = chunkPos.x * 16;
-        int startZ = chunkPos.z * 16;
-
-        BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                // Minecraft 的群系采样分辨率是每 4 个方块（QuartPos），因此需要转换坐标
-                int quartX = QuartPos.fromBlock(startX + x);
-                int quartY = QuartPos.fromBlock(62);
-                int quartZ = QuartPos.fromBlock(startZ + z);
-
-                // 获取该坐标的群系信息
-                Holder<Biome> biomeHolder = chunk.getNoiseBiome(quartX, quartY, quartZ);
-
-                // 默认状态（主世界）：石头 + 水
-                BlockState bottomBlock = Blocks.STONE.defaultBlockState();
-                BlockState topBlock = Blocks.WATER.defaultBlockState();
-
-                if (biomeHolder.unwrapKey().isPresent()) {
-                    ResourceKey<Biome> biomeKey = biomeHolder.unwrapKey().get();
-
-                    // 判断是否为下界群系
-                    if (biomeKey.equals(Biomes.NETHER_WASTES)) {
-                        bottomBlock = Blocks.BLACKSTONE.defaultBlockState();
-                        topBlock = Blocks.LAVA.defaultBlockState();
-                    } else if (biomeKey.equals(Biomes.BASALT_DELTAS)) {
-                        bottomBlock = Blocks.BASALT.defaultBlockState();
-                        topBlock = Blocks.LAVA.defaultBlockState();
-                    } else if (biomeKey.equals(Biomes.SOUL_SAND_VALLEY)) {
-                        bottomBlock = Blocks.SOUL_SAND.defaultBlockState();
-                        topBlock = Blocks.LAVA.defaultBlockState();
-                    } else if (biomeKey.equals(Biomes.CRIMSON_FOREST)) {
-                        bottomBlock = Blocks.CRIMSON_NYLIUM.defaultBlockState();
-                        topBlock = Blocks.LAVA.defaultBlockState();
-                    } else if (biomeKey.equals(Biomes.WARPED_FOREST)) {
-                        bottomBlock = Blocks.WARPED_NYLIUM.defaultBlockState();
-                        topBlock = Blocks.LAVA.defaultBlockState();
-                    } 
-                    // 判断是否为末地群系
-                    else if (biomeKey.equals(Biomes.THE_END) || biomeKey.equals(Biomes.END_BARRENS) 
-                            || biomeKey.equals(Biomes.END_HIGHLANDS) || biomeKey.equals(Biomes.END_MIDLANDS) 
-                            || biomeKey.equals(Biomes.SMALL_END_ISLANDS)) {
-                        bottomBlock = Blocks.END_STONE.defaultBlockState();
-                        topBlock = Blocks.WATER.defaultBlockState();
-                    }
-                }
-
-                // 统一生成 Y = 62 的底层方块
-                mutable.set(startX + x, 62, startZ + z);
-                chunk.setBlockState(mutable, bottomBlock, 0);
-
-                // 统一生成 Y = 63 的表层方块
-                mutable.set(startX + x, 63, startZ + z);
-                chunk.setBlockState(mutable, topBlock, 0);
-            }
+            BiomeManager biomeManager,
+            WorldGenRegion carverBiomeRegion,
+            Set<Holder<Biome>> possibleBiomes) {
+        if (chunk.isOutsideBuildHeight(FLOOR_Y) || chunk.isOutsideBuildHeight(SURFACE_Y)) {
+            return CompletableFuture.completedFuture(chunk);
         }
 
+        ChunkPos chunkPos = chunk.getPos();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int floorQuartY = QuartPos.fromBlock(FLOOR_Y);
+        for (int x = chunkPos.getMinBlockX(); x <= chunkPos.getMaxBlockX(); x++) {
+            for (int z = chunkPos.getMinBlockZ(); z <= chunkPos.getMaxBlockZ(); z++) {
+                Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), floorQuartY, QuartPos.fromBlock(z));
+                Floor floor = biome.unwrapKey().map(FLOORS::get).orElse(OVERWORLD_FLOOR);
+                chunk.setBlockState(pos.set(x, FLOOR_Y, z), floor.base());
+                chunk.setBlockState(pos.set(x, SURFACE_Y, z), floor.surface());
+            }
+        }
         return CompletableFuture.completedFuture(chunk);
     }
-
-    @Override
-    public void applyCarvers(
-        WorldGenRegion worldGenRegion, long l, RandomState randomState, BiomeManager biomeManager, StructureManager structureManager, ChunkAccess chunkAccess) {}
 
     @Override
     public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
@@ -157,9 +126,10 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
         WorldgenRandom random = new WorldgenRandom(new XoroshiroRandomSource(RandomSupport.generateUniqueSeed()));
         long decorationSeed = random.setDecorationSeed(level.getSeed(), minChunkPos.getX(), minChunkPos.getZ());
 
+        // Get all surrounding biomes for biome-based structures
         Set<Holder<Biome>> biomeSet = new ObjectArraySet<>();
         ChunkPos.rangeClosed(sectionPos.chunk(), 1).forEach(curChunkPos -> {
-            ChunkAccess curChunk = level.getChunk(curChunkPos.x, curChunkPos.z);
+            ChunkAccess curChunk = level.getChunk(curChunkPos.x(), curChunkPos.z());
             for (LevelChunkSection chunkSection : curChunk.getSections()) {
                 chunkSection.getBiomes().getAll(biomeSet::add);
             }
@@ -182,12 +152,13 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                 .map(Object::toString)
                                 .orElseGet(structure::toString);
                         try {
+                            // Stronghold
                             if (structure instanceof StrongholdStructure
                                     && (SkyAdditionsSettings.generateEndPortals
                                             || SkyAdditionsSettings.generateSilverfishSpawners)) {
                                 level.setCurrentlyGenerating(structureNameSupplier);
                                 structureManager
-                                        .startsForStructure(sectionPos, structure)
+                                        .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
                                         .forEach(structureStart -> {
                                             for (StructurePiece piece : structureStart.getPieces()) {
                                                 if (piece.isCloseToChunk(chunkPos, 0)
@@ -209,11 +180,12 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                         });
                             } else if (structure instanceof JigsawStructure) {
                                 Holder<StructureTemplatePool> startPool = ((JigsawStructureAccessor) structure).getStartPool();
+                                // Bastion Remnants
                                 if (SkyAdditionsSettings.generateMagmaCubeSpawners
                                         && startPool.is(Identifier.withDefaultNamespace("bastion/starts"))) {
                                     level.setCurrentlyGenerating(structureNameSupplier);
                                     structureManager
-                                            .startsForStructure(sectionPos, structure)
+                                            .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
                                             .forEach(structureStart -> {
                                                 for (StructurePiece piece : structureStart.getPieces()) {
                                                     if (piece.isCloseToChunk(chunkPos, 0)
@@ -238,11 +210,12 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                                     }
                                                 }
                                             });
+                                    // Ancient Cities
                                 } else if (SkyAdditionsSettings.generateAncientCityPortals
                                         && startPool.is(Identifier.withDefaultNamespace("ancient_city/city_center"))) {
                                     level.setCurrentlyGenerating(structureNameSupplier);
                                     structureManager
-                                            .startsForStructure(sectionPos, structure)
+                                            .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
                                             .forEach(structureStart -> {
                                                 for (StructurePiece piece : structureStart.getPieces()) {
                                                     if (piece.isCloseToChunk(chunkPos, 0)
@@ -270,10 +243,12 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                                     }
                                                 }
                                             });
-                                } else if (SkyAdditionsSettings.generateTrialChambers && startPool.is(Identifier.withDefaultNamespace("trial_chambers/chamber/end"))){
+                                }
+                                //Trial Chambers
+                                else if (SkyAdditionsSettings.generateTrialChambers && startPool.is(Identifier.withDefaultNamespace("trial_chambers/chamber/end"))){
                                     level.setCurrentlyGenerating(structureNameSupplier);
                                     structureManager
-                                        .startsForStructure(sectionPos, structure)
+                                        .startsForStructure(sectionPos.x(), sectionPos.z(), structure)
                                         .forEach(structureStart -> {
                                             for (StructurePiece piece : structureStart.getPieces()) {
                                                 if (piece.isCloseToChunk(chunkPos, 0)
@@ -296,12 +271,35 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                                                                     ChunkGeneratorAccessor.getWritableArea(
                                                                         chunk),
                                                                     random);
-                                                        }
+                                                        }/*else if (pieceId.getNamespace()
+                                                            .equals("minecraft")
+                                                            && pieceId.getPath()
+                                                            .startsWith(
+                                                                "trial_chambers/corridor/atrium")) {
+                                                            new SkyBlockStructures.TrialChamberAtrium(piece)
+                                                                .generate(
+                                                                    level,
+                                                                    ChunkGeneratorAccessor.getWritableArea(
+                                                                        chunk),
+                                                                    random);
+                                                        }else if (pieceId.getNamespace()
+                                                            .equals("minecraft")
+                                                            && pieceId.getPath()
+                                                            .startsWith(
+                                                                "trial_chambers")) {
+                                                            new SkyBlockStructures.TrialChamber(piece)
+                                                                .generate(
+                                                                    level,
+                                                                    ChunkGeneratorAccessor.getWritableArea(
+                                                                        chunk),
+                                                                    random);
+                                                        }*/
                                                     }
                                                 }
                                             }
                                         });
                                 }
+
                             }
                         } catch (Exception e) {
                             CrashReport crashReport = CrashReport.forThrowable(e, "Feature placement");
@@ -340,10 +338,11 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
                             .orElseGet(placedFeature::toString);
                     random.setFeatureSeed(decorationSeed, p, genStep);
                     try {
+                        // Random End Gateways
                         if (SkyAdditionsSettings.generateRandomEndGateways
                                 && placedFeature.feature().is(Identifier.withDefaultNamespace("end_gateway_return"))) {
                             level.setCurrentlyGenerating(placedFeatureNameSupplier);
-                            placedFeature.placeWithBiomeCheck(level, this, random, minChunkPos);
+                            new FeaturePlacer(level, this).placeWithBiomeCheck(placedFeature, random, minChunkPos);
                         }
                     } catch (Exception e) {
                         CrashReport crashReport = CrashReport.forThrowable(e, "Feature placement");
@@ -357,8 +356,8 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
             CrashReport crashReport = CrashReport.forThrowable(e, "Biome decoration");
             crashReport
                     .addCategory("Generation")
-                    .setDetail("CenterX", chunkPos.x)
-                    .setDetail("CenterZ", chunkPos.z)
+                    .setDetail("CenterX", chunkPos.x())
+                    .setDetail("CenterZ", chunkPos.z())
                     .setDetail("Seed", decorationSeed);
             throw new ReportedException(crashReport);
         }
@@ -369,9 +368,9 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
 
     public int getBaseHeightInEquivalentNoiseWorld(int x, int z, Heightmap.Types heightmap, WorldGenLevel level) {
         RandomState randomState = RandomState.create(
-                generatorSettings().value(),
                 level.registryAccess().lookupOrThrow(Registries.NOISE),
-                level.getSeed());
+                level.getSeed(),
+                generatorSettings().value());
         return super.getBaseHeight(x, z, heightmap, level, randomState);
     }
 }

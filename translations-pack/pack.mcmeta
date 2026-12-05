@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 32,
-    "description": "Translations for the accompanying datapack to the Carpet Sky Additions mod"
+    "min_format": [97, 1],
+    "max_format": [97, 1],
+    "description": "Translations for the Miller's Planet progression datapack"
   }
 }

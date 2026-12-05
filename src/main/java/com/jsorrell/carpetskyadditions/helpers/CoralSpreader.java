@@ -11,13 +11,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseRouter;
+import net.minecraft.world.level.levelgen.RandomState;
 
 public abstract class CoralSpreader {
     public static final double TARGET_TEMP = 0.65;
@@ -25,17 +26,17 @@ public abstract class CoralSpreader {
 
     // Returns a suitability value in the range of 0 to 1
     public static double calculateCoralSuitability(ServerLevel level, BlockPos pos) {
-        if (level.dimensionTypeRegistration() != BuiltinDimensionTypes.OVERWORLD) {
+
+        if (level.dimension() != Level.OVERWORLD)  {
             return 0;
         }
 
         ServerChunkCache chunkCache = level.getChunkSource();
         if (chunkCache.getGenerator() instanceof NoiseBasedChunkGenerator) {
-            NoiseRouter noiseRouter = chunkCache.randomState().router();
-            DensityFunction.SinglePointContext context =
-                    new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ());
-            double temp = noiseRouter.temperature().compute(context);
-            double continentalness = noiseRouter.continents().compute(context);
+            RandomState randomState = chunkCache.randomState();
+            NoiseRouter noiseRouter = randomState.router;
+            double temp = randomState.sampleBlockValueUncached(noiseRouter.temperature(), pos.getX(), pos.getY(), pos.getZ());
+            double continentalness = randomState.sampleBlockValueUncached(noiseRouter.continents(), pos.getX(), pos.getY(), pos.getZ());
             double squaredDifference =
                     (Mth.square(temp - TARGET_TEMP) + Mth.square(continentalness - TARGET_CONTINENTALNESS));
             return Mth.clamp(1 - squaredDifference, 0, 1);
@@ -46,7 +47,7 @@ public abstract class CoralSpreader {
     private static List<Block> getPossibleConversions(ServerLevel level, BlockPos pos, RandomSource random) {
         // Find all coral blocks within a 3x3
         Multiset<Block> blockMap = HashMultiset.create(BuiltInRegistries.BLOCK
-                .getTag(BlockTags.CORAL_BLOCKS)
+                .get(BlockTags.CORAL_BLOCKS)
                 .orElseThrow()
                 .size());
         BlockPos.betweenClosedStream(-1, -1, -1, 1, 1, 1)
@@ -66,7 +67,8 @@ public abstract class CoralSpreader {
     }
 
     public static class CustomCalciteBlock extends Block {
-        public CustomCalciteBlock(Properties properties) {
+
+        public CustomCalciteBlock(BlockBehaviour.Properties properties) {
             super(properties);
         }
 

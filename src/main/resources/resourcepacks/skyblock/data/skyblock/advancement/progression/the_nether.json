@@ -1,0 +1,23 @@
+{
+  "parent": "skyblock:progression/lava_bucket",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_nether_bricks"
+    },
+    "title": {
+      "translate": "advancements.millersplanet.the_nether.title",
+      "fallback": "A Sea of Lava"
+    },
+    "description": {
+      "translate": "Enter the Nether"
+    }
+  },
+  "criteria": {
+    "entered_nether": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  }
+}

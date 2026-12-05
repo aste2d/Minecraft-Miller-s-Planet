@@ -8,7 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+* A Fabric build for Minecraft 26.3 using Java 25, based on the [Carpet Sky Additions Reborn 26.3 port](https://github.com/TreeOfSelf/CarpetSkyAdditions-Reborn/releases/tag/26.3-6.7.0).
+
 ### Changed
+
+* Miller’s Planet’s progression includes crafting a boat, following water through the seabed, and building below a trapdoor in the Nether.
+* Only smiths’ gifted lava buckets unlock Nether portals for the recipient in Miller’s Planet worlds with the progression data pack enabled.
+* Miller’s Planet appears in the shared aste advancement tab.
 
 ### Deprecated
 
