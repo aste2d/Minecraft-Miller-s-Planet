@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "com.jsorrell.skyblock.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ComposterBlockMixin",
+    "CriteriaAccessor",
+    "DolphinEntityLeadToNearbyTreasureGoalMixin",
+    "EnderDragonEntityMixin",
+    "EnderDragonFightMixin",
+    "EndIslandFeatureMixin",
+    "FoxEntityMixin",
+    "GeneratorOptionsMixin",
+    "ItemEntityMixin",
+    "LavaFluidMixin",
+    "LightningEntityMixin",
+    "LivingEntityMixin",
+    "RamImpactTaskMixin",
+    "WanderingTraderEntityMixin",
+    "MillerTravelMixin",
+    "MillerFreezingMixin",
+    "MillerCraftingMixin",
+    "MillerTrapdoorMixin",
+    "MillerSeabedMixin",
+    "MillerSwimmingMixin"
+  ],
+  "client": [
+    "GeneratorTypeAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
