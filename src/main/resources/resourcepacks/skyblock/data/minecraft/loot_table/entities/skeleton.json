@@ -3,29 +3,25 @@
   "pools": [
     {
       "rolls": 1,
-      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:arrow",
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 2
-              },
-              "add": false,
-              "type": "minecraft:set_count"
+              }
             },
             {
-              "enchantment": "minecraft:looting",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 0.0,
-                "max": 1.0
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "min": 0,
+                "max": 1
               },
-              "type": "minecraft:enchanted_count_increase"
+              "options": "minecraft:looting"
             }
           ]
         }
@@ -33,29 +29,25 @@
     },
     {
       "rolls": 1,
-      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "minecraft:bone",
-          "modifier": [
+          "functions": [
             {
+              "function": "minecraft:set_count",
               "count": {
-                "type": "minecraft:uniform",
                 "min": 0,
                 "max": 2
-              },
-              "add": false,
-              "type": "minecraft:set_count"
+              }
             },
             {
-              "enchantment": "minecraft:looting",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 0.0,
-                "max": 1.0
+              "function": "minecraft:enchant_with_levels",
+              "levels": {
+                "min": 0,
+                "max": 1
               },
-              "type": "minecraft:enchanted_count_increase"
+              "options": "minecraft:looting"
             }
           ]
         }
@@ -66,35 +58,32 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:cobweb",
-          "condition": {
-            "type": "minecraft:all_of",
-            "terms": [
-              {
-                "type": "minecraft:killed_by_player"
-              },
-              {
-                "entity": "this",
-                "predicate": {
-                  "vehicle": {
-                    "minecraft:entity_type": "minecraft:spider"
-                  }
-                },
-                "type": "minecraft:entity_properties"
-              },
-              {
-                "term": {
-                  "entity": "this",
-                  "predicate": {
-                    "vehicle": {
-                      "nbt": "{Health:0f}"
-                    }
-                  },
-                  "type": "minecraft:entity_properties"
-                },
-                "type": "minecraft:inverted"
+          "name": "minecraft:cobweb"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:killed_by_player"
+        },
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "vehicle": {
+              "type": "minecraft:spider"
+            }
+          }
+        },
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "vehicle": {
+                "nbt": "{Health:0f}"
               }
-            ]
+            }
           }
         }
       ]

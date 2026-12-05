@@ -1,4 +1,5 @@
 {
+  "parent": "skyblock:progression/golden_apple",
   "display": {
     "icon": {
       "id": "minecraft:splash_potion",
@@ -15,23 +16,24 @@
       "translate": "Ride a Boat with a Witch to avoid to her potions"
     }
   },
-  "parent": "skyblock:progression/golden_apple",
   "criteria": {
     "riding_boat_with_witch": {
       "trigger": "minecraft:started_riding",
       "conditions": {
-        "player": {
-          "entity": "this",
-          "predicate": {
-            "vehicle": {
-              "passenger": {
-                "minecraft:entity_type": "minecraft:witch"
-              },
-              "minecraft:entity_type": "#minecraft:boat"
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "vehicle": {
+                "type": "minecraft:boat",
+                "passenger": {
+                  "type": "minecraft:witch"
+                }
+              }
             }
-          },
-          "type": "minecraft:entity_properties"
-        }
+          }
+        ]
       }
     }
   }

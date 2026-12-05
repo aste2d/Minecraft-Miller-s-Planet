@@ -8,7 +8,7 @@
       "translate": "Hump Day Trader"
     },
     "description": {
-      "translate": "Find and ride a Camel"
+      "translate": "Commandeer a Desert Wandering Trader's Camel"
     },
     "frame": "goal"
   },
@@ -17,13 +17,9 @@
       "trigger": "minecraft:started_riding",
       "conditions": {
         "player": {
-          "entity": "this",
-          "predicate": {
-            "vehicle": {
-              "minecraft:entity_type": "minecraft:camel"
-            }
-          },
-          "type": "minecraft:entity_properties"
+          "vehicle": {
+            "type": "minecraft:camel"
+          }
         }
       }
     }

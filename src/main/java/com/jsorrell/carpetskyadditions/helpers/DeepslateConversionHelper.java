@@ -43,8 +43,8 @@ public class DeepslateConversionHelper {
             BlockState state = level.getBlockState(pos);
             Optional<BlockState> optionalConvertedState = canConvert(state);
             if (optionalConvertedState.isPresent()) {
-                double distance = Math.sqrt(Vec3.atCenterOf(pos).distanceToSqr(hitPos));
-                if (level.getRandom().nextDouble() < getSplashConversionChance(distance)) {
+                double distance = Math.sqrt(pos.getCenter().distanceToSqr(hitPos));
+                if (level.random.nextDouble() < getSplashConversionChance(distance)) {
                     level.setBlockAndUpdate(pos, optionalConvertedState.get());
                 }
             }
@@ -67,9 +67,9 @@ public class DeepslateConversionHelper {
                 for (int i = 0; i < 5; ++i) {
                     serverLevel.sendParticles(
                             ParticleTypes.SPLASH,
-                            (double) eventPos.getX() + level.getRandom().nextDouble(),
+                            (double) eventPos.getX() + level.random.nextDouble(),
                             eventPos.getY() + 1,
-                            (double) eventPos.getZ() + level.getRandom().nextDouble(),
+                            (double) eventPos.getZ() + level.random.nextDouble(),
                             1,
                             0.0,
                             0.0,

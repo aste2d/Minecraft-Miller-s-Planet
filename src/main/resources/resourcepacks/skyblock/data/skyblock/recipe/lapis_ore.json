@@ -8,11 +8,14 @@
     " X "
   ],
   "key": {
-    "X": "minecraft:lapis_block",
-    "S": "minecraft:stone"
+    "X": {
+      "item": "minecraft:lapis_block"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    }
   },
   "result": {
-    "id": "minecraft:lapis_ore",
-    "count": 1
+    "id": "minecraft:lapis_ore"
   }
 }

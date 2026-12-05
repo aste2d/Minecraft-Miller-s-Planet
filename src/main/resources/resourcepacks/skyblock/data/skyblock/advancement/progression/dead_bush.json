@@ -1,4 +1,5 @@
 {
+  "parent": "skyblock:progression/sand",
   "display": {
     "icon": {
       "id": "minecraft:dead_bush"
@@ -7,11 +8,10 @@
       "translate": "Herbicidal Maniac"
     },
     "description": {
-      "translate": "Kill a Sapling by placing it on Sand"
+      "translate": "Kill a Sapling by Placing it on Sand"
     },
     "frame": "goal"
   },
-  "parent": "skyblock:progression/sand",
   "criteria": {
     "has_dead_bush": {
       "trigger": "minecraft:inventory_changed",

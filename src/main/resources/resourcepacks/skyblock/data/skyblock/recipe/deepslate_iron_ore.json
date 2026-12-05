@@ -4,15 +4,18 @@
   "group": "ore",
   "pattern": [
     " X ",
-    "XSX",
+    "XDX",
     " X "
   ],
   "key": {
-    "X": "minecraft:iron_ingot",
-    "S": "minecraft:deepslate"
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "D": {
+      "item": "minecraft:deepslate"
+    }
   },
   "result": {
-    "id": "minecraft:deepslate_iron_ore",
-    "count": 1
+    "id": "minecraft:deepslate_iron_ore"
   }
 }

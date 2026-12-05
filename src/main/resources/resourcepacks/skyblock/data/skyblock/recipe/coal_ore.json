@@ -8,11 +8,14 @@
     " X "
   ],
   "key": {
-    "X": "minecraft:coal",
-    "S": "minecraft:stone"
+    "X": {
+      "item": "minecraft:coal"
+    },
+    "S": {
+      "item": "minecraft:stone"
+    }
   },
   "result": {
-    "id": "minecraft:coal_ore",
-    "count": 1
+    "id": "minecraft:coal_ore"
   }
 }

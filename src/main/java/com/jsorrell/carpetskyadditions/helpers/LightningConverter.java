@@ -3,7 +3,6 @@ package com.jsorrell.carpetskyadditions.helpers;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GlowLichenBlock;
@@ -16,7 +15,7 @@ public class LightningConverter {
         BlockState rawHitBlock = level.getBlockState(pos);
         BlockPos hitBlockPos;
         BlockState hitBlock;
-        if (rawHitBlock.is(BlockTags.LIGHTNING_RODS)) {
+        if (rawHitBlock.is(Blocks.LIGHTNING_ROD)) {
             hitBlockPos =
                     pos.relative(rawHitBlock.getValue(LightningRodBlock.FACING).getOpposite());
             hitBlock = level.getBlockState(hitBlockPos);
@@ -32,7 +31,7 @@ public class LightningConverter {
         if (!(SkyAdditionsSettings.lightningElectrifiesVines && hitBlock.is(Blocks.GLOWSTONE))) return;
 
         for (Direction dir : Direction.values()) {
-            BlockPos adjacentBlockPos = hitBlockPos.offset(dir.getUnitVec3i());
+            BlockPos adjacentBlockPos = hitBlockPos.offset(dir.getNormal());
             BlockState adjacentBlock = level.getBlockState(adjacentBlockPos);
             Direction opDir = dir.getOpposite();
             if (adjacentBlock.is(Blocks.VINE) && adjacentBlock.getValue(VineBlock.getPropertyForFace(opDir))) {

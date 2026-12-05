@@ -1,12 +1,11 @@
 package com.jsorrell.carpetskyadditions.mixin;
 
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
-
-import com.llamalad7.mixinextras.sugar.Local;
+import java.util.Optional;
+import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.BlockUtil;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -15,13 +14,10 @@ import net.minecraft.world.level.portal.PortalForcer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-
-import java.util.Optional;
 
 @Mixin(PortalForcer.class)
 public class PortalForcerMixin {
@@ -29,7 +25,6 @@ public class PortalForcerMixin {
     @Final
     private ServerLevel level;
 
-    @Unique
     private BlockState getPortalSkirtBlock(BlockPos pos) {
         if (level.getBiome(pos).is(Biomes.CRIMSON_FOREST)) {
             return Blocks.CRIMSON_NYLIUM.defaultBlockState();
@@ -46,18 +41,17 @@ public class PortalForcerMixin {
                             value = "INVOKE",
                             target = "Lnet/minecraft/core/Direction;getClockWise()Lnet/minecraft/core/Direction;",
                             ordinal = 0),
-            locals = LocalCapture.CAPTURE_FAILSOFT
-    )
+            locals = LocalCapture.CAPTURE_FAILSOFT)
     private void addNetherrack(
             BlockPos pos,
             Direction.Axis axis,
             CallbackInfoReturnable<Optional<BlockUtil.FoundRectangle>> cir,
-            @Local Direction direction,
-            @Local(ordinal = 0) double d,
-            @Local(ordinal = 1) BlockPos blockPos,
-            @Local(ordinal = 1) double e,
-            @Local(ordinal = 2) BlockPos blockPos2,
-            @Local WorldBorder worldBorder) {
+            Direction direction,
+            double d,
+            BlockPos blockPos,
+            double e,
+            BlockPos blockPos2,
+            WorldBorder worldBorder) {
         if (SkyAdditionsSettings.renewableNetherrack) {
             if (!worldBorder.isWithinBounds(blockPos)) {
                 return;

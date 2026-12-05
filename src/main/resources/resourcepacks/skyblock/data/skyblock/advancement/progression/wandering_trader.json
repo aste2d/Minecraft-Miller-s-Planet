@@ -2,23 +2,7 @@
   "parent": "skyblock:progression/emerald",
   "display": {
     "icon": {
-      "id": "minecraft:red_banner",
-      "components": {
-        "minecraft:banner_patterns": [
-          {
-            "color": "yellow",
-            "pattern": "small_stripes"
-          },
-          {
-            "color": "blue",
-            "pattern": "stripe_left"
-          },
-          {
-            "color": "blue",
-            "pattern": "stripe_right"
-          }
-        ]
-      }
+      "id": "minecraft:villager_spawn_egg"
     },
     "title": {
       "translate": "Thank You, Come Again"
@@ -32,11 +16,7 @@
       "trigger": "minecraft:villager_trade",
       "conditions": {
         "villager": {
-          "entity": "this",
-          "predicate": {
-            "minecraft:entity_type": "minecraft:wandering_trader"
-          },
-          "type": "minecraft:entity_properties"
+          "type": "minecraft:wandering_trader"
         }
       }
     }

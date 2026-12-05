@@ -4,15 +4,18 @@
   "group": "ore",
   "pattern": [
     " X ",
-    "XSX",
+    "XDX",
     " X "
   ],
   "key": {
-    "X": "minecraft:diamond",
-    "S": "minecraft:deepslate"
+    "X": {
+      "item": "minecraft:diamond"
+    },
+    "D": {
+      "item": "minecraft:deepslate"
+    }
   },
   "result": {
-    "id": "minecraft:deepslate_diamond_ore",
-    "count": 1
+    "id": "minecraft:deepslate_diamond_ore"
   }
 }

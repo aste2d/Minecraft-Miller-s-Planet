@@ -1,19 +1,26 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "netherite_upgrade_smithing_template",
   "category": "misc",
-  "pattern": [
-    "XSX",
-    "XCX",
-    "XXX"
-  ],
+  "group": "netherite_upgrade_smithing_template",
   "key": {
-    "X": "minecraft:diamond",
-    "S": "minecraft:netherite_upgrade_smithing_template",
-    "C": "minecraft:netherrack"
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "minecraft:netherrack"
+    },
+    "S": {
+      "item": "minecraft:netherite_upgrade_smithing_template"
+    }
   },
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
   "result": {
-    "id": "minecraft:netherite_upgrade_smithing_template",
-    "count": 2
-  }
+    "count": 2,
+    "id": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "show_notification": true
 }
