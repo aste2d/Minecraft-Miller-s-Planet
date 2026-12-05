@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:cobblestone"
+    },
+    "title": {
+      "translate": "Going Down 2.0"
+    },
+    "description": {
+      "translate": "Break through the ground and follow the flowing water down to explore"
+    }
+  },
+  "parent": "skyblock:progression/go_down",
+  "criteria": {
+    "has_stone": {
+      "trigger": "minecraft:impossible"
+    },
+    "break_seabed": {
+      "trigger": "minecraft:impossible"
+    },
+    "follow_water": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "has_stone",
+      "break_seabed"
+    ],
+    [
+      "has_stone",
+      "follow_water"
+    ]
+  ]
+}

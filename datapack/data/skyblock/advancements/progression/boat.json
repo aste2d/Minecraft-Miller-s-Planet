@@ -1,0 +1,19 @@
+{
+  "parent": "skyblock:progression/go_down",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_boat"
+    },
+    "title": {
+      "translate": "Let's Build a Boat"
+    },
+    "description": {
+      "translate": "Craft a boat or a bamboo raft"
+    }
+  },
+  "criteria": {
+    "craft_boat": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

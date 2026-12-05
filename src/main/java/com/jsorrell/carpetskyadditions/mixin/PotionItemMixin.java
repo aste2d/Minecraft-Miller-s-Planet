@@ -2,58 +2,40 @@ package com.jsorrell.carpetskyadditions.mixin;
 
 import com.jsorrell.carpetskyadditions.helpers.DeepslateConversionHelper;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
-import java.util.Objects;
-
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.stats.Stats;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.PotionItem;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.*;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.stat.Stats;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Objects;
+
 @Mixin(PotionItem.class)
 public class PotionItemMixin {
-    @ModifyReturnValue(
-        method = "useOn",
-        at = @At("TAIL")
-    )
-    private InteractionResult convertStoneToDeeplslate(InteractionResult original, UseOnContext context) {
-        if (SkyAdditionsSettings.doRenewableDeepslate) {
-            ItemStack itemStack = context.getItemInHand();
+  @Inject(method = "useOnBlock", at = @At("TAIL"), cancellable = true)
+  private void convertStoneToDeepslate(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
+    if (SkyAdditionsSettings.doRenewableDeepslate) {
+      World world = context.getWorld();
+      BlockPos blockPos = context.getBlockPos();
+      PlayerEntity playerEntity = context.getPlayer();
+      ItemStack itemStack = context.getStack();
+      BlockState blockState = world.getBlockState(blockPos);
 
-            PotionContents potionContents = itemStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
-
-            if (potionContents.is( DeepslateConversionHelper.CONVERSION_POTION)) {
-                Level level = context.getLevel();
-                BlockPos blockPos = context.getClickedPos();
-                Player playerEntity = context.getPlayer();
-                if (context.getClickedFace() != Direction.DOWN
-                    && DeepslateConversionHelper.convertDeepslateWithBottle(level, blockPos, blockPos)) {
-                    level.playSound(null, blockPos, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.0f, 1.0f);
-                    Objects.requireNonNull(playerEntity)
-                        .setItemInHand(
-                            context.getHand(),
-                            ItemUtils.createFilledResult(
-                                itemStack, playerEntity, new ItemStack(Items.GLASS_BOTTLE)));
-                    playerEntity.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
-                    return InteractionResult.SUCCESS;
-                }
-            }
-        }
-        return original;
+      if (context.getSide() != Direction.DOWN && DeepslateConversionHelper.convertDeepslateAtPos(world, blockState, blockPos)) {
+        world.playSound(null, blockPos, SoundEvents.ENTITY_GENERIC_SPLASH, SoundCategory.PLAYERS, 1.0f, 1.0f);
+        Objects.requireNonNull(playerEntity).setStackInHand(context.getHand(), ItemUsage.exchangeStack(itemStack, playerEntity, new ItemStack(Items.GLASS_BOTTLE)));
+        playerEntity.incrementStat(Stats.USED.getOrCreateStat(itemStack.getItem()));
+        cir.setReturnValue(ActionResult.success(world.isClient));
+      }
     }
+  }
 }

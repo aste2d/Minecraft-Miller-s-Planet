@@ -1,65 +1,62 @@
 package com.jsorrell.carpetskyadditions.mixin;
 
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.BonemealSource;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.*;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
+import net.minecraft.world.BlockView;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SaplingBlock.class)
-public abstract class SaplingBlockMixin extends VegetationBlock {
+public abstract class SaplingBlockMixin extends PlantBlock {
 
-    public SaplingBlockMixin(BlockBehaviour.Properties settings) {
-        super(settings);
-    }
+  public SaplingBlockMixin(Settings settings) {
+    super(settings);
+  }
 
-    @Unique
-    private boolean saplingIsOnSand(BlockGetter level, BlockPos pos) {
-        BlockState underBlock = level.getBlockState(pos.below());
-        return underBlock.is(BlockTags.SAND);
-    }
+  private boolean saplingIsOnSand(BlockView world, BlockPos pos) {
+    BlockState underBlock = world.getBlockState(pos.down());
+    return underBlock.isOf(Blocks.SAND) || underBlock.isOf(Blocks.RED_SAND);
+  }
 
-    @Unique
-    @SuppressWarnings("ConstantConditions")
-    private boolean isPropagule() {
-        return (VegetationBlock) this instanceof MangrovePropaguleBlock;
+  @Override
+  protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
+    if (SkyAdditionsSettings.saplingsDieOnSand) {
+      PlantBlock thiss = this;
+      if (!(thiss instanceof PropaguleBlock)) {
+        return floor.isOf(Blocks.SAND) || floor.isOf(Blocks.RED_SAND) || super.canPlantOnTop(floor, world, pos);
+      }
     }
+    return super.canPlantOnTop(floor, world, pos);
+  }
 
-    @Override
-    protected boolean mayPlaceOn(BlockState floor, BlockGetter level, BlockPos pos) {
-        if (SkyAdditionsSettings.saplingsDieOnSand && !isPropagule() && floor.is(BlockTags.SAND))
-            return true;
-        return super.mayPlaceOn(floor, level, pos);
+  @Inject(
+    method = "randomTick",
+    at = @At("HEAD"),
+    cancellable = true
+  )
+  private void killIfOnSand(BlockState blockState, ServerWorld world, BlockPos pos, Random random, CallbackInfo ci) {
+    if (SkyAdditionsSettings.saplingsDieOnSand && saplingIsOnSand(world, pos)) {
+      if (random.nextFloat() < 0.2) {
+        world.setBlockState(pos, Blocks.DEAD_BUSH.getDefaultState(), Block.NOTIFY_ALL);
+      }
+      ci.cancel();
     }
+  }
 
-    @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
-    private void killIfOnSand(
-            BlockState blockState, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (SkyAdditionsSettings.saplingsDieOnSand && saplingIsOnSand(level, pos)) {
-            if (random.nextFloat() < 0.2) {
-                level.setBlock(pos, Blocks.DEAD_BUSH.defaultBlockState(), Block.UPDATE_ALL);
-            }
-            ci.cancel();
-        }
+  @Inject(
+    method = "isFertilizable",
+    at = @At("HEAD"),
+    cancellable = true
+  )
+  private void stopBonemealingOnSand(BlockView world, BlockPos pos, BlockState state, boolean isClient, CallbackInfoReturnable<Boolean> cir) {
+    if (SkyAdditionsSettings.saplingsDieOnSand && saplingIsOnSand(world, pos)) {
+      cir.setReturnValue(false);
     }
-
-    @Inject(method = "isValidBonemealTarget", at = @At("HEAD"), cancellable = true)
-    private void stopBonemealingOnSand(
-            LevelReader level, BlockPos pos, BlockState state, BonemealSource source, CallbackInfoReturnable<Boolean> cir) {
-        if (SkyAdditionsSettings.saplingsDieOnSand && saplingIsOnSand(level, pos)) {
-            cir.setReturnValue(false);
-        }
-    }
+  }
 }

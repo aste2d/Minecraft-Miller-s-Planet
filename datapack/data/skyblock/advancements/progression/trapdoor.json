@@ -1,0 +1,19 @@
+{
+  "parent": "skyblock:progression/the_nether",
+  "display": {
+    "icon": {
+      "item": "minecraft:oak_trapdoor"
+    },
+    "title": {
+      "translate": "Going Down 1.0"
+    },
+    "description": {
+      "translate": "Build downward in the Nether by placing a block beneath a top-half trapdoor"
+    }
+  },
+  "criteria": {
+    "build_under_trapdoor": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

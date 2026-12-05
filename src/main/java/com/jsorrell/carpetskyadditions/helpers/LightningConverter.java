@@ -1,45 +1,45 @@
 package com.jsorrell.carpetskyadditions.helpers;
 
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.GlowLichenBlock;
-import net.minecraft.world.level.block.LightningRodBlock;
-import net.minecraft.world.level.block.VineBlock;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.*;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.world.World;
 
 public class LightningConverter {
-    public static void strike(Level level, BlockPos pos) {
-        BlockState rawHitBlock = level.getBlockState(pos);
-        BlockPos hitBlockPos;
-        BlockState hitBlock;
-        if (rawHitBlock.is(BlockTags.LIGHTNING_RODS)) {
-            hitBlockPos =
-                    pos.relative(rawHitBlock.getValue(LightningRodBlock.FACING).getOpposite());
-            hitBlock = level.getBlockState(hitBlockPos);
-        } else {
-            hitBlockPos = pos;
-            hitBlock = rawHitBlock;
-        }
-
-        alchemizeVinesToGlowLichen(level, hitBlockPos, hitBlock);
+  public static void strike(World world, BlockPos pos) {
+    BlockState rawHitBlock = world.getBlockState(pos);
+    BlockPos hitBlockPos;
+    BlockState hitBlock;
+    if (rawHitBlock.isOf(Blocks.LIGHTNING_ROD)) {
+      hitBlockPos = pos.offset(rawHitBlock.get(LightningRodBlock.FACING).getOpposite());
+      hitBlock = world.getBlockState(hitBlockPos);
+    } else {
+      hitBlockPos = pos;
+      hitBlock = rawHitBlock;
     }
 
-    protected static void alchemizeVinesToGlowLichen(Level level, BlockPos hitBlockPos, BlockState hitBlock) {
-        if (!(SkyAdditionsSettings.lightningElectrifiesVines && hitBlock.is(Blocks.GLOWSTONE))) return;
+    alchemizeVinesToGlowLichen(world, hitBlockPos, hitBlock);
+  }
 
-        for (Direction dir : Direction.values()) {
-            BlockPos adjacentBlockPos = hitBlockPos.offset(dir.getUnitVec3i());
-            BlockState adjacentBlock = level.getBlockState(adjacentBlockPos);
-            Direction opDir = dir.getOpposite();
-            if (adjacentBlock.is(Blocks.VINE) && adjacentBlock.getValue(VineBlock.getPropertyForFace(opDir))) {
-                BlockState glowLichen =
-                        Blocks.GLOW_LICHEN.defaultBlockState().setValue(GlowLichenBlock.getFaceProperty(opDir), true);
-                level.setBlockAndUpdate(adjacentBlockPos, glowLichen);
-            }
-        }
+  protected static void alchemizeVinesToGlowLichen(
+      World world, BlockPos hitBlockPos, BlockState hitBlock) {
+    if (!SkyAdditionsSettings.lightningElectrifiesVines
+      || !hitBlock.getBlock().equals(Blocks.GLOWSTONE)) return;
+
+    boolean conversionOccurred = false;
+    for (Direction dir : Direction.values()) {
+      BlockPos adjacentBlockPos = hitBlockPos.add(dir.getVector());
+      BlockState adjacentBlock = world.getBlockState(adjacentBlockPos);
+      if (adjacentBlock.getBlock().equals(Blocks.VINE)
+          && adjacentBlock.get(VineBlock.getFacingProperty(dir.getOpposite()))) {
+        world.setBlockState(
+            adjacentBlockPos,
+            Blocks.GLOW_LICHEN
+                .getDefaultState()
+                .with(GlowLichenBlock.getProperty(dir.getOpposite()), true));
+        conversionOccurred = true;
+      }
     }
+  }
 }

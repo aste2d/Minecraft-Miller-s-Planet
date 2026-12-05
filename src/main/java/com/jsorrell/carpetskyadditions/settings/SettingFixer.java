@@ -1,10 +1,13 @@
 package com.jsorrell.carpetskyadditions.settings;
 
-import java.util.Optional;
+import javax.annotation.Nullable;
 
 public abstract class SettingFixer {
-    public abstract String[] names();
+  @Nullable
+  public String[] alternateNames() {
+    return null;
+  }
 
-    // Return empty if the field should be deleted
-    public abstract Optional<FieldPair> fix(FieldPair currentVal);
+  @Nullable
+  public abstract FieldPair fix(FieldPair currentVal);
 }

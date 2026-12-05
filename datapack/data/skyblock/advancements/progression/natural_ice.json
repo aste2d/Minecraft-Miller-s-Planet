@@ -1,0 +1,19 @@
+{
+  "parent": "skyblock:progression/go_down",
+  "display": {
+    "icon": {
+      "item": "minecraft:ice"
+    },
+    "title": {
+      "translate": "It Spreads"
+    },
+    "description": {
+      "translate": "Place a block in a cold area and discover ice forming naturally"
+    }
+  },
+  "criteria": {
+    "water_freezes": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

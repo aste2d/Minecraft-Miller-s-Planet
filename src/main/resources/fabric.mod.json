@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "carpetskyadditions",
+  "id": "${id}",
   "version": "${version}",
-  "name": "${name}",
-  "description": "Miller's Planet world generation with new ways to obtain resources",
+  "name": "Miller's Planet",
+  "description": "A shallow ocean and skyblock progression across three dimensions.",
   "authors": [
     "jsorrell",
     "aste"
@@ -29,16 +29,16 @@
   ],
   "accessWidener": "carpetskyadditions.accesswidener",
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "java": ">=25",
-    "minecraft": "${mc_compatibility}",
+    "fabricloader": ">=0.18.3",
+    "minecraft": ">=1.19.1 <=1.19.2",
     "carpet": "*",
     "fabric-object-builder-api-v1": "*",
-    "fabric-events-interaction-v0": "*",
     "fabric-registry-sync-v0": "*",
     "fabric-resource-loader-v0": "*",
     "fabric-transitive-access-wideners-v1": "*",
-    "cloth-config2": "*"
+    "cloth-config2": "*",
+    "java": ">=17",
+    "fabric": "*"
   },
   "suggests": {
     "modmenu": "*"
