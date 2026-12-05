@@ -1,0 +1,19 @@
+{
+  "parent": "skyblock:skyblock/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "Into the Shallows"
+    },
+    "description": {
+      "translate": "Every hour we spend on that planet will be seven years back on Earth."
+    }
+  },
+  "criteria": {
+    "is_low": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

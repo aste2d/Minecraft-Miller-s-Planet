@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:feather"
+    },
+    "title": {
+      "translate": "Miller's Planet"
+    },
+    "description": {
+      "translate": "From a tiny island to a world of your own"
+    },
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/dirt.png"
+  },
+  "criteria": {
+    "join_skyblock_world": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
