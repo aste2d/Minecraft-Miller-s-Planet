@@ -6,6 +6,8 @@
 
 Miller's Planet は [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions) のフォークです。スカイブロックの島の下に地層と浅い液体の層を生成し、限られた初期資源から発展する遊び方を残しています。
 
+Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md)
+
 ## ワールド生成
 
 ![Spawn island](https://cdn.modrinth.com/data/cached_images/2a7d4c60a2fd9335cf520ea3d8ae59f4b4a7030f.jpeg)
@@ -37,8 +39,6 @@ Miller's Planet は [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-a
 本プロジェクトは Carpet Sky Additions を基にしています。リポジトリにはソースと上流の著作権表示を保持しています。地形の変更は地形生成時に適用されます。上の座標は、このフォークの各ディメンションの地層配置を示しています。
 
 </details>
-
-Other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
 
 ## License
 

@@ -6,6 +6,8 @@
 
 Miller's Planet 是 [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions) 的分支。它在空岛下方的空旷区域生成地层和浅层流体，同时保留从有限起始资源逐步发展的玩法。
 
+Read in other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
+
 ## 世界生成
 
 ![Spawn island](https://cdn.modrinth.com/data/cached_images/2a7d4c60a2fd9335cf520ea3d8ae59f4b4a7030f.jpeg)
@@ -37,8 +39,6 @@ Miller's Planet 是 [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-a
 本项目基于 Carpet Sky Additions，仓库保留其源码与上游版权声明。地形生成改动在生成地形时生效；上表坐标描述本分支各维度的地层布局。
 
 </details>
-
-Other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
 
 ## License
 

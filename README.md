@@ -6,6 +6,8 @@
 
 Miller's Planet is a fork of [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions). It replaces the empty space beneath skyblock islands with terrain and shallow fluid layers, while retaining progression from limited starting resources.
 
+Read in other languages: [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
+
 ## World generation
 
 ![Spawn island](https://cdn.modrinth.com/data/cached_images/2a7d4c60a2fd9335cf520ea3d8ae59f4b4a7030f.jpeg)
@@ -37,8 +39,6 @@ Do not install the original Carpet Sky Additions alongside this fork. Follow the
 This project derives from Carpet Sky Additions. Its source and upstream copyright notice are retained in the repository. The generation changes apply when terrain is generated; the layer coordinates above describe this fork's dimension layout.
 
 </details>
-
-Other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
 
 ## License
 
