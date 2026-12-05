@@ -14,23 +14,79 @@
     }
   },
   "criteria": {
-    "craft_boat": {
+    "acacia_boat": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": [
-          "minecraft:acacia_boat",
-          "minecraft:bamboo_raft",
-          "minecraft:birch_boat",
-          "minecraft:cherry_boat",
-          "minecraft:dark_oak_boat",
-          "minecraft:jungle_boat",
-          "minecraft:mangrove_boat",
-          "minecraft:oak_boat",
-          "minecraft:pale_oak_boat",
-          "minecraft:poplar_boat",
-          "minecraft:spruce_boat"
-        ]
+        "recipe_id": "minecraft:acacia_boat"
+      }
+    },
+    "bamboo_raft": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:bamboo_raft"
+      }
+    },
+    "birch_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:birch_boat"
+      }
+    },
+    "cherry_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:cherry_boat"
+      }
+    },
+    "dark_oak_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:dark_oak_boat"
+      }
+    },
+    "jungle_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:jungle_boat"
+      }
+    },
+    "mangrove_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:mangrove_boat"
+      }
+    },
+    "oak_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:oak_boat"
+      }
+    },
+    "pale_oak_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:pale_oak_boat"
+      }
+    },
+    "spruce_boat": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "minecraft:spruce_boat"
       }
     }
-  }
+  },
+  "requirements": [
+    [
+      "acacia_boat",
+      "bamboo_raft",
+      "birch_boat",
+      "cherry_boat",
+      "dark_oak_boat",
+      "jungle_boat",
+      "mangrove_boat",
+      "oak_boat",
+      "pale_oak_boat",
+      "spruce_boat"
+    ]
+  ]
 }

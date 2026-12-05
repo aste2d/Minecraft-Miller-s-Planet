@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "skyblock:redstone_ore"
+        "recipe": "skyblock:redstone_ore"
       }
     }
   },

@@ -1,17 +1,25 @@
 package com.jsorrell.carpetskyadditions.util;
 
 import com.jsorrell.carpetskyadditions.SkyAdditionsExtension;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class SkyAdditionsResourceLocation {
     public static final String NAMESPACE = SkyAdditionsExtension.MOD_ID;
-    private final Identifier resourceLocation;
+    private final ResourceLocation resourceLocation;
 
     public SkyAdditionsResourceLocation(String path) {
-        this.resourceLocation = Identifier.fromNamespaceAndPath(NAMESPACE, path);
+        this.resourceLocation = ResourceLocation.fromNamespaceAndPath(NAMESPACE, path);
     }
 
-    public Identifier getResourceLocation() {
+    public String getPath() {
+        return resourceLocation.getPath();
+    }
+
+    public String getNamespace() {
+        return resourceLocation.getNamespace();
+    }
+
+    public ResourceLocation getResourceLocation() {
         return resourceLocation;
     }
 
@@ -29,4 +37,5 @@ public class SkyAdditionsResourceLocation {
     public int hashCode() {
         return resourceLocation.hashCode();
     }
+
 }

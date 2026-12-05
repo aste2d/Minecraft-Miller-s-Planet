@@ -29,10 +29,12 @@
           "type": "minecraft:item",
           "name": "minecraft:lava_bucket",
           "weight": 2,
-          "modifier": {
-            "type": "minecraft:set_custom_data",
-            "tag": "{millers_planet_gift_lava:1b}"
-          }
+          "functions": [
+            {
+              "tag": "{millers_planet_gift_lava:1b}",
+              "function": "minecraft:set_custom_data"
+            }
+          ]
         }
       ]
     }

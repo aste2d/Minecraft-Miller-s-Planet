@@ -1,5 +1,6 @@
 package com.jsorrell.carpetskyadditions.mixin;
 
+import com.google.common.collect.Lists;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
 import java.util.*;
 import java.util.function.Function;
@@ -8,25 +9,23 @@ import java.util.stream.Stream;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.sniffer.Sniffer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.gamerules.GameRule;
-import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.pathfinder.Path;
@@ -86,7 +85,7 @@ public abstract class SnifferMixin extends Animal {
             .map(e -> {
                 if (((ServerLevel) level())
                     .structureManager()
-                    .getStructureWithPieceAt(diggedBlockPos.getX(), diggedBlockPos.getY(), diggedBlockPos.getZ(), structureRegistry.getValue(e.getKey()))
+                    .getStructureWithPieceAt(diggedBlockPos, structureRegistry.getValue(e.getKey()))
                     .isValid()) {
                     return e.getValue();
                 }
@@ -136,15 +135,15 @@ public abstract class SnifferMixin extends Animal {
         Optional<Function<RandomSource, ResourceKey<LootTable>>> archLootTable = getLootTable(diggedBlockPos);
         if (SkyAdditionsSettings.doSuspiciousSniffers
             && archLootTable.isPresent()
-            && ((ServerLevel) level()).getGameRules().get(GameRules.MOB_GRIEFING)
+            && level().getServer().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
             && level().getRandom().nextFloat() < 0.1) {
             Block susBlock = level().getBlockState(diggedBlockPos).is(Blocks.SAND)
                 ? Blocks.SUSPICIOUS_SAND
                 : Blocks.SUSPICIOUS_GRAVEL;
             level().setBlockAndUpdate(diggedBlockPos, susBlock.defaultBlockState());
             ResourceKey<LootTable> lootTable = archLootTable.get().apply(level().getRandom());
-            level().getBlockEntity(diggedBlockPos, BlockEntityTypes.BRUSHABLE_BLOCK)
-                .ifPresent(e -> e.setLootTable(lootTable, level().getRandom().nextLong()));
+            level().getBlockEntity(diggedBlockPos, BlockEntityType.BRUSHABLE_BLOCK)
+                .ifPresent(e -> e.setLootTable(lootTable, level().random.nextLong()));
         }
         ci.cancel();
     }

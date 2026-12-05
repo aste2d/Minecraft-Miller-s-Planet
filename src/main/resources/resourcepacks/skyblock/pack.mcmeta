@@ -1,8 +1,6 @@
 {
   "pack": {
-    "pack_format": 121,
-    "min_format": 121,
-    "max_format": 121,
-    "description": "Required for CarpetSkyAdditions"
+    "pack_format": 71,
+    "description": "Accompanying datapack to the Carpet Sky Additions mod"
   }
 }

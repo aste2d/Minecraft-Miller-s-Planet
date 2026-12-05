@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "skyblock:coal_ore"
+        "recipe": "skyblock:coal_ore"
       }
     }
   },

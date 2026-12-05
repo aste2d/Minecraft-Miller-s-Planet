@@ -1,7 +1,10 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:woodland_mansion_map"
+      "id": "minecraft:filled_map",
+      "components": {
+        "minecraft:map_color": 5393476
+      }
     },
     "title": {
       "translate": "Treasure Map to Nowhere"
@@ -16,12 +19,14 @@
     "enter_mansion": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": {
-          "predicate": {
-            "structures": "minecraft:mansion"
-          },
-          "type": "minecraft:location_check"
-        }
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "structures": "minecraft:mansion"
+            }
+          }
+        ]
       }
     }
   },
