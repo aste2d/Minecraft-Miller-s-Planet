@@ -1,46 +1,47 @@
-<div align="center">
-  <h1>🌊 Minecraft Miller's Planet</h1>
-  <p><b>A casual-friendly fork of Carpet Sky Additions inspired by Interstellar.</b></p>
-  <br>
-  <a href="https://modrinth.com/mod/carpet-sky-additions-millers-planet">
-    <img src="https://img.shields.io/badge/Download_on-Modrinth-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white" alt="Download on Modrinth">
-  </a>
-  <br><br>
-</div>
+# Miller's Planet
 
-<div align="center">
-  <img src="https://cdn.modrinth.com/data/cached_images/60754cb0aebf10e8c556efc59d12403c8ed6257c_0.webp" alt="Miller's Planet" width="80%">
-</div>
+[![Download on Modrinth](https://img.shields.io/badge/Download_on-Modrinth-00AF5C?style=for-the-badge&logo=modrinth&logoColor=white)](https://modrinth.com/mod/carpet-sky-additions-millers-planet) [![Join Discord](https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/EDyrpjbCv4) [![Star on GitHub](https://img.shields.io/badge/Star_on-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aste2d/Minecraft-Miller-s-Planet)
 
----
+![Miller's Planet](https://cdn.modrinth.com/data/cached_images/60754cb0aebf10e8c556efc59d12403c8ed6257c_0.webp)
 
-## Overview
+Miller's Planet is a fork of [Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions). It replaces the empty space beneath skyblock islands with terrain and shallow fluid layers, while retaining progression from limited starting resources.
 
-This mod is a casual-friendly fork of **[Carpet Sky Additions](https://modrinth.com/mod/carpet-sky-additions)**. 
-To use this mod, you may follow the same instructions as the original mod. *But if you have issues with it, please contact me instead of their developers.*
+## World generation
 
-It was originally created for my own survival multiplayer (SMP) server. Let's be honest: not every player is some hardcore technical redstoner like you! This mod is designed with casual players in mind, significantly lowering the punishing difficulty of the original mod, meanwhile it keeps the vibe of building everything from nothing. The goal is to get all items!
+![Spawn island](https://cdn.modrinth.com/data/cached_images/2a7d4c60a2fd9335cf520ea3d8ae59f4b4a7030f.jpeg)
 
-Another huge motivation behind this specific design is aesthetics—the terrain looks just like the endless, knee-deep ocean of Miller's Planet from the movie *Interstellar*. 
+| Dimension | Layer at Y=62 | Layer at Y=63 |
+| --- | --- | --- |
+| Overworld | Stone | Water |
+| Nether | Blocks chosen by biome, including Blackstone, Basalt, Soul Sand, Crimson Nylium or Warped Nylium | Lava |
+| End | End Stone | Water |
 
----
+The Overworld's stone and shallow water provide a surface below the islands. Players can reach the stone layer and build outward from it. The Nether uses lava instead of water and remains hazardous.
 
-## Key Features
+## Design intent
 
-Instead of an endless, deadly void, the absolute bottom of the world is generated with a safety layer, creating the "Miller's Planet" illusion. This varies by dimension:
+I made this fork for a survival multiplayer server where players had different levels of experience with technical Minecraft. The lower terrain layers make the starting conditions less punishing while keeping the goal of obtaining resources from a small beginning. The shallow ocean is inspired by Miller's Planet in *Interstellar*.
 
-<div align="center">
-  <img src="https://cdn.modrinth.com/data/cached_images/2a7d4c60a2fd9335cf520ea3d8ae59f4b4a7030f.jpeg" alt="Spawn Island" width="80%">
-</div>
-<br>
+<details>
+<summary>Installation and compatibility</summary>
 
-- **The Overworld:** A solid layer of Stone (Y=62) topped with a layer of Water (Y=63). No more void deaths! You can easily swim downwards to expand your base, survive accidental falls, and grab some early-game stone if you really need to.
-- **The Nether:** A layer of Lava (Y=63) sitting on top of biome-specific blocks like Blackstone, Basalt, Soul Sand, Crimson Nylium, or Warped Nylium (Y=62).
-- 🌌 **The End:** A foundational layer of End Stone (Y=62) covered by a layer of Water (Y=63).
+Download the release for your Minecraft version from [Modrinth](https://modrinth.com/mod/carpet-sky-additions-millers-planet/versions). Install its required dependencies, including [Fabric Carpet](https://modrinth.com/mod/carpet).
 
----
+Do not install the original Carpet Sky Additions alongside this fork. Follow the original project's setup instructions, using this fork's file in its place. Report problems specific to this fork in this repository, rather than to the upstream developers.
 
-## Requirements
+</details>
 
-- It requires the base **[Fabric Carpet](https://modrinth.com/mod/carpet)** mod to function.
-- It does **NOT** need the original *Carpet Sky Additions* installed alongside it (please remove the original if you have it).
+<details>
+<summary>Technical details and attribution</summary>
+
+This project derives from Carpet Sky Additions. Its source and upstream copyright notice are retained in the repository. The generation changes apply when terrain is generated; the layer coordinates above describe this fork's dimension layout.
+
+</details>
+
+Other languages: [English](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.md) · [简体中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_cn.md) · [繁體中文](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.zh_tw.md) · [日本語](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/README.ja_jp.md)
+
+## License
+
+**MIT License**
+
+See [LICENSE](https://github.com/aste2d/Minecraft-Miller-s-Planet/blob/main/LICENSE) for the full terms and copyright notice.
