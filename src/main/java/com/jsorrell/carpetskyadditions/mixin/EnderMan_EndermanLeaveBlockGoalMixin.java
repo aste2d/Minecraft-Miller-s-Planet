@@ -1,9 +1,8 @@
 package com.jsorrell.carpetskyadditions.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
-import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,12 +20,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-@Debug(export = true)
-@Mixin(Enderman.EndermanLeaveBlockGoal.class)
+
+@Mixin(EnderMan.EndermanLeaveBlockGoal.class)
 public abstract class EnderMan_EndermanLeaveBlockGoalMixin {
     @Shadow
     @Final
-    private Enderman enderman;
+    private EnderMan enderman;
 
     @Inject(
             method = "tick",
@@ -35,27 +33,27 @@ public abstract class EnderMan_EndermanLeaveBlockGoalMixin {
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lnet/minecraft/world/level/block/Block;updateFromNeighbourShapes(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"
-//                            shift = At.Shift.BEFORE doesn't actually do anything?
-                    ),
+                                    "Lnet/minecraft/world/level/block/Block;updateFromNeighbourShapes(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;",
+                            shift = At.Shift.BEFORE),
+            locals = LocalCapture.CAPTURE_FAILSOFT,
             cancellable = true)
     private void inject(
             CallbackInfo ci,
-            @Local RandomSource random,
-            @Local Level world,
-            @Local(ordinal = 0) int x,
-            @Local(ordinal = 1) int y,
-            @Local(ordinal = 2) int z,
-            @Local(ordinal = 0) BlockPos placePosBottom,
-            @Local(ordinal = 0) BlockState placeStateBottom,
-            @Local(ordinal = 1) BlockPos belowPlacePos,
-            @Local(ordinal = 1) BlockState belowPosState,
-            @Local(ordinal = 2) BlockState heldBlockState) {
+            RandomSource random,
+            Level world,
+            int x,
+            int y,
+            int z,
+            BlockPos placePosBottom,
+            BlockState placeStateBottom,
+            BlockPos belowPlacePos,
+            BlockState belowPosState,
+            BlockState heldBlockState) {
         Block heldBlock = heldBlockState.getBlock();
         if (heldBlock instanceof DoublePlantBlock || heldBlock instanceof DoorBlock) {
             BlockPos placePosTop = placePosBottom.above();
             BlockState placeStateTop = world.getBlockState(placePosTop);
-            if (placePosTop.getY() < world.getMaxY()
+            if (placePosTop.getY() < world.getMaxBuildHeight()
                     && placeStateBottom.isAir()
                     && placeStateTop.isAir()
                     && !belowPosState.isAir()

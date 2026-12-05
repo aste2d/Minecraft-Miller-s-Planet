@@ -8,17 +8,17 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public record SkyAdditionsEntityPredicate(
-    Optional<SkyAdditionsLocationPredicate> location, Optional<SkyAdditionsLocationPredicate> steppingOnLocation) {
+        Optional<SkyAdditionsLocationPredicate> location, Optional<SkyAdditionsLocationPredicate> steppingOnLocation) {
     public static final Codec<SkyAdditionsEntityPredicate> CODEC = Codec.recursive(
-        "SkyAdditionsEntityPredicate",
-        codec -> RecordCodecBuilder.create(instance -> instance.group(
-                SkyAdditionsLocationPredicate.CODEC
-                    .optionalFieldOf("location")
-                    .forGetter(SkyAdditionsEntityPredicate::location),
-                SkyAdditionsLocationPredicate.CODEC
-                    .optionalFieldOf("stepping_on")
-                    .forGetter(SkyAdditionsEntityPredicate::steppingOnLocation))
-            .apply(instance, SkyAdditionsEntityPredicate::new)));
+            "SkyAdditionsEntityPredicate",
+            codec -> RecordCodecBuilder.create(instance -> instance.group(
+                            SkyAdditionsLocationPredicate.CODEC
+                                    .optionalFieldOf("location")
+                                    .forGetter(SkyAdditionsEntityPredicate::location),
+                            SkyAdditionsLocationPredicate.CODEC
+                                    .optionalFieldOf("stepping_on")
+                                    .forGetter(SkyAdditionsEntityPredicate::steppingOnLocation))
+                    .apply(instance, SkyAdditionsEntityPredicate::new)));
 
     public boolean matches(ServerLevel level, Vec3 position, Entity entity) {
         if (entity == null) return false;

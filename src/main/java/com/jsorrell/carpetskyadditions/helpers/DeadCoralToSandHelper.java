@@ -34,19 +34,19 @@ public class DeadCoralToSandHelper {
             return false;
         }
 
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             Vec3 sandVelocity = waterVelocity.scale(0.1);
-            String lootTablePath = state.getBlock().getLootTable().toString(); // Get the loot table path as a string
-            Item sandItem = lootTablePath.contains("fire") ? Items.RED_SAND : Items.SAND; // Check if the loot table path contains "fire"
+            Item sandItem =
+                    state.getBlock().getLootTable().location().getPath().contains("fire") ? Items.RED_SAND : Items.SAND;
             ItemEntity itemEntity = new ItemEntity(
-                level,
-                pos.getX() + 0.5,
-                pos.getY(),
-                pos.getZ() + 0.5,
-                new ItemStack(sandItem),
-                sandVelocity.x(),
-                sandVelocity.y(),
-                sandVelocity.z());
+                    level,
+                    pos.getX() + 0.5,
+                    pos.getY(),
+                    pos.getZ() + 0.5,
+                    new ItemStack(sandItem),
+                    sandVelocity.x(),
+                    sandVelocity.y(),
+                    sandVelocity.z());
             itemEntity.setDefaultPickUpDelay();
             level.addFreshEntity(itemEntity);
         }

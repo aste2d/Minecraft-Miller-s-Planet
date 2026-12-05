@@ -1,0 +1,39 @@
+{
+  "parent": "skyblock:progression/the_nether",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_trapdoor"
+    },
+    "title": {
+      "translate": "advancements.millersplanet.trapdoor.title",
+      "fallback": "Going Down 1.0"
+    },
+    "description": {
+      "translate": "advancements.millersplanet.trapdoor.description",
+      "fallback": "Build downward in the Nether by placing a block beneath a top-half trapdoor"
+    }
+  },
+  "criteria": {
+    "build_under_trapdoor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "offsetY": 1,
+            "predicate": {
+              "dimension": "minecraft:the_nether",
+              "block": {
+                "blocks": "#minecraft:wooden_trapdoors",
+                "state": {
+                  "half": "top",
+                  "open": "false"
+                }
+              }
+            },
+            "condition": "minecraft:location_check"
+          }
+        ]
+      }
+    }
+  }
+}

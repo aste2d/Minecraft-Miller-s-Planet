@@ -1,6 +1,6 @@
 package com.jsorrell.carpetskyadditions.helpers;
 
-import net.minecraft.advancements.triggers.CriteriaTriggers;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,8 +40,8 @@ public class InstantListener implements GameEventListener {
     }
 
     @Override
-    public boolean handleGameEvent(ServerLevel level, Holder<GameEvent> holder, GameEvent.Context context, Vec3 originPos) {
-        GameEvent event = holder.value();
+    public boolean handleGameEvent(
+            ServerLevel level, Holder<GameEvent> event, GameEvent.Context context, Vec3 originPos) {
         if (onCooldown) {
             return false;
         }
@@ -60,13 +60,16 @@ public class InstantListener implements GameEventListener {
             return GameEventTags.VIBRATIONS;
         }
 
-        default boolean canAccept(GameEvent gameEvent, GameEvent.Context context) {
+        default boolean canAccept(Holder<GameEvent> gameEvent, GameEvent.Context context) {
+            if (!gameEvent.is(getTag())) {
+                return false;
+            }
             Entity entity = context.sourceEntity();
             if (entity != null) {
                 if (entity.isSpectator()) {
                     return false;
                 }
-                if (entity.isSteppingCarefully() && getTag().equals(GameEventTags.IGNORE_VIBRATIONS_SNEAKING)) {
+                if (entity.isSteppingCarefully() && gameEvent.is(GameEventTags.IGNORE_VIBRATIONS_SNEAKING)) {
                     if (entity instanceof ServerPlayer serverPlayer) {
                         CriteriaTriggers.AVOID_VIBRATION.trigger(serverPlayer);
                     }
@@ -82,12 +85,11 @@ public class InstantListener implements GameEventListener {
             return true;
         }
 
-
         void accept(
                 ServerLevel level,
                 GameEventListener listener,
                 Vec3 originPos,
-                GameEvent gameEvent,
+                Holder<GameEvent> gameEvent,
                 GameEvent.Context context);
     }
 }
