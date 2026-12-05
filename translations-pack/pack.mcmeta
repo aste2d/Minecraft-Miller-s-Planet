@@ -1,7 +1,13 @@
 {
   "pack": {
-    "min_format": [97, 1],
-    "max_format": [97, 1],
+    "min_format": [
+      84,
+      0
+    ],
+    "max_format": [
+      84,
+      0
+    ],
     "description": "Translations for the Miller's Planet progression datapack"
   }
 }

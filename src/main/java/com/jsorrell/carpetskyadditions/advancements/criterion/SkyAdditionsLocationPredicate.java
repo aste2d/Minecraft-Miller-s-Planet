@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -49,7 +49,7 @@ public record SkyAdditionsLocationPredicate(
 
     private boolean doDesertPyramidCheck(ServerLevel level, BlockPos blueTerracottaPos, boolean sendDebugMessage) {
         StructureTemplate template = level.getServer()
-            .getStructureTemplateManager()
+            .getStructureManager()
             .get(new SkyAdditionsResourceLocation("desert_pyramid").getResourceLocation())
             .orElseThrow();
         BlockPos centerOffset = new BlockPos(
@@ -62,8 +62,8 @@ public record SkyAdditionsLocationPredicate(
             placeSettings.setRotation(r);
 
             for (Block block : new Block[] {
-                Blocks.DYED_TERRACOTTA.blue(),
-                Blocks.DYED_TERRACOTTA.orange(),
+                Blocks.BLUE_TERRACOTTA,
+                Blocks.ORANGE_TERRACOTTA,
                 Blocks.SANDSTONE,
                 Blocks.CUT_SANDSTONE,
                 Blocks.CHISELED_SANDSTONE,

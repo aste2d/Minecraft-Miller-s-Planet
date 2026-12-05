@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "skyblock:golden_horse_armor"
+        "recipe": "skyblock:golden_horse_armor"
       }
     }
   },

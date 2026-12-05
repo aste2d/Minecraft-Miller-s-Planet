@@ -6,7 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import java.util.Optional;
 
-import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.criterion.EntityPredicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -31,8 +31,8 @@ public record SkyAdditionsLootItemEntityPropertyCondition(Optional<EntityPredica
     }
 
     public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.getOptional(LootContextParams.THIS_ENTITY);
-        Vec3 origin = lootContext.getOptional(LootContextParams.ORIGIN);
+        Entity entity = lootContext.getParameter(LootContextParams.THIS_ENTITY);
+        Vec3 origin = lootContext.getParameter(LootContextParams.ORIGIN);
         return this.predicate.isPresent() && this.predicate.get().matches(lootContext.getLevel(), origin, entity);
     }
 

@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "skyblock:glow_berries"
+        "recipe": "skyblock:glow_berries"
       }
     }
   },
