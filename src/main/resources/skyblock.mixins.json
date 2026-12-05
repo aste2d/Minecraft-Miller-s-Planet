@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "skyblock.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "EnderDragonFightMixin",
+    "GeneratorOptionsMixin",
+    "ComposterBlockMixin",
+    "WanderingTraderEntityMixin",
+    "MillerTravelMixin",
+    "MillerFreezingMixin",
+    "MillerCraftingMixin",
+    "MillerTrapdoorMixin",
+    "MillerSeabedMixin",
+    "MillerSwimmingMixin"
+  ],
+  "client": [
+    "GeneratorTypeMixin",
+    "LevelPropertiesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
