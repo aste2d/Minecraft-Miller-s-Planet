@@ -2,119 +2,63 @@ package com.jsorrell.carpetskyadditions;
 
 import carpet.CarpetExtension;
 import carpet.CarpetServer;
-import carpet.api.settings.SettingsManager;
-import carpet.utils.Translations;
-import com.jsorrell.carpetskyadditions.advancements.criterion.SkyAdditionsCriteriaTriggers;
-import com.jsorrell.carpetskyadditions.advancements.predicates.SkyAdditionsLootItemConditions;
-import com.jsorrell.carpetskyadditions.commands.SkyIslandCommand;
-import com.jsorrell.carpetskyadditions.config.SkyAdditionsConfig;
-import com.jsorrell.carpetskyadditions.events.UseBreezeRodOnTrialSpawner;
-import com.jsorrell.carpetskyadditions.gen.SkyBlockChunkGenerator;
-import com.jsorrell.carpetskyadditions.gen.feature.SkyAdditionsFeatures;
+import carpet.settings.SettingsManager;
+import com.jsorrell.carpetskyadditions.criterion.SkyAdditionsCriteria;
+import com.jsorrell.carpetskyadditions.gen.SkyAdditionsWorldPresets;
 import com.jsorrell.carpetskyadditions.helpers.PiglinBruteSpawnPredicate;
 import com.jsorrell.carpetskyadditions.helpers.SkyAdditionsMinecartComparatorLogic;
+import com.jsorrell.carpetskyadditions.mixin.SpawnRestrictionAccessor;
 import com.jsorrell.carpetskyadditions.settings.SkyAdditionsSettings;
-import com.jsorrell.carpetskyadditions.util.SkyAdditionsResourceLocation;
-import com.mojang.brigadier.CommandDispatcher;
-import java.util.Map;
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
+import com.jsorrell.carpetskyadditions.util.SkyAdditionsIdentifier;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.MinecartComparatorLogicRegistry;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.level.levelgen.Heightmap;
-import org.spongepowered.asm.mixin.MixinEnvironment;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.SpawnRestriction;
+import net.minecraft.world.Heightmap;
 
 public class SkyAdditionsExtension implements CarpetExtension, ModInitializer {
-    public static MinecraftServer minecraftServer;
+  private static SettingsManager settingsManager;
 
-    public static final String MOD_ID = "carpetskyadditions";
-    public static final ModContainer MOD_CONTAINER =
-            FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow();
-    public static final String MOD_VERSION =
-            MOD_CONTAINER.getMetadata().getVersion().toString();
-    public static final String MOD_NAME = MOD_CONTAINER.getMetadata().getName();
+  public SkyAdditionsExtension() {
+    CarpetServer.manageExtension(this);
+  }
 
-    private static SettingsManager settingsManager;
+  @Override
+  public void onInitialize() {
+    settingsManager = new SettingsManager(Build.VERSION, Build.MODID, Build.NAME);
+    // Restrict Piglin Brute spawning when piglinsSpawningInBastions is true
+    SpawnRestrictionAccessor.register(EntityType.PIGLIN_BRUTE, SpawnRestriction.Location.NO_RESTRICTIONS, Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, new PiglinBruteSpawnPredicate());
+    SkyAdditionsWorldPresets.registerAll();
+    SkyAdditionsCriteria.registerAll();
+    MinecartComparatorLogicRegistry.register(EntityType.MINECART, new SkyAdditionsMinecartComparatorLogic());
 
-    public SkyAdditionsExtension() {
-        CarpetServer.manageExtension(this);
-    }
+    // Add the embedded datapack as an option on the create world screen
+    FabricLoader.getInstance().getModContainer(Build.MODID)
+      .map(container -> ResourceManagerHelper.registerBuiltinResourcePack(new SkyAdditionsIdentifier(Build.EMBEDDED_DATAPACK_NAME), container, ResourcePackActivationType.NORMAL))
+      .filter(success -> !success)
+      .ifPresent(success -> SkyAdditionsSettings.LOG.warn("Could not register built-in resource pack."));
 
-    @Override
-    public void onInitialize() {
-        if (FabricLoader.getInstance().isDevelopmentEnvironment())
-            MixinEnvironment.getCurrentEnvironment().audit();
-        settingsManager = new SettingsManager(MOD_VERSION, MOD_ID, MOD_NAME);
+    FabricLoader.getInstance().getModContainer(Build.MODID)
+      .map(container -> ResourceManagerHelper.registerBuiltinResourcePack(new SkyAdditionsIdentifier("skyblock_acacia"), container, ResourcePackActivationType.NORMAL))
+      .filter(success -> !success)
+      .ifPresent(success -> SkyAdditionsSettings.LOG.warn("Could not register built-in resource pack."));
+  }
 
-        // Register SkyAdditions settings
-        settingsManager.parseSettingsClass(SkyAdditionsSettings.class);
-        ServerLifecycleEvents.SERVER_STARTED.register(this::onServerStarted);
-        AutoConfig.register(SkyAdditionsConfig.class, Toml4jConfigSerializer::new);
-        AutoConfig.getConfigHolder(SkyAdditionsConfig.class).save();
+  @Override
+  public void onGameStarted() {
+    settingsManager.parseSettingsClass(SkyAdditionsSettings.class);
+  }
 
+  @Override
+  public SettingsManager customSettingsManager() {
+    return settingsManager;
+  }
 
-        // Restrict Piglin Brute spawning when piglinsSpawningInBastions is true
-        SpawnPlacements.register(
-                EntityTypes.PIGLIN_BRUTE,
-                SpawnPlacementTypes.NO_RESTRICTIONS,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                new PiglinBruteSpawnPredicate());
-
-        Registry.register(
-                BuiltInRegistries.CHUNK_GENERATOR,
-                new SkyAdditionsResourceLocation("skyblock").getResourceLocation(),
-                SkyBlockChunkGenerator.CODEC
-        );
-
-        SkyAdditionsFeatures.registerAll();
-        SkyAdditionsCriteriaTriggers.registerAll();
-        SkyAdditionsLootItemConditions.bootstrap();
-        MinecartComparatorLogicRegistry.register(EntityTypes.MINECART, new SkyAdditionsMinecartComparatorLogic());
-        SkyAdditionsDataPacks.register();
-        UseBreezeRodOnTrialSpawner.register();
-    }
-
-    private void onServerStarted(MinecraftServer server) {
-        minecraftServer = server;
-    }
-
-
-    @Override
-    public void onGameStarted() {
-        settingsManager.parseSettingsClass(SkyAdditionsSettings.class);
-    }
-
-    @Override
-    public SettingsManager extensionSettingsManager() {
-        return settingsManager;
-    }
-
-    @Override
-    public Map<String, String> canHasTranslations(String lang) {
-        return Translations.getTranslationFromResourcePath(
-                String.format("assets/%s/carpet/lang/%s.json", MOD_ID, lang));
-    }
-
-    @Override
-    public void registerCommands(
-            CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext) {
-        SkyIslandCommand.register(dispatcher);
-    }
-
-    @Override
-    public String version() {
-        return MOD_ID + " " + MOD_VERSION;
-    }
+  @Override
+  public String version() {
+    return Build.MODID + " " + Build.VERSION;
+  }
 }
