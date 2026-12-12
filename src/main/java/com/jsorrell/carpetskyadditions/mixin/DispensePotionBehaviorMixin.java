@@ -17,11 +17,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = "net/minecraft/core/dispenser/DispenseItemBehavior$9")
+@Mixin(net.minecraft.core.dispenser.ConvertToMudDispenseBehavior.class)
 public class DispensePotionBehaviorMixin {
     @Inject(method = "execute", at = @At(value = "HEAD"), cancellable = true)
     private void addDeepslateConversionBehavior(
-            BlockSource pointer, ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
+            BlockSource pointer, ItemStack stack, CallbackInfoReturnable<net.minecraft.core.dispenser.DispenseBehavior.DispenseResult> cir) {
         if (SkyAdditionsSettings.doRenewableDeepslate) {
             PotionContents potionContents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
 
@@ -31,7 +31,7 @@ public class DispensePotionBehaviorMixin {
                 Direction dispenserFacing = pointer.state().getValue(DispenserBlock.FACING);
                 BlockPos targetPos = dispenserPos.relative(dispenserFacing);
                 if (DeepslateConversionHelper.convertDeepslateWithBottle(level, targetPos, dispenserPos)) {
-                    cir.setReturnValue(new ItemStack(Items.GLASS_BOTTLE));
+                    cir.setReturnValue(net.minecraft.core.dispenser.DispenseBehavior.DispenseResult.success(new ItemStack(Items.GLASS_BOTTLE)));
                 }
             }
         }

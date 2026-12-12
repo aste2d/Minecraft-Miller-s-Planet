@@ -90,7 +90,6 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
             Blender blender,
             RandomState randomState,
             StructureManager structureManager,
-            BiomeManager biomeManager,
             WorldGenRegion carverBiomeRegion,
             Set<Holder<Biome>> possibleBiomes) {
         if (chunk.isOutsideBuildHeight(FLOOR_Y) || chunk.isOutsideBuildHeight(SURFACE_Y)) {
@@ -102,7 +101,7 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
         int floorQuartY = QuartPos.fromBlock(FLOOR_Y);
         for (int x = chunkPos.getMinBlockX(); x <= chunkPos.getMaxBlockX(); x++) {
             for (int z = chunkPos.getMinBlockZ(); z <= chunkPos.getMaxBlockZ(); z++) {
-                Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), floorQuartY, QuartPos.fromBlock(z));
+                Holder<Biome> biome = chunk.getBiome(QuartPos.fromBlock(x), floorQuartY, QuartPos.fromBlock(z));
                 Floor floor = biome.unwrapKey().map(FLOORS::get).orElse(OVERWORLD_FLOOR);
                 chunk.setBlockState(pos.set(x, FLOOR_Y, z), floor.base());
                 chunk.setBlockState(pos.set(x, SURFACE_Y, z), floor.surface());
@@ -367,10 +366,10 @@ public class SkyBlockChunkGenerator extends NoiseBasedChunkGenerator {
     public void spawnOriginalMobs(WorldGenRegion level) {}
 
     public int getBaseHeightInEquivalentNoiseWorld(int x, int z, Heightmap.Types heightmap, WorldGenLevel level) {
-        RandomState randomState = RandomState.create(
+        RandomState randomState = RandomState.createForGenerator(
                 level.registryAccess().lookupOrThrow(Registries.NOISE),
                 level.getSeed(),
-                generatorSettings().value());
-        return super.getBaseHeight(x, z, heightmap, level, randomState);
+                this, level);
+        return super.getFirstFreeHeight(x, z, heightmap, level, randomState);
     }
 }

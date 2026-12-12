@@ -41,4 +41,6 @@ public record SkyAdditionsLootItemEntityPropertyCondition(Optional<EntityPredica
 	}
 
 
+    @Override public void validate(net.minecraft.world.level.storage.loot.ValidationContext context) {  }
+    @Override public Boolean constantValue(ConstantConditionEvaluationContext context) { return null; }
 }

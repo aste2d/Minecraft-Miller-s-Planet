@@ -44,4 +44,6 @@ public record SkyAdditionsLocationCheck(Optional<SkyAdditionsLocationPredicate> 
                 origin.y() + offset.getY(),
                 origin.z() + offset.getZ());
     }
+    @Override public void validate(net.minecraft.world.level.storage.loot.ValidationContext context) {  }
+    @Override public Boolean constantValue(ConstantConditionEvaluationContext context) { return null; }
 }

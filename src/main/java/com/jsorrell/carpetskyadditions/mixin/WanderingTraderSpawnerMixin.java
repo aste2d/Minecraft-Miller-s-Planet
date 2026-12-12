@@ -153,7 +153,7 @@ public abstract class WanderingTraderSpawnerMixin {
                 data.setSpawnChance(25);
             } else {
                 data.setSpawnChance(
-                    Mth.clamp(
+                    Math.clamp(
                         spawnChance + 25,
                         25,
                         (int) Math.round(SkyAdditionsSettings.maxWanderingTraderSpawnChance * 1000d)));

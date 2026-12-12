@@ -35,7 +35,7 @@
                 }
               },
               "fluid": {
-                "fluids": "minecraft:flowing_water"
+                "fluids": "minecraft:water", "state": {"source": "false"}
               }
             },
             "minecraft:type_specific/player": {
